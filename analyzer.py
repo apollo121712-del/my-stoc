@@ -1,4 +1,5 @@
 import os
+import re
 import json
 import urllib.parse
 from datetime import datetime, timezone, timedelta
@@ -78,12 +79,13 @@ def calc_rsi(series, period=14):
     val = (100 - (100 / (1 + rs))).iloc[-1]
     return round(float(val), 1) if pd.notna(val) else 50.0
 
-def get_news_headlines(query, limit=3):
+def get_news_headlines(query, limit=2):
     try:
         q = urllib.parse.quote(f"{query} 주가")
         url = f"https://news.google.com/rss/search?q={q}&hl=ko&gl=KR&ceid=KR:ko"
         feed = feedparser.parse(url)
-        return [entry.title for entry in feed.entries[:limit]]
+        # 뉴스 제목 내 쌍따옴표 제거하여 JSON 안정성 확보
+        return [entry.title.replace('"', "'") for entry in feed.entries[:limit]]
     except Exception:
         return []
 
@@ -105,7 +107,6 @@ def collect_stock_metrics(item):
         ma60 = round(float(close.tail(60).mean()), 0)
         ma200 = round(float(close.tail(200).mean()), 0) if len(close) >= 200 else ma60
 
-        # 52주(1년) 및 3년 사이클 위치 계산 (0% = 바닥, 100% = 고점)
         c1y = close.tail(250)
         low_52w, high_52w = float(c1y.min()), float(c1y.max())
         pos_52w = round(((curr - low_52w) / max(high_52w - low_52w, 1e-9)) * 100, 1)
@@ -116,7 +117,6 @@ def collect_stock_metrics(item):
         ret_1y = round(((curr - float(c1y.iloc[0])) / max(float(c1y.iloc[0]), 1e-9)) * 100, 1)
         ret_3y = round(((curr - float(close.iloc[0])) / max(float(close.iloc[0]), 1e-9)) * 100, 1)
 
-        # 장기 추세 요약
         if curr > ma20 > ma60 > ma200:
             trend = "장기 정배열(상승 추세)"
         elif curr < ma20 < ma60 < ma200:
@@ -164,7 +164,28 @@ def collect_stock_metrics(item):
     except Exception:
         return None
 
-# ===== 3. Gemini API 호출 (자동 모델 탐색 + Fallback) =====
+# ===== 3. JSON 안전 파싱 및 Gemini API 호출 =====
+def safe_parse_json(raw_text):
+    """AI 응답에서 코드블록/후행 쉼표/제어문자를 정리해 안전하게 JSON 파싱"""
+    text = raw_text.strip()
+    if text.startswith("```"):
+        text = re.sub(r"^```(?:json)?\s*", "", text)
+        text = re.sub(r"\s*```$", "", text)
+
+    start = text.find("{")
+    end = text.rfind("}")
+    if start != -1 and end != -1 and end > start:
+        text = text[start:end + 1]
+
+    try:
+        return json.loads(text)
+    except json.JSONDecodeError:
+        pass
+
+    cleaned = re.sub(r",\s*([}\]])", r"\1", text)
+    cleaned = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f]", "", cleaned)
+    return json.loads(cleaned)
+
 def discover_available_models():
     try:
         url = f"https://generativelanguage.googleapis.com/v1beta/models?key={GEMINI_API_KEY}"
@@ -189,7 +210,8 @@ def call_gemini(prompt, candidate_models):
     payload = {
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {
-            "temperature": 0.3,
+            "temperature": 0.2,
+            "maxOutputTokens": 16384,
             "responseMimeType": "application/json"
         }
     }
@@ -203,15 +225,31 @@ def call_gemini(prompt, candidate_models):
         tried.append(model_name)
 
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={GEMINI_API_KEY}"
-        print(f"[AI 호출 시도] 모델: {model_name}")
-        resp = requests.post(url, json=payload, timeout=120)
 
-        if resp.status_code == 200:
-            text = resp.json()["candidates"][0]["content"]["parts"][0]["text"]
-            return json.loads(text), model_name
+        for attempt in range(1, 3):
+            print(f"[AI 호출 시도 {attempt}/2] 모델: {model_name}")
+            try:
+                resp = requests.post(url, json=payload, timeout=150)
+            except Exception as e:
+                print(f"[안내] {model_name} 네트워크 오류: {e}")
+                last_error = str(e)
+                break
 
-        print(f"[안내] {model_name} 실패 (HTTP {resp.status_code}): {resp.text[:200]}")
-        last_error = f"HTTP {resp.status_code}: {resp.text[:300]}"
+            if resp.status_code != 200:
+                print(f"[안내] {model_name} 실패 (HTTP {resp.status_code}): {resp.text[:200]}")
+                last_error = f"HTTP {resp.status_code}: {resp.text[:300]}"
+                break
+
+            try:
+                cand = resp.json()["candidates"][0]
+                finish_reason = cand.get("finishReason", "")
+                raw_text = cand["content"]["parts"][0]["text"]
+                parsed = safe_parse_json(raw_text)
+                print(f"[성공] 모델: {model_name} (finishReason={finish_reason}, 길이={len(raw_text)}자)")
+                return parsed, model_name
+            except Exception as e:
+                print(f"[안내] {model_name} JSON 파싱 실패 (시도 {attempt}/2): {e}")
+                last_error = f"JSON 파싱 실패: {e}"
 
         if not queue and not discovered:
             discovered = True
@@ -236,6 +274,12 @@ def build_prompt(mode, macro, selected_sectors, all_metrics):
 반드시 아래 제공된 실제 시세·3년 장기 사이클 위치(pos_3y_pct, ma200, ret_1y_pct 등)·재무·뉴스 데이터만 사실 근거로 삼고, 없는 뉴스나 수치를 지어내지 마세요.
 단, 산업별 사이클(반도체·조선·로봇·방산 등), 밸류체인, 역사적 상승/하락 패턴 해석에는 학습된 지식을 적극 활용하세요.
 
+[작성 규칙 - 매우 중요]
+1. 반드시 문법 오류가 없는 완벽한 JSON 객체 하나만 출력하세요.
+2. 문자열 값 안에는 쌍따옴표(")를 쓰지 말고 작은따옴표(')만 사용하세요.
+3. 마지막 항목 뒤에 쉼표(,)를 붙이지 마세요.
+4. 각 항목의 설명은 핵심만 담아 1~2문장으로 간결하게 작성하세요.
+
 [실행 시점]: {NOW_KST.strftime('%Y-%m-%d %H:%M KST')} / 모드: {mode_desc}
 [거시·시장 데이터]: {json.dumps(macro, ensure_ascii=False)}
 [사용자 선택 관심 섹터]: {json.dumps(selected_sectors, ensure_ascii=False)}
@@ -244,7 +288,7 @@ def build_prompt(mode, macro, selected_sectors, all_metrics):
 아래 JSON 스키마를 정확히 지켜 한국어로 응답하세요:
 {{
   "market_summary": {{
-    "kospi_outlook": "코스피 향후 흐름 및 미국장 영향 요약 (3~4문장)",
+    "kospi_outlook": "코스피 향후 흐름 및 미국장 영향 요약 (2~3문장)",
     "market_mode": "공격 / 중립 / 방어 중 택1",
     "cycle_diagnosis": "현재 코스피 및 거시경제 사이클 위치 진단 1~2문장",
     "key_drivers": ["핵심 변수 1", "핵심 변수 2", "핵심 변수 3"]
@@ -253,7 +297,7 @@ def build_prompt(mode, macro, selected_sectors, all_metrics):
     {{
       "sector": "선택된 관심 섹터명",
       "cycle_stage": "바닥권 / 회복 초기 / 본격 확장 / 과열 경계 / 조정기 중 택1",
-      "outlook": "해당 섹터의 업황 사이클 및 향후 3~6개월 흐름 분석 (2~3문장)",
+      "outlook": "해당 섹터의 업황 사이클 및 향후 3~6개월 흐름 분석 (2문장)",
       "key_catalyst": "핵심 상승 모멘텀 1문장",
       "recommended_stocks": [
         {{
@@ -264,7 +308,7 @@ def build_prompt(mode, macro, selected_sectors, all_metrics):
           "target_2": 0,
           "stop_loss": 0,
           "consensus": "강력 추천 / 선제적 관심 / 관망 중 택1",
-          "reason": "이 섹터에서 이 종목을 추천하는 구체적 이유 (3년 사이클·재무·모멘텀 근거)"
+          "reason": "이 섹터에서 이 종목을 추천하는 핵심 이유 1~2문장"
         }}
       ]
     }}
@@ -279,7 +323,7 @@ def build_prompt(mode, macro, selected_sectors, all_metrics):
       "target_1": 0,
       "target_2": 0,
       "stop_loss": 0,
-      "reason": "전체 종목 중 최우선 추천 사유 2문장"
+      "reason": "전체 종목 중 최우선 추천 사유 1~2문장"
     }}
   ],
   "stock_analyses": [
@@ -293,20 +337,20 @@ def build_prompt(mode, macro, selected_sectors, all_metrics):
       "track_a_masters": {{
         "score": 0,
         "verdict": "매수 / 관망 / 주의",
-        "comment": "버핏(가치/안전마진)·린치(성장)·오닐(추세)·달리오(거시) 관점 요약"
+        "comment": "버핏·린치·오닐·달리오 관점 핵심 요약 1~2문장"
       }},
       "track_b_pure_ai": {{
         "score": 0,
         "verdict": "매수 / 관망 / 주의",
-        "comment": "공식에 얽매이지 않은 산업 사이클·밸류체인·수주 모멘텀 종합 의견"
+        "comment": "산업 사이클·밸류체인·수주 모멘텀 종합 의견 1~2문장"
       }},
       "targets": {{
         "target_1_conservative": 0,
         "target_2_optimistic": 0,
         "stop_loss_review": 0
       }},
-      "outlook": "향후 1~3개월 주가 흐름 시나리오 (상승/하락 조건 포함)",
-      "risk": "가장 주의해야 할 핵심 리스크 1가지"
+      "outlook": "향후 1~3개월 주가 흐름 시나리오 1~2문장",
+      "risk": "핵심 리스크 1문장"
     }}
   ]
 }}
@@ -324,7 +368,6 @@ def main():
     sector_catalog = wl.get("sector_catalog", {})
     my_stocks_raw = [s for s in wl.get("my_stocks", []) if s.get("active", True)]
 
-    # 분석 대상 종목 취합 (중복 제거, 관심 종목 우선 + 선택된 섹터 종목)
     target_map = {}
     for s in my_stocks_raw:
         target_map[s["ticker"]] = {
@@ -346,8 +389,8 @@ def main():
                     "is_my_stock": False
                 }
 
-    # 무료 API 토큰 안정성을 위해 최대 18개 종목으로 제한
-    target_list = list(target_map.values())[:18]
+    # 응답 길이 안정화를 위해 최대 14개 종목으로 제한
+    target_list = list(target_map.values())[:14]
     print(f"분석 대상 종목 수: {len(target_list)}개 / 관심 섹터: {selected_sectors}")
 
     macro = get_macro_data()
