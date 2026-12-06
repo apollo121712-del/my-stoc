@@ -42,16 +42,64 @@
       "active": true
     },
     {
-      "name": "현대제철",
-      "ticker": "004020.KS",
-      "sector": "철강",
-      "active": false
+      "name": "제룡산업",
+      "ticker": "147830.KQ",
+      "sector": "원전·에너지",
+      "active": true
+    },
+    {
+      "name": "하이록코리아",
+      "ticker": "013030",
+      "sector": "원전·에너지",
+      "active": true
     },
     {
       "name": "센서뷰",
       "ticker": "321370.KQ",
-      "sector": "방산",
-      "active": false
+      "sector": "기타",
+      "active": true
+    },
+    {
+      "name": "인텔리안테크",
+      "ticker": "189300.KQ",
+      "sector": "기타",
+      "active": true
+    },
+    {
+      "name": "LS ELECTRIC",
+      "ticker": "010120.KS",
+      "sector": "원전·에너지",
+      "active": true
+    },
+    {
+      "name": "오르비텍",
+      "ticker": "046120.KQ",
+      "sector": "원전·에너지",
+      "active": true
+    },
+    {
+      "name": "현대제철",
+      "ticker": "004020.KS",
+      "sector": "기타",
+      "active": true
+    },
+    {
+      "name": "아세아시멘트",
+      "ticker": "183190.KS",
+      "sector": "기타",
+      "active": true
+    },
+    {
+      "name": "풍산",
+      "ticker": "103140.KS",
+      "sector": "기타",
+      "active": true
+    },
+    {
+      "name": "아이에스동서",
+      "ticker": "017808.KS",
+      "sector": "기타",
+      "active": true
     }
   ],
   "sector_catalog": {
