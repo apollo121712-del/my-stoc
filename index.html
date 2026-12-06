@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>AI 투트랙 주식 분석기</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --card: #161b22;
+      --card-sub: #1f2630;
+      --border: #30363d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --up: #ff5c5c;
+      --down: #4dabf7;
+      --accent: #58a6ff;
+      --green: #3fb950;
+      --yellow: #d29922;
+      --purple: #a371f7;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 60px;
+    }
+    .container { max-width: 720px; margin: 0 auto; padding: 14px; }
+    header {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 14px; gap: 8px;
+    }
+    .title-wrap h1 { font-size: 1.15rem; font-weight: 700; }
+    .meta { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
+    .header-btns { display: flex; gap: 6px; }
+    button {
+      border: none; border-radius: 8px; cursor: pointer;
+      font-weight: 600; font-size: 0.8rem; transition: opacity 0.15s;
+    }
+    button:active { opacity: 0.75; }
+    .btn-primary { background: var(--accent); color: #0d1117; padding: 8px 12px; }
+    .btn-icon { background: var(--card-sub); color: var(--text); border: 1px solid var(--border); padding: 8px 10px; }
+    .btn-copy {
+      width: 100%; margin-top: 10px; padding: 10px;
+      background: linear-gradient(135deg, #2b3a55, #3d2c5e);
+      color: #fff; border: 1px solid #52437a; font-size: 0.82rem;
+    }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px; margin-bottom: 12px;
+    }
+    .section-title {
+      font-size: 0.92rem; font-weight: 700; margin: 16px 0 8px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .macro-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px;
+    }
+    .macro-item {
+      background: var(--card-sub); border-radius: 8px; padding: 8px 10px;
+      border: 1px solid var(--border);
+    }
+    .macro-name { font-size: 0.72rem; color: var(--muted); }
+    .macro-val { font-size: 0.92rem; font-weight: 700; margin-top: 2px; }
+    .macro-chg { font-size: 0.75rem; font-weight: 600; }
+    .up { color: var(--up); }
+    .down { color: var(--down); }
+    .badge {
+      display: inline-block; padding: 3px 8px; border-radius: 99px;
+      font-size: 0.72rem; font-weight: 700;
+    }
+    .b-strong { background: rgba(255, 92, 92, 0.18); color: var(--up); border: 1px solid rgba(255,92,92,0.4); }
+    .b-interest { background: rgba(63, 185, 80, 0.18); color: var(--green); border: 1px solid rgba(63,185,80,0.4); }
+    .b-hold { background: rgba(210, 153, 34, 0.18); color: var(--yellow); border: 1px solid rgba(210,153,34,0.4); }
+    .b-warn { background: rgba(163, 113, 247, 0.18); color: var(--purple); border: 1px solid rgba(163,113,247,0.4); }
+    .b-neutral { background: var(--card-sub); color: var(--muted); border: 1px solid var(--border); }
+    .outlook-text { font-size: 0.86rem; color: #d0d7de; margin: 8px 0; }
+    .drivers { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .driver-tag {
+      font-size: 0.74rem; background: var(--card-sub); color: var(--accent);
+      padding: 4px 8px; border-radius: 6px; border: 1px solid var(--border);
+    }
+    .tabs { display: flex; gap: 6px; margin-bottom: 10px; }
+    .tab {
+      flex: 1; padding: 8px; text-align: center; border-radius: 8px;
+      background: var(--card); border: 1px solid var(--border);
+      color: var(--muted); font-size: 0.8rem; font-weight: 600; cursor: pointer;
+    }
+    .tab.active { background: var(--accent); color: #0d1117; border-color: var(--accent); }
+    .stock-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .stock-name { font-size: 1.02rem; font-weight: 700; }
+    .stock-ticker { font-size: 0.74rem; color: var(--muted); margin-left: 4px; }
+    .price-box { text-align: right; }
+    .price-now { font-size: 1.02rem; font-weight: 700; }
+    .metrics-strip {
+      display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0;
+      font-size: 0.74rem; color: var(--muted);
+    }
+    .metrics-strip span {
+      background: var(--card-sub); padding: 3px 7px; border-radius: 5px;
+    }
+    .targets-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 10px 0;
+    }
+    .target-box {
+      background: var(--card-sub); border-radius: 8px; padding: 8px; text-align: center;
+      border: 1px solid var(--border);
+    }
+    .target-label { font-size: 0.7rem; color: var(--muted); }
+    .target-price { font-size: 0.86rem; font-weight: 700; margin-top: 2px; }
+    .target-pct { font-size: 0.72rem; margin-top: 1px; }
+    .track-box {
+      background: var(--card-sub); border-radius: 8px; padding: 10px;
+      margin-top: 8px; border-left: 3px solid var(--accent);
+    }
+    .track-box.track-b { border-left-color: var(--purple); }
+    .track-head {
+      display: flex; justify-content: space-between; font-size: 0.8rem;
+      font-weight: 700; margin-bottom: 4px;
+    }
+    .track-comment { font-size: 0.82rem; color: #d0d7de; }
+    .sub-block { margin-top: 8px; font-size: 0.82rem; color: #c9d1d9; }
+    .sub-block strong { color: var(--text); }
+    .news-list { margin-top: 8px; padding-left: 16px; font-size: 0.76rem; color: var(--muted); }
+    .news-list li { margin-bottom: 3px; }
+    .modal-bg {
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.72);
+      z-index: 100; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 18px; width: 100%; max-width: 400px;
+    }
+    .modal h3 { font-size: 1rem; margin-bottom: 10px; }
+    .modal label { display: block; font-size: 0.78rem; color: var(--muted); margin: 10px 0 4px; }
+    .modal input, .modal select {
+      width: 100%; padding: 9px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--bg); color: var(--text); font-size: 0.85rem;
+    }
+    .modal-actions { display: flex; gap: 8px; margin-top: 16px; justify-content: flex-end; }
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      background: #238636; color: #fff; padding: 10px 16px; border-radius: 99px;
+      font-size: 0.82rem; font-weight: 600; display: none; z-index: 200;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.4); white-space: nowrap;
+    }
+    .empty-state { text-align: center; padding: 40px 16px; color: var(--muted); font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="title-wrap">
+        <h1>📊 AI 투트랙 주식 분석</h1>
+        <div class="meta" id="metaInfo">데이터 불러오는 중...</div>
+      </div>
+      <div class="header-btns">
+        <button class="btn-primary" onclick="triggerRun()">⚡ 즉시 분석</button>
+        <button class="btn-icon" onclick="openSettings()" title="설정">⚙️</button>
+      </div>
+    </header>
+
+    <div id="app">
+      <div class="empty-state">data.json을 불러오고 있습니다...</div>
+    </div>
+  </div>
+
+  <div class="modal-bg" id="settingsModal">
+    <div class="modal">
+      <h3>⚙️ 즉시 분석 버튼 설정</h3>
+      <p style="font-size:0.76rem; color:var(--muted);">
+        입력한 정보는 내 스마트폰 브라우저에만 저장되며 외부로 유출되지 않습니다.
+      </p>
+      <label>GitHub 아이디 (Owner)</label>
+      <input id="ghOwner" placeholder="예: honggildong" />
+      <label>저장소 이름 (Repo)</label>
+      <input id="ghRepo" placeholder="예: my-stock-ai" />
+      <label>GitHub 토큰 (Fine-grained PAT / Actions 권한)</label>
+      <input id="ghToken" type="password" placeholder="github_pat_..." />
+      <label>수동 실행 시 분석 모드</label>
+      <select id="runModeSelect">
+        <option value="post_market">심층 투트랙 분석 (Flash)</option>
+        <option value="pre_market">미국장·장전 브리핑 (Flash)</option>
+        <option value="intraday_am">빠른 장중 체크 (Flash-Lite)</option>
+      </select>
+      <div class="modal-actions">
+        <button class="btn-icon" onclick="closeSettings()">닫기</button>
+        <button class="btn-primary" onclick="saveSettings()">저장</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    let globalData = null;
+    let currentTab = 'all';
+
+    const MODE_LABEL = {
+      pre_market: '장전 07시',
+      intraday_am: '장중 10시',
+      intraday_pm: '장중 13시',
+      post_market: '장마감 16시'
+    };
+
+    function showToast(msg, isErr = false) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.style.background = isErr ? '#da3633' : '#238636';
+      el.style.display = 'block';
+      setTimeout(() => { el.style.display = 'none'; }, 2800);
+    }
+
+    function fmtNum(n) {
+      if (n === null || n === undefined || isNaN(n)) return '-';
+      return Number(n).toLocaleString('ko-KR');
+    }
+
+    function pctDiff(target, curr) {
+      if (!target || !curr) return '';
+      const d = ((target - curr) / curr) * 100;
+      const sign = d > 0 ? '+' : '';
+      const cls = d >= 0 ? 'up' : 'down';
+      return `<div class="target-pct ${cls}">${sign}${d.toFixed(1)}%</div>`;
+    }
+
+    function badgeClass(text = '') {
+      if (text.includes('강력') || text.includes('공격')) return 'b-strong';
+      if (text.includes('관심') || text.includes('매수')) return 'b-interest';
+      if (text.includes('관망') || text.includes('중립')) return 'b-hold';
+      if (text.includes('함정') || text.includes('주의') || text.includes('방어')) return 'b-warn';
+      return 'b-neutral';
+    }
+
+    async function loadData() {
+      try {
+        const res = await fetch(`./data.json?t=${Date.now()}`);
+        if (!res.ok) throw new Error('아직 data.json이 생성되지 않았습니다.');
+        globalData = await res.json();
+        render();
+      } catch (e) {
+        document.getElementById('metaInfo').textContent = '데이터 없음';
+        document.getElementById('app').innerHTML = `
+          <div class="card empty-state">
+            아직 분석 데이터(<code>data.json</code>)가 없습니다.<br><br>
+            GitHub Actions에서 <strong>Run workflow</strong>를 1회 실행하거나,<br>
+            우측 상단 ⚙️ 설정 후 <strong>⚡ 즉시 분석</strong>을 눌러주세요.
+          </div>`;
+      }
+    }
+
+    function render() {
+      const d = globalData;
+      const a = d.analysis || {};
+      const ms = a.market_summary || {};
+      const raw = d.raw_metrics || {};
+
+      document.getElementById('metaInfo').textContent =
+        `${d.updated_at || '-'} · ${MODE_LABEL[d.mode] || d.mode} (${d.model_used || ''})`;
+
+      const macroHtml = Object.entries(d.macro || {}).map(([k, v]) => {
+        if (v.error) return '';
+        const cls = v.change_pct >= 0 ? 'up' : 'down';
+        const sign = v.change_pct > 0 ? '+' : '';
+        return `
+          <div class="macro-item">
+            <div class="macro-name">${k}</div>
+            <div class="macro-val">${fmtNum(v.price)}</div>
+            <div class="macro-chg ${cls}">${sign}${v.change_pct}%</div>
+          </div>`;
+      }).join('');
+
+      const picksHtml = (a.top_picks || []).map(p => {
+        const curr = p.current_price || (raw[p.ticker] ? raw[p.ticker].price : 0);
+        return `
+          <div class="card">
+            <div class="stock-header">
+              <div>
+                <span class="stock-name">${p.name}</span>
+                <span class="stock-ticker">${p.ticker}</span>
+              </div>
+              <span class="badge ${badgeClass(p.consensus)}">${p.consensus}</span>
+            </div>
+            <div class="outlook-text">${p.reason || ''}</div>
+            <div class="targets-grid">
+              <div class="target-box">
+                <div class="target-label">현재가</div>
+                <div class="target-price">${fmtNum(curr)}원</div>
+              </div>
+              <div class="target-box">
+                <div class="target-label">1차 목표가</div>
+                <div class="target-price">${fmtNum(p.target_1)}원</div>
+                ${pctDiff(p.target_1, curr)}
+              </div>
+              <div class="target-box">
+                <div class="target-label">2차 / 손절</div>
+                <div class="target-price">${fmtNum(p.target_2)}</div>
+                <div class="target-pct down">손절 ${fmtNum(p.stop_loss)}</div>
+              </div>
+            </div>
+          </div>`;
+      }).join('');
+
+      const list = (a.stock_analyses || []).filter(s => {
+        if (currentTab === 'my') return s.is_my_stock === true;
+        if (currentTab === 'pick') return s.is_my_stock === false;
+        return true;
+      });
+
+      const stocksHtml = list.map(s => {
+        const m = raw[s.ticker] || {};
+        const curr = m.price || 0;
+        const chgCls = (m.change_pct || 0) >= 0 ? 'up' : 'down';
+        const chgSign = (m.change_pct || 0) > 0 ? '+' : '';
+        const ta = s.track_a_masters || {};
+        const tb = s.track_b_pure_ai || {};
+        const tg = s.targets || {};
+
+        const newsHtml = (m.news && m.news.length)
+          ? `<ul class="news-list">${m.news.map(n => `<li>${n}</li>`).join('')}</ul>`
+          : '';
+
+        return `
+          <div class="card">
+            <div class="stock-header">
+              <div>
+                <span class="stock-name">${s.name}</span>
+                <span class="stock-ticker">${s.ticker}</span>
+                <div style="margin-top:4px;">
+                  <span class="badge ${badgeClass(s.consensus)}">${s.consensus}</span>
+                  ${s.is_my_stock ? '<span class="badge b-neutral">관심종목</span>' : '<span class="badge b-neutral">AI발굴</span>'}
+                </div>
+              </div>
+              <div class="price-box">
+                <div class="price-now">${fmtNum(curr)}원</div>
+                <div class="macro-chg ${chgCls}">${chgSign}${m.change_pct ?? '-'}%</div>
+              </div>
+            </div>
+
+            <div class="metrics-strip">
+              <span>PER ${m.per ?? '-'}</span>
+              <span>PBR ${m.pbr ?? '-'}</span>
+              <span>ROE ${m.roe_pct ?? '-'}%</span>
+              <span>RSI ${m.rsi14 ?? '-'}</span>
+              <span>거래량 ${m.vol_ratio ?? '-'}x</span>
+            </div>
+
+            <div class="targets-grid">
+              <div class="target-box">
+                <div class="target-label">1차 목표(보수)</div>
+                <div class="target-price">${fmtNum(tg.target_1_conservative)}원</div>
+                ${pctDiff(tg.target_1_conservative, curr)}
+              </div>
+              <div class="target-box">
+                <div class="target-label">2차 목표(낙관)</div>
+                <div class="target-price">${fmtNum(tg.target_2_optimistic)}원</div>
+                ${pctDiff(tg.target_2_optimistic, curr)}
+              </div>
+              <div class="target-box">
+                <div class="target-label">재검토(손절)</div>
+                <div class="target-price down">${fmtNum(tg.stop_loss_review)}원</div>
+                ${pctDiff(tg.stop_loss_review, curr)}
+              </div>
+            </div>
+
+            <div class="track-box">
+              <div class="track-head">
+                <span>🏛️ Track A. 거장 기준</span>
+                <span>${ta.score ?? '-'}점 · ${ta.verdict || '-'}</span>
+              </div>
+              <div class="track-comment">${ta.comment || ''}</div>
+            </div>
+
+            <div class="track-box track-b">
+              <div class="track-head">
+                <span>🧠 Track B. 순수 AI</span>
+                <span>${tb.score ?? '-'}점 · ${tb.verdict || '-'}</span>
+              </div>
+              <div class="track-comment">${tb.comment || ''}</div>
+            </div>
+
+            <div class="sub-block"><strong>📈 향후 흐름:</strong> ${s.outlook || '-'}</div>
+            <div class="sub-block"><strong>⚠️ 핵심 리스크:</strong> ${s.risk || '-'}</div>
+            ${newsHtml}
+
+            <button class="btn-copy" onclick="copyForPro('${s.ticker}')">
+              📋 Gemini Pro 최종 검증용 데이터 복사
+            </button>
+          </div>`;
+      }).join('');
+
+      document.getElementById('app').innerHTML = `
+        <div class="macro-grid">${macroHtml}</div>
+
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong>🌏 코스피 & 거시 브리핑</strong>
+            <span class="badge ${badgeClass(ms.market_mode)}">시장 모드: ${ms.market_mode || '-'}</span>
+          </div>
+          <div class="outlook-text">${ms.kospi_outlook || ''}</div>
+          <div class="drivers">
+            ${(ms.key_drivers || []).map(k => `<span class="driver-tag"># ${k}</span>`).join('')}
+          </div>
+        </div>
+
+        <div class="section-title">🏆 오늘의 투트랙 추천 TOP</div>
+        ${picksHtml || '<div class="card empty-state">추천 종목 없음</div>'}
+
+        <div class="section-title">🔍 종목별 투트랙 심층 분석</div>
+        <div class="tabs">
+          <div class="tab ${currentTab==='all'?'active':''}" onclick="setTab('all')">전체 (${(a.stock_analyses||[]).length})</div>
+          <div class="tab ${currentTab==='my'?'active':''}" onclick="setTab('my')">내 관심종목</div>
+          <div class="tab ${currentTab==='pick'?'active':''}" onclick="setTab('pick')">AI 발굴</div>
+        </div>
+        ${stocksHtml || '<div class="card empty-state">표시할 종목이 없습니다.</div>'}
+      `;
+    }
+
+    function setTab(t) {
+      currentTab = t;
+      render();
+    }
+
+    async function copyForPro(ticker) {
+      const s = (globalData.analysis.stock_analyses || []).find(x => x.ticker === ticker);
+      const m = (globalData.raw_metrics || {})[ticker] || {};
+      if (!s) return;
+
+      const text = `[Gemini Pro 최종 매수 검증 요청]
+아래 1차 자동 분석 데이터를 바탕으로, 내가 놓친 치명적 악재·가치 함정·경쟁사 대비 리스크가 없는지 냉철하게 송곳 검증해 줘.
+
+■ 종목: ${s.name} (${s.ticker}) | 기준일: ${globalData.updated_at}
+■ 현재가: ${fmtNum(m.price)}원 (${m.change_pct}%) | 20일선: ${fmtNum(m.ma20)} | 60일선: ${fmtNum(m.ma60)}
+■ 재무/기술: PER ${m.per ?? '-'} / PBR ${m.pbr ?? '-'} / ROE ${m.roe_pct ?? '-'}% / RSI ${m.rsi14 ?? '-'} / 거래량비율 ${m.vol_ratio ?? '-'}x
+■ 최근 뉴스:
+${(m.news || []).map(n => '- ' + n).join('\n') || '- 없음'}
+
+■ 1차 AI 분석 요약:
+- 합의 등급: ${s.consensus}
+- Track A(거장): ${s.track_a_masters?.score}점 (${s.track_a_masters?.verdict}) - ${s.track_a_masters?.comment}
+- Track B(순수AI): ${s.track_b_pure_ai?.score}점 (${s.track_b_pure_ai?.verdict}) - ${s.track_b_pure_ai?.comment}
+- 제시된 목표가: 1차 ${fmtNum(s.targets?.target_1_conservative)}원 / 2차 ${fmtNum(s.targets?.target_2_optimistic)}원 / 손절 ${fmtNum(s.targets?.stop_loss_review)}원
+- 1차 전망: ${s.outlook}
+- 1차 리스크: ${s.risk}
+
+[요청사항]
+1. 현재 시점(최신 공시·업황 기준)에서 1차 분석이 놓친 핵심 변수나 반론을 짚어줘.
+2. 제시된 1차/2차 목표가와 손절 라인이 합리적인지 재평가해 줘.
+3. 최종 매수 진입 전략(분할 매수 구간 또는 관망 사유)을 명확히 제시해 줘.`;
+
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast('복사 완료! Gemini Pro 채팅창에 붙여넣으세요.');
+      } catch {
+        prompt('아래 내용을 복사하세요:', text);
+      }
+    }
+
+    function openSettings() {
+      document.getElementById('ghOwner').value = localStorage.getItem('ghOwner') || '';
+      document.getElementById('ghRepo').value = localStorage.getItem('ghRepo') || '';
+      document.getElementById('ghToken').value = localStorage.getItem('ghToken') || '';
+      document.getElementById('runModeSelect').value = localStorage.getItem('runMode') || 'post_market';
+      document.getElementById('settingsModal').classList.add('open');
+    }
+    function closeSettings() {
+      document.getElementById('settingsModal').classList.remove('open');
+    }
+    function saveSettings() {
+      localStorage.setItem('ghOwner', document.getElementById('ghOwner').value.trim());
+      localStorage.setItem('ghRepo', document.getElementById('ghRepo').value.trim());
+      localStorage.setItem('ghToken', document.getElementById('ghToken').value.trim());
+      localStorage.setItem('runMode', document.getElementById('runModeSelect').value);
+      closeSettings();
+      showToast('설정이 저장되었습니다.');
+    }
+
+    async function triggerRun() {
+      const owner = localStorage.getItem('ghOwner');
+      const repo = localStorage.getItem('ghRepo');
+      const token = localStorage.getItem('ghToken');
+      const mode = localStorage.getItem('runMode') || 'post_market';
+
+      if (!owner || !repo || !token) {
+        openSettings();
+        showToast('먼저 GitHub 연동 정보를 입력해 주세요.', true);
+        return;
+      }
+
+      if (!confirm('지금 최신 데이터로 AI 분석을 실행할까요? (완료까지 약 1~2분 소요)')) return;
+
+      try {
+        const res = await fetch(
+          `https://api.github.com/repos/${owner}/${repo}/actions/workflows/stock_bot.yml/dispatches`,
+          {
+            method: 'POST',
+            headers: {
+              'Authorization': `Bearer ${token}`,
+              'Accept': 'application/vnd.github+json',
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ ref: 'main', inputs: { run_mode: mode } })
+          }
+        );
+        if (res.status === 204) {
+          showToast('분석 시작됨! 1~2분 뒤 새로고침하세요.');
+        } else {
+          const err = await res.json().catch(() => ({}));
+          showToast(`실행 실패: ${err.message || res.status}`, true);
+        }
+      } catch (e) {
+        showToast('네트워크 오류가 발생했습니다.', true);
+      }
+    }
+
+    loadData();
+  </script>
+</body>
+</html>

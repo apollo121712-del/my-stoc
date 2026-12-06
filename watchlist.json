@@ -1,0 +1,20 @@
+{
+  "my_stocks": [
+    {"name": "현대차", "ticker": "005380.KS", "sector": "자동차"},
+    {"name": "삼성중공업", "ticker": "010140.KS", "sector": "조선"},
+    {"name": "한화엔진", "ticker": "082740.KS", "sector": "조선기자재"},
+    {"name": "삼성전자", "ticker": "005930.KS", "sector": "반도체"},
+    {"name": "SK하이닉스", "ticker": "000660.KS", "sector": "반도체"},
+    {"name": "에스피지", "ticker": "058610.KQ", "sector": "로봇·감속기"}
+  ],
+  "kospi_pool": [
+    {"name": "기아", "ticker": "000270.KS", "sector": "자동차"},
+    {"name": "HD현대중공업", "ticker": "329180.KS", "sector": "조선"},
+    {"name": "한화에어로스페이스", "ticker": "012450.KS", "sector": "방산"},
+    {"name": "KB금융", "ticker": "105560.KS", "sector": "금융"},
+    {"name": "셀트리온", "ticker": "068270.KS", "sector": "바이오"},
+    {"name": "NAVER", "ticker": "035420.KS", "sector": "인터넷"},
+    {"name": "두산에너빌리티", "ticker": "034020.KS", "sector": "원전·에너지"},
+    {"name": "현대제철", "ticker": "004020.KS", "sector": "철강"}
+  ]
+}
