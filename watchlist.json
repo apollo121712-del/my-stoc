@@ -1,20 +1,197 @@
 {
-  "my_stocks": [
-    {"name": "현대차", "ticker": "005380.KS", "sector": "자동차"},
-    {"name": "삼성중공업", "ticker": "010140.KS", "sector": "조선"},
-    {"name": "한화엔진", "ticker": "082740.KS", "sector": "조선기자재"},
-    {"name": "삼성전자", "ticker": "005930.KS", "sector": "반도체"},
-    {"name": "SK하이닉스", "ticker": "000660.KS", "sector": "반도체"},
-    {"name": "에스피지", "ticker": "058610.KQ", "sector": "로봇·감속기"}
+  "selected_sectors": [
+    "반도체",
+    "조선",
+    "로봇"
   ],
-  "kospi_pool": [
-    {"name": "기아", "ticker": "000270.KS", "sector": "자동차"},
-    {"name": "HD현대중공업", "ticker": "329180.KS", "sector": "조선"},
-    {"name": "한화에어로스페이스", "ticker": "012450.KS", "sector": "방산"},
-    {"name": "KB금융", "ticker": "105560.KS", "sector": "금융"},
-    {"name": "셀트리온", "ticker": "068270.KS", "sector": "바이오"},
-    {"name": "NAVER", "ticker": "035420.KS", "sector": "인터넷"},
-    {"name": "두산에너빌리티", "ticker": "034020.KS", "sector": "원전·에너지"},
-    {"name": "현대제철", "ticker": "004020.KS", "sector": "철강"}
-  ]
+  "my_stocks": [
+    {
+      "name": "현대차",
+      "ticker": "005380.KS",
+      "sector": "자동차",
+      "active": true
+    },
+    {
+      "name": "삼성중공업",
+      "ticker": "010140.KS",
+      "sector": "조선",
+      "active": true
+    },
+    {
+      "name": "한화엔진",
+      "ticker": "082740.KS",
+      "sector": "조선",
+      "active": true
+    },
+    {
+      "name": "삼성전자",
+      "ticker": "005930.KS",
+      "sector": "반도체",
+      "active": true
+    },
+    {
+      "name": "SK하이닉스",
+      "ticker": "000660.KS",
+      "sector": "반도체",
+      "active": true
+    },
+    {
+      "name": "에스피지",
+      "ticker": "058610.KQ",
+      "sector": "로봇",
+      "active": true
+    },
+    {
+      "name": "현대제철",
+      "ticker": "004020.KS",
+      "sector": "철강",
+      "active": false
+    },
+    {
+      "name": "센서뷰",
+      "ticker": "321370.KQ",
+      "sector": "방산",
+      "active": false
+    }
+  ],
+  "sector_catalog": {
+    "반도체": [
+      {
+        "name": "삼성전자",
+        "ticker": "005930.KS"
+      },
+      {
+        "name": "SK하이닉스",
+        "ticker": "000660.KS"
+      },
+      {
+        "name": "한미반도체",
+        "ticker": "042700.KS"
+      },
+      {
+        "name": "리노공업",
+        "ticker": "058470.KQ"
+      }
+    ],
+    "조선": [
+      {
+        "name": "HD현대중공업",
+        "ticker": "329180.KS"
+      },
+      {
+        "name": "삼성중공업",
+        "ticker": "010140.KS"
+      },
+      {
+        "name": "한화오션",
+        "ticker": "042660.KS"
+      },
+      {
+        "name": "한화엔진",
+        "ticker": "082740.KS"
+      }
+    ],
+    "로봇": [
+      {
+        "name": "레인보우로보틱스",
+        "ticker": "277810.KQ"
+      },
+      {
+        "name": "두산로보틱스",
+        "ticker": "454910.KS"
+      },
+      {
+        "name": "에스피지",
+        "ticker": "058610.KQ"
+      },
+      {
+        "name": "로보티즈",
+        "ticker": "108490.KQ"
+      }
+    ],
+    "자동차": [
+      {
+        "name": "현대차",
+        "ticker": "005380.KS"
+      },
+      {
+        "name": "기아",
+        "ticker": "000270.KS"
+      },
+      {
+        "name": "현대모비스",
+        "ticker": "012330.KS"
+      }
+    ],
+    "방산": [
+      {
+        "name": "한화에어로스페이스",
+        "ticker": "012450.KS"
+      },
+      {
+        "name": "LIG넥스원",
+        "ticker": "079550.KS"
+      },
+      {
+        "name": "현대로템",
+        "ticker": "064350.KS"
+      }
+    ],
+    "원전·에너지": [
+      {
+        "name": "두산에너빌리티",
+        "ticker": "034020.KS"
+      },
+      {
+        "name": "현대건설",
+        "ticker": "000720.KS"
+      },
+      {
+        "name": "HD현대일렉트릭",
+        "ticker": "267260.KS"
+      }
+    ],
+    "바이오": [
+      {
+        "name": "삼성바이오로직스",
+        "ticker": "207940.KS"
+      },
+      {
+        "name": "셀트리온",
+        "ticker": "068270.KS"
+      },
+      {
+        "name": "알테오젠",
+        "ticker": "196170.KQ"
+      }
+    ],
+    "금융": [
+      {
+        "name": "KB금융",
+        "ticker": "105560.KS"
+      },
+      {
+        "name": "신한지주",
+        "ticker": "055550.KS"
+      },
+      {
+        "name": "메리츠금융지주",
+        "ticker": "138040.KS"
+      }
+    ],
+    "인터넷·AI": [
+      {
+        "name": "NAVER",
+        "ticker": "035420.KS"
+      },
+      {
+        "name": "카카오",
+        "ticker": "035720.KS"
+      },
+      {
+        "name": "삼성SDS",
+        "ticker": "018260.KS"
+      }
+    ]
+  }
 }

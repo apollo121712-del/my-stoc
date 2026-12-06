@@ -13,7 +13,6 @@ NOW_KST = datetime.now(KST)
 
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")
 
-# 기본 우선순위 모델 목록 (404/429 발생 시 다음 모델로 자동 전환)
 MODEL_CANDIDATES_MAIN = [
     os.environ.get("GEMINI_MODEL_MAIN", "gemini-4-hydrogen"),
     "gemini-3.8-flash",
@@ -29,23 +28,21 @@ MODEL_CANDIDATES_LITE = [
 ]
 
 def detect_mode():
-    """실행 시각(KST) 또는 수동 입력에 따라 분석 모드 결정"""
     manual_mode = os.environ.get("RUN_MODE", "auto")
     if manual_mode != "auto":
         return manual_mode
     hour = NOW_KST.hour
     if hour < 9:
-        return "pre_market"      # 07:00 장전 2시간 전
+        return "pre_market"
     elif hour < 12:
-        return "intraday_am"     # 10:00 장 시작 1시간 후
+        return "intraday_am"
     elif hour < 15:
-        return "intraday_pm"     # 13:00 장 시작 4시간 후
+        return "intraday_pm"
     else:
-        return "post_market"     # 16:00 장 마감 30분 후
+        return "post_market"
 
-# ===== 2. 무료 데이터 수집 =====
+# ===== 2. 무료 데이터 수집 (3년 장기 사이클 포함) =====
 def get_macro_data():
-    """미국 주요 지수, 환율, 코스피 수집"""
     symbols = {
         "KOSPI": "^KS11",
         "S&P500": "^GSPC",
@@ -56,12 +53,19 @@ def get_macro_data():
     macro = {}
     for label, sym in symbols.items():
         try:
-            hist = yf.Ticker(sym).history(period="5d")
+            hist = yf.Ticker(sym).history(period="1y")
             if len(hist) >= 2:
                 curr = float(hist["Close"].iloc[-1])
                 prev = float(hist["Close"].iloc[-2])
                 chg = ((curr - prev) / prev) * 100
-                macro[label] = {"price": round(curr, 2), "change_pct": round(chg, 2)}
+                high_1y = float(hist["Close"].max())
+                low_1y = float(hist["Close"].min())
+                pos_1y = round(((curr - low_1y) / max(high_1y - low_1y, 1e-9)) * 100, 1)
+                macro[label] = {
+                    "price": round(curr, 2),
+                    "change_pct": round(chg, 2),
+                    "pos_52w_pct": pos_1y
+                }
         except Exception as e:
             macro[label] = {"error": str(e)}
     return macro
@@ -71,10 +75,10 @@ def calc_rsi(series, period=14):
     gain = delta.clip(lower=0).rolling(window=period).mean()
     loss = -delta.clip(upper=0).rolling(window=period).mean()
     rs = gain / loss.replace(0, 1e-9)
-    return round(float((100 - (100 / (1 + rs))).iloc[-1]), 1)
+    val = (100 - (100 / (1 + rs))).iloc[-1]
+    return round(float(val), 1) if pd.notna(val) else 50.0
 
 def get_news_headlines(query, limit=3):
-    """Google News RSS에서 무료로 최신 뉴스 헤드라인 수집"""
     try:
         q = urllib.parse.quote(f"{query} 주가")
         url = f"https://news.google.com/rss/search?q={q}&hl=ko&gl=KR&ceid=KR:ko"
@@ -84,20 +88,47 @@ def get_news_headlines(query, limit=3):
         return []
 
 def collect_stock_metrics(item):
-    """종목별 시세·기술적 지표·재무지표·최신 뉴스 수집"""
+    """종목별 최근 3년 장기 사이클 지표 + 단기 기술적 지표 + 재무 + 뉴스 수집"""
     ticker = item["ticker"]
     try:
         t = yf.Ticker(ticker)
-        hist = t.history(period="3mo")
-        if len(hist) < 2:
+        hist = t.history(period="3y")
+        if len(hist) < 5:
             return None
 
-        curr = float(hist["Close"].iloc[-1])
-        prev = float(hist["Close"].iloc[-2])
+        close = hist["Close"]
+        curr = float(close.iloc[-1])
+        prev = float(close.iloc[-2])
         chg_pct = round(((curr - prev) / prev) * 100, 2)
-        ma20 = round(float(hist["Close"].tail(20).mean()), 0)
-        ma60 = round(float(hist["Close"].tail(60).mean()), 0)
-        rsi = calc_rsi(hist["Close"])
+
+        ma20 = round(float(close.tail(20).mean()), 0)
+        ma60 = round(float(close.tail(60).mean()), 0)
+        ma200 = round(float(close.tail(200).mean()), 0) if len(close) >= 200 else ma60
+
+        # 52주(1년) 및 3년 사이클 위치 계산 (0% = 바닥, 100% = 고점)
+        c1y = close.tail(250)
+        low_52w, high_52w = float(c1y.min()), float(c1y.max())
+        pos_52w = round(((curr - low_52w) / max(high_52w - low_52w, 1e-9)) * 100, 1)
+
+        low_3y, high_3y = float(close.min()), float(close.max())
+        pos_3y = round(((curr - low_3y) / max(high_3y - low_3y, 1e-9)) * 100, 1)
+
+        ret_1y = round(((curr - float(c1y.iloc[0])) / max(float(c1y.iloc[0]), 1e-9)) * 100, 1)
+        ret_3y = round(((curr - float(close.iloc[0])) / max(float(close.iloc[0]), 1e-9)) * 100, 1)
+
+        # 장기 추세 요약
+        if curr > ma20 > ma60 > ma200:
+            trend = "장기 정배열(상승 추세)"
+        elif curr < ma20 < ma60 < ma200:
+            trend = "장기 역배열(하락 추세)"
+        elif curr > ma200 and curr < ma20:
+            trend = "장기 상승 중 단기 조정"
+        elif curr < ma200 and curr > ma20:
+            trend = "바닥권 단기 반등 시도"
+        else:
+            trend = "횡보/혼조"
+
+        rsi = calc_rsi(close)
         vol_avg = float(hist["Volume"].tail(20).mean()) or 1
         vol_ratio = round(float(hist["Volume"].iloc[-1]) / vol_avg, 2)
 
@@ -110,37 +141,31 @@ def collect_stock_metrics(item):
             "name": item["name"],
             "ticker": ticker,
             "sector": item.get("sector", ""),
+            "is_my_stock": item.get("is_my_stock", False),
             "price": round(curr, 0),
             "change_pct": chg_pct,
             "ma20": ma20,
             "ma60": ma60,
+            "ma200": ma200,
+            "trend": trend,
+            "pos_52w_pct": pos_52w,
+            "pos_3y_pct": pos_3y,
+            "ret_1y_pct": ret_1y,
+            "ret_3y_pct": ret_3y,
+            "high_3y": round(high_3y, 0),
+            "low_3y": round(low_3y, 0),
             "rsi14": rsi,
             "vol_ratio": vol_ratio,
             "per": round(per, 2) if isinstance(per, (int, float)) else None,
             "pbr": round(pbr, 2) if isinstance(pbr, (int, float)) else None,
             "roe_pct": round(roe * 100, 1) if isinstance(roe, (int, float)) else None,
-            "news": get_news_headlines(item["name"], limit=3)
+            "news": get_news_headlines(item["name"], limit=2)
         }
     except Exception:
         return None
 
-def screen_pool(pool_metrics, top_n=4):
-    """1차 코드 스크리닝: 저평가 + 과매도/거래량 유입 기준 상위 종목 추출"""
-    def score(s):
-        pts = 0
-        if s["pbr"] and 0 < s["pbr"] <= 1.2: pts += 2
-        if s["per"] and 0 < s["per"] <= 15: pts += 2
-        if s["roe_pct"] and s["roe_pct"] >= 8: pts += 2
-        if s["rsi14"] <= 40: pts += 2
-        if s["vol_ratio"] >= 1.3 and s["change_pct"] > 0: pts += 2
-        return pts
-
-    ranked = sorted(pool_metrics, key=score, reverse=True)
-    return ranked[:top_n]
-
-# ===== 3. Gemini API 호출 (자동 모델 탐색 및 Fallback 포함) =====
+# ===== 3. Gemini API 호출 (자동 모델 탐색 + Fallback) =====
 def discover_available_models():
-    """내 API 키에서 사용 가능한 generateContent 지원 모델 목록 조회"""
     try:
         url = f"https://generativelanguage.googleapis.com/v1beta/models?key={GEMINI_API_KEY}"
         resp = requests.get(url, timeout=30)
@@ -159,9 +184,8 @@ def discover_available_models():
         return []
 
 def call_gemini(prompt, candidate_models):
-    """후보 모델을 순서대로 시도하고, 모두 실패 시 API에서 사용 가능한 모델을 자동 탐색해 호출"""
     tried = []
-    queue = list(dict.fromkeys(candidate_models))  # 중복 제거
+    queue = list(dict.fromkeys(candidate_models))
     payload = {
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {
@@ -169,7 +193,6 @@ def call_gemini(prompt, candidate_models):
             "responseMimeType": "application/json"
         }
     }
-
     last_error = None
     discovered = False
 
@@ -190,7 +213,6 @@ def call_gemini(prompt, candidate_models):
         print(f"[안내] {model_name} 실패 (HTTP {resp.status_code}): {resp.text[:200]}")
         last_error = f"HTTP {resp.status_code}: {resp.text[:300]}"
 
-        # 후보 목록이 소진되면 계정에서 실제 사용 가능한 모델 자동 탐색
         if not queue and not discovered:
             discovered = True
             auto_models = discover_available_models()
@@ -201,49 +223,73 @@ def call_gemini(prompt, candidate_models):
 
     raise RuntimeError(f"모든 Gemini 모델 호출 실패 (시도: {tried}) / 마지막 오류: {last_error}")
 
-def build_prompt(mode, macro, my_stocks, screened_stocks):
+def build_prompt(mode, macro, selected_sectors, all_metrics):
     mode_desc = {
         "pre_market": "장 시작 2시간 전 (미국장 마감·환율·야간 뉴스 중심 코스피 예상 흐름 분석)",
         "intraday_am": "장 시작 1시간 후 (시초가 흐름 및 변동 종목 빠른 점검)",
         "intraday_pm": "장 시작 4시간 후 (오후장 추세 유지 여부 및 수급 점검)",
-        "post_market": "장 마감 30분 후 (확정 종가 기반 투트랙 심층 분석, 목표가 산출 및 추천)"
+        "post_market": "장 마감 30분 후 (확정 종가 및 3년 사이클 기반 투트랙 심층 분석·섹터별 추천)"
     }.get(mode, "수시 점검")
 
     return f"""
 당신은 한국 주식(코스피/코스닥) 스윙·중장기 투자 전문 AI 애널리스트입니다.
-반드시 아래에 제공된 실제 시세·재무·뉴스 데이터만 사실 근거로 삼고, 없는 뉴스나 수치를 지어내지 마세요.
-단, 산업 구조·밸류체인·역사적 시장 패턴 해석에는 학습된 지식을 적극 활용하세요.
+반드시 아래 제공된 실제 시세·3년 장기 사이클 위치(pos_3y_pct, ma200, ret_1y_pct 등)·재무·뉴스 데이터만 사실 근거로 삼고, 없는 뉴스나 수치를 지어내지 마세요.
+단, 산업별 사이클(반도체·조선·로봇·방산 등), 밸류체인, 역사적 상승/하락 패턴 해석에는 학습된 지식을 적극 활용하세요.
 
 [실행 시점]: {NOW_KST.strftime('%Y-%m-%d %H:%M KST')} / 모드: {mode_desc}
 [거시·시장 데이터]: {json.dumps(macro, ensure_ascii=False)}
-[내 관심 종목 데이터]: {json.dumps(my_stocks, ensure_ascii=False)}
-[1차 스크리닝 후보 종목]: {json.dumps(screened_stocks, ensure_ascii=False)}
+[사용자 선택 관심 섹터]: {json.dumps(selected_sectors, ensure_ascii=False)}
+[수집된 종목별 3년 사이클·재무·뉴스 데이터]: {json.dumps(all_metrics, ensure_ascii=False)}
 
 아래 JSON 스키마를 정확히 지켜 한국어로 응답하세요:
 {{
   "market_summary": {{
     "kospi_outlook": "코스피 향후 흐름 및 미국장 영향 요약 (3~4문장)",
     "market_mode": "공격 / 중립 / 방어 중 택1",
+    "cycle_diagnosis": "현재 코스피 및 거시경제 사이클 위치 진단 1~2문장",
     "key_drivers": ["핵심 변수 1", "핵심 변수 2", "핵심 변수 3"]
   }},
+  "sector_analyses": [
+    {{
+      "sector": "선택된 관심 섹터명",
+      "cycle_stage": "바닥권 / 회복 초기 / 본격 확장 / 과열 경계 / 조정기 중 택1",
+      "outlook": "해당 섹터의 업황 사이클 및 향후 3~6개월 흐름 분석 (2~3문장)",
+      "key_catalyst": "핵심 상승 모멘텀 1문장",
+      "recommended_stocks": [
+        {{
+          "name": "종목명",
+          "ticker": "티커",
+          "current_price": 0,
+          "target_1": 0,
+          "target_2": 0,
+          "stop_loss": 0,
+          "consensus": "강력 추천 / 선제적 관심 / 관망 중 택1",
+          "reason": "이 섹터에서 이 종목을 추천하는 구체적 이유 (3년 사이클·재무·모멘텀 근거)"
+        }}
+      ]
+    }}
+  ],
   "top_picks": [
     {{
       "name": "종목명",
       "ticker": "티커",
+      "sector": "섹터명",
       "consensus": "강력 추천 / 선제적 관심 / 관망 / 가치 함정 경계 중 택1",
       "current_price": 0,
       "target_1": 0,
       "target_2": 0,
       "stop_loss": 0,
-      "reason": "핵심 추천/선정 사유 2문장"
+      "reason": "전체 종목 중 최우선 추천 사유 2문장"
     }}
   ],
   "stock_analyses": [
     {{
       "name": "종목명",
       "ticker": "티커",
+      "sector": "섹터명",
       "is_my_stock": true,
       "consensus": "강력 추천 / 선제적 관심 / 관망 / 가치 함정 경계",
+      "cycle_comment": "최근 3년 주가 위치(pos_3y_pct)와 200일선 기준 사이클 해석 1문장",
       "track_a_masters": {{
         "score": 0,
         "verdict": "매수 / 관망 / 주의",
@@ -252,7 +298,7 @@ def build_prompt(mode, macro, my_stocks, screened_stocks):
       "track_b_pure_ai": {{
         "score": 0,
         "verdict": "매수 / 관망 / 주의",
-        "comment": "공식에 얽매이지 않은 산업·업황·밸류체인·수주 모멘텀 종합 의견"
+        "comment": "공식에 얽매이지 않은 산업 사이클·밸류체인·수주 모멘텀 종합 의견"
       }},
       "targets": {{
         "target_1_conservative": 0,
@@ -274,20 +320,49 @@ def main():
     with open("watchlist.json", "r", encoding="utf-8") as f:
         wl = json.load(f)
 
-    macro = get_macro_data()
-    my_metrics = [m for m in (collect_stock_metrics(s) for s in wl["my_stocks"]) if m]
-    pool_metrics = [m for m in (collect_stock_metrics(s) for s in wl["kospi_pool"]) if m]
-    screened = screen_pool(pool_metrics, top_n=4)
+    selected_sectors = wl.get("selected_sectors", [])
+    sector_catalog = wl.get("sector_catalog", {})
+    my_stocks_raw = [s for s in wl.get("my_stocks", []) if s.get("active", True)]
 
-    prompt = build_prompt(mode, macro, my_metrics, screened)
+    # 분석 대상 종목 취합 (중복 제거, 관심 종목 우선 + 선택된 섹터 종목)
+    target_map = {}
+    for s in my_stocks_raw:
+        target_map[s["ticker"]] = {
+            "name": s["name"],
+            "ticker": s["ticker"],
+            "sector": s.get("sector", "기타"),
+            "is_my_stock": True
+        }
+
+    for sec in selected_sectors:
+        for s in sector_catalog.get(sec, []):
+            if s["ticker"] in target_map:
+                target_map[s["ticker"]]["sector"] = sec
+            else:
+                target_map[s["ticker"]] = {
+                    "name": s["name"],
+                    "ticker": s["ticker"],
+                    "sector": sec,
+                    "is_my_stock": False
+                }
+
+    # 무료 API 토큰 안정성을 위해 최대 18개 종목으로 제한
+    target_list = list(target_map.values())[:18]
+    print(f"분석 대상 종목 수: {len(target_list)}개 / 관심 섹터: {selected_sectors}")
+
+    macro = get_macro_data()
+    all_metrics = [m for m in (collect_stock_metrics(s) for s in target_list) if m]
+
+    prompt = build_prompt(mode, macro, selected_sectors, all_metrics)
     ai_result, used_model = call_gemini(prompt, candidates)
 
     output = {
         "updated_at": NOW_KST.strftime("%Y-%m-%d %H:%M KST"),
         "mode": mode,
         "model_used": used_model,
+        "selected_sectors": selected_sectors,
         "macro": macro,
-        "raw_metrics": {s["ticker"]: s for s in (my_metrics + screened)},
+        "raw_metrics": {s["ticker"]: s for s in all_metrics},
         "analysis": ai_result
     }
 
