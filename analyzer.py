@@ -12,12 +12,24 @@ KST = timezone(timedelta(hours=9))
 NOW_KST = datetime.now(KST)
 
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")
-# 필요 시 Google AI Studio에서 확인한 최신 무료 모델명으로 한 줄만 교체하면 됩니다.
-MODEL_MAIN = os.environ.get("GEMINI_MODEL_MAIN", "gemini-2.5-flash")
-MODEL_LITE = os.environ.get("GEMINI_MODEL_LITE", "gemini-2.5-flash-lite")
+
+# 기본 우선순위 모델 목록 (404/429 발생 시 다음 모델로 자동 전환)
+MODEL_CANDIDATES_MAIN = [
+    os.environ.get("GEMINI_MODEL_MAIN", "gemini-4-hydrogen"),
+    "gemini-3.8-flash",
+    "gemini-2.5-flash",
+    "gemini-2.0-flash",
+]
+MODEL_CANDIDATES_LITE = [
+    os.environ.get("GEMINI_MODEL_LITE", "gemini-4-hydrogen"),
+    "gemini-3.5-flash-lite",
+    "gemini-2.5-flash",
+    "gemini-2.0-flash-lite",
+    "gemini-2.0-flash",
+]
 
 def detect_mode():
-    """실행 시각(KST) 또는 수동 입력에 따라 분석 모드와 모델 결정"""
+    """실행 시각(KST) 또는 수동 입력에 따라 분석 모드 결정"""
     manual_mode = os.environ.get("RUN_MODE", "auto")
     if manual_mode != "auto":
         return manual_mode
@@ -126,9 +138,30 @@ def screen_pool(pool_metrics, top_n=4):
     ranked = sorted(pool_metrics, key=score, reverse=True)
     return ranked[:top_n]
 
-# ===== 3. Gemini API 호출 (자동 Fallback 포함) =====
-def call_gemini(prompt, model_name):
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={GEMINI_API_KEY}"
+# ===== 3. Gemini API 호출 (자동 모델 탐색 및 Fallback 포함) =====
+def discover_available_models():
+    """내 API 키에서 사용 가능한 generateContent 지원 모델 목록 조회"""
+    try:
+        url = f"https://generativelanguage.googleapis.com/v1beta/models?key={GEMINI_API_KEY}"
+        resp = requests.get(url, timeout=30)
+        if resp.status_code != 200:
+            return []
+        models = resp.json().get("models", [])
+        usable = []
+        for m in models:
+            methods = m.get("supportedGenerationMethods", [])
+            name = m.get("name", "").replace("models/", "")
+            if "generateContent" in methods and ("flash" in name or "hydrogen" in name):
+                if "image" not in name and "tts" not in name and "audio" not in name:
+                    usable.append(name)
+        return usable
+    except Exception:
+        return []
+
+def call_gemini(prompt, candidate_models):
+    """후보 모델을 순서대로 시도하고, 모두 실패 시 API에서 사용 가능한 모델을 자동 탐색해 호출"""
+    tried = []
+    queue = list(dict.fromkeys(candidate_models))  # 중복 제거
     payload = {
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {
@@ -136,13 +169,37 @@ def call_gemini(prompt, model_name):
             "responseMimeType": "application/json"
         }
     }
-    resp = requests.post(url, json=payload, timeout=90)
-    if resp.status_code == 429 and model_name != MODEL_LITE:
-        print(f"[안내] {model_name} 한도 초과 → {MODEL_LITE}로 자동 전환")
-        return call_gemini(prompt, MODEL_LITE)
-    resp.raise_for_status()
-    text = resp.json()["candidates"][0]["content"]["parts"][0]["text"]
-    return json.loads(text)
+
+    last_error = None
+    discovered = False
+
+    while queue:
+        model_name = queue.pop(0)
+        if model_name in tried:
+            continue
+        tried.append(model_name)
+
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={GEMINI_API_KEY}"
+        print(f"[AI 호출 시도] 모델: {model_name}")
+        resp = requests.post(url, json=payload, timeout=120)
+
+        if resp.status_code == 200:
+            text = resp.json()["candidates"][0]["content"]["parts"][0]["text"]
+            return json.loads(text), model_name
+
+        print(f"[안내] {model_name} 실패 (HTTP {resp.status_code}): {resp.text[:200]}")
+        last_error = f"HTTP {resp.status_code}: {resp.text[:300]}"
+
+        # 후보 목록이 소진되면 계정에서 실제 사용 가능한 모델 자동 탐색
+        if not queue and not discovered:
+            discovered = True
+            auto_models = discover_available_models()
+            print(f"[자동 탐색된 모델]: {auto_models}")
+            for am in auto_models:
+                if am not in tried:
+                    queue.append(am)
+
+    raise RuntimeError(f"모든 Gemini 모델 호출 실패 (시도: {tried}) / 마지막 오류: {last_error}")
 
 def build_prompt(mode, macro, my_stocks, screened_stocks):
     mode_desc = {
@@ -211,8 +268,8 @@ def build_prompt(mode, macro, my_stocks, screened_stocks):
 
 def main():
     mode = detect_mode()
-    use_model = MODEL_MAIN if mode in ("pre_market", "post_market") else MODEL_LITE
-    print(f"실행 모드: {mode} / 사용 모델: {use_model}")
+    candidates = MODEL_CANDIDATES_MAIN if mode in ("pre_market", "post_market") else MODEL_CANDIDATES_LITE
+    print(f"실행 모드: {mode} / 후보 모델: {candidates}")
 
     with open("watchlist.json", "r", encoding="utf-8") as f:
         wl = json.load(f)
@@ -223,12 +280,12 @@ def main():
     screened = screen_pool(pool_metrics, top_n=4)
 
     prompt = build_prompt(mode, macro, my_metrics, screened)
-    ai_result = call_gemini(prompt, use_model)
+    ai_result, used_model = call_gemini(prompt, candidates)
 
     output = {
         "updated_at": NOW_KST.strftime("%Y-%m-%d %H:%M KST"),
         "mode": mode,
-        "model_used": use_model,
+        "model_used": used_model,
         "macro": macro,
         "raw_metrics": {s["ticker"]: s for s in (my_metrics + screened)},
         "analysis": ai_result
@@ -236,7 +293,7 @@ def main():
 
     with open("data.json", "w", encoding="utf-8") as f:
         json.dump(output, f, ensure_ascii=False, indent=2)
-    print("data.json 저장 완료!")
+    print(f"data.json 저장 완료! (사용 모델: {used_model})")
 
 if __name__ == "__main__":
     main()
