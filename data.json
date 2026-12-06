@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-07 00:56 KST",
+  "updated_at": "2026-12-07 07:07 KST",
   "mode": "post_market",
-  "model_used": "gemini-flash-lite-latest",
+  "model_used": "gemini-3.8-flash",
   "selected_sectors": [
     "조선",
     "로봇",
@@ -29,9 +29,9 @@
       "pos_52w_pct": 33.6
     },
     "USD_KRW": {
-      "price": 1318.08,
-      "change_pct": 0.13,
-      "pos_52w_pct": 0.7
+      "price": 1317.32,
+      "change_pct": 0.07,
+      "pos_52w_pct": 0.4
     }
   },
   "raw_metrics": {
@@ -45,21 +45,176 @@
       "ma20": 266905.0,
       "ma60": 306316.0,
       "ma200": 444572.0,
+      "w_ma60": 412381.0,
+      "w_ma120": 305328.0,
+      "w_ma200": 257386.0,
       "trend": "바닥권 단기 반등 시도",
+      "period_years": 10.0,
+      "cycle_stage_auto": "⑤ 하락·조정기",
       "pos_52w_pct": 4.9,
-      "pos_3y_pct": 19.6,
+      "pos_10y_pct": 31.7,
+      "mdd_10y_pct": -63.5,
       "ret_1y_pct": 5.6,
-      "ret_3y_pct": 71.9,
-      "high_3y": 738095.0,
-      "low_3y": 155462.0,
+      "ret_10y_pct": 187.5,
+      "high_10y": 738095.0,
+      "low_10y": 51564.0,
+      "yearly_returns": {
+        "2022": -24.9,
+        "2023": 31.6,
+        "2024": 12.1,
+        "2025": 49.5,
+        "2026": -7.5
+      },
       "rsi14": 52.5,
       "vol_ratio": 1.79,
-      "per": 6.73,
-      "pbr": null,
-      "roe_pct": 6.8,
+      "per": 9.47,
+      "pbr": 0.61,
+      "roe_pct": 7.3,
+      "foreign_ratio_pct": 23.85,
+      "major_shareholder_pct": null,
+      "financial_trend": [
+        {
+          "period": "2023.12.",
+          "revenue": 1626636.0,
+          "op_profit": 151269.0,
+          "roe": 13.68,
+          "per": 4.67,
+          "pbr": 0.58
+        },
+        {
+          "period": "2024.12.",
+          "revenue": 1752312.0,
+          "op_profit": 142396.0,
+          "roe": 12.43,
+          "per": 4.6,
+          "pbr": 0.51
+        },
+        {
+          "period": "2025.12.",
+          "revenue": 1862545.0,
+          "op_profit": 114679.0,
+          "roe": 8.41,
+          "per": 8.39,
+          "pbr": 0.67
+        },
+        {
+          "period": "2026.12.",
+          "revenue": 1885949.0,
+          "op_profit": 104832.0,
+          "roe": 7.32,
+          "per": 8.2,
+          "pbr": 0.58
+        }
+      ],
+      "supply": {
+        "foreign_5d_eok": -77.4,
+        "inst_5d_eok": -424.7,
+        "indiv_5d_eok": 501.3,
+        "foreign_20d_eok": 592.8,
+        "inst_20d_eok": 133.4,
+        "indiv_20d_eok": -674.7,
+        "foreign_60d_eok": -2352.2,
+        "inst_60d_eok": -455.9,
+        "indiv_60d_eok": 2954.6,
+        "foreign_streak": -1,
+        "inst_streak": 1,
+        "foreign_ratio_pct": 23.85,
+        "activity_share_20d": {
+          "foreign": 42.0,
+          "inst": 10.0,
+          "indiv": 48.0
+        },
+        "leader_20d": "외국인+기관 쌍끌이 매수",
+        "summary": "20일 누적 외인 +592.8억 / 기관 +133.4억 / 개인 -674.7억 (외국인+기관 쌍끌이 매수)"
+      },
+      "volume_profile": {
+        "bins": [
+          {
+            "low": 238179.0,
+            "high": 304728.0,
+            "mid": 271454.0,
+            "pct": 12.2,
+            "rel_width": 45.0,
+            "is_current": true
+          },
+          {
+            "low": 304728.0,
+            "high": 371277.0,
+            "mid": 338002.0,
+            "pct": 11.0,
+            "rel_width": 40.0,
+            "is_current": false
+          },
+          {
+            "low": 371277.0,
+            "high": 437826.0,
+            "mid": 404552.0,
+            "pct": 11.7,
+            "rel_width": 43.0,
+            "is_current": false
+          },
+          {
+            "low": 437826.0,
+            "high": 504375.0,
+            "mid": 471100.0,
+            "pct": 27.4,
+            "rel_width": 100.0,
+            "is_current": false
+          },
+          {
+            "low": 504375.0,
+            "high": 570924.0,
+            "mid": 537650.0,
+            "pct": 16.6,
+            "rel_width": 61.0,
+            "is_current": false
+          },
+          {
+            "low": 570924.0,
+            "high": 637473.0,
+            "mid": 604198.0,
+            "pct": 10.6,
+            "rel_width": 39.0,
+            "is_current": false
+          },
+          {
+            "low": 637473.0,
+            "high": 704022.0,
+            "mid": 670748.0,
+            "pct": 8.2,
+            "rel_width": 30.0,
+            "is_current": false
+          },
+          {
+            "low": 704022.0,
+            "high": 770571.0,
+            "mid": 737296.0,
+            "pct": 2.3,
+            "rel_width": 9.0,
+            "is_current": false
+          }
+        ],
+        "poc_price": 471100.0,
+        "support_zone": "하단 지지 매물대 없음",
+        "resistance_zone": "437,826~504,375원 (27.4%)"
+      },
       "news": [
-        "100만원 꿈꾸던 현대차, 26만원대 '털썩'…로봇랠리 다시 올까[급등주 지금은] - 뉴시스",
-        "[장중수급포착] 현대차, 외국인/기관 동시 순매수… 주가 +0.91% - 뉴스핌"
+        {
+          "title": "100만원 꿈꾸던 현대차, 26만원대 '털썩'…로봇랠리 다시 올까[급등주 지금은] - 뉴시스",
+          "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1WcmZBbUxxRENpUG9KTUVSaEFSQkUyR1ozc24wcWFOano0ZDhQRlZURDk4NXMwLXhoSVNoclJJUFV0VUd1SVpveVNIblhhTEpaM09Hc01DVk9iUk94eXFsYdIBeEFVX3lxTFBCTDVrVktHR0kwSjZ4aUtOYkhfelJqUmdCSF9EajZXWkl2N1N1TkRlWlZ4V3gySmZJRzRKeFpNN2xqRUNIbjJqUklrYWlGOGNzeXRWZ0J1NzVZaG8wSzktSzc5dUFHV2R2WHBzV2x2MVQ4MEM4WUVWcQ?oc=5"
+        },
+        {
+          "title": "[장중수급포착] 현대차, 외국인/기관 동시 순매수… 주가 +0.91% - 뉴스핌",
+          "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5pU3BMYmlqb3AwbVhQVUtjS21KTzNYVGl1U3RZRjg0TFFORjBxTUZtbWhLc25sX1BHMDVseldfYkVKSkRONDAwMlZtZFRfUThYc2cwZE02VU9Nd1Jm?oc=5"
+        },
+        {
+          "title": "현대차 주가 바닥 찍었나… 전기차 세액공제에 기대감 '쑥' - 한국경제",
+          "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBUWTBuYkN3UHFMNUstbWRKUy1IN1oxeng2eE52aGVPWk5uQ0hTWkZTZmRmWmFDemhiREo5dnlRZkROWEx1eW12NERZTHZZdk1zU0ZjUEptMG9yUQ?oc=5"
+        }
+      ],
+      "pre_signals": [
+        "[매수] 외국인+기관 20일 쌍끌이",
+        "[매수] 저PBR 구간 (0.61배)"
       ]
     },
     "010140.KS": {
@@ -72,21 +227,176 @@
       "ma20": 15630.0,
       "ma60": 17784.0,
       "ma200": 23630.0,
+      "w_ma60": 24597.0,
+      "w_ma120": 19584.0,
+      "w_ma200": 14874.0,
       "trend": "장기 역배열(하락 추세)",
+      "period_years": 10.0,
+      "cycle_stage_auto": "⑤ 하락·조정기",
       "pos_52w_pct": 7.2,
-      "pos_3y_pct": 30.5,
+      "pos_10y_pct": 39.5,
+      "mdd_10y_pct": -55.3,
       "ret_1y_pct": -39.2,
-      "ret_3y_pct": 88.9,
-      "high_3y": 34400.0,
-      "low_3y": 7050.0,
+      "ret_10y_pct": 101.5,
+      "high_10y": 34400.0,
+      "low_10y": 2939.0,
+      "yearly_returns": {
+        "2022": -11.0,
+        "2023": 52.6,
+        "2024": 43.8,
+        "2025": 109.6,
+        "2026": -36.3
+      },
       "rsi14": 42.4,
       "vol_ratio": 1.24,
-      "per": 8.99,
-      "pbr": null,
-      "roe_pct": 22.0,
+      "per": 15.2,
+      "pbr": 3.16,
+      "roe_pct": 23.1,
+      "foreign_ratio_pct": 28.53,
+      "major_shareholder_pct": null,
+      "financial_trend": [
+        {
+          "period": "2023.12.",
+          "revenue": 80094.0,
+          "op_profit": 2333.0,
+          "roe": -4.22,
+          "per": -46.0,
+          "pbr": 1.92
+        },
+        {
+          "period": "2024.12.",
+          "revenue": 99031.0,
+          "op_profit": 5027.0,
+          "roe": 1.77,
+          "per": 155.7,
+          "pbr": 2.54
+        },
+        {
+          "period": "2025.12.",
+          "revenue": 106500.0,
+          "op_profit": 8622.0,
+          "roe": 13.73,
+          "per": 38.88,
+          "pbr": 4.96
+        },
+        {
+          "period": "2026.12.",
+          "revenue": 127788.0,
+          "op_profit": 13610.0,
+          "roe": 23.05,
+          "per": 12.37,
+          "pbr": 2.39
+        }
+      ],
+      "supply": {
+        "foreign_5d_eok": -194.3,
+        "inst_5d_eok": -46.3,
+        "indiv_5d_eok": 251.9,
+        "foreign_20d_eok": 645.0,
+        "inst_20d_eok": -507.3,
+        "indiv_20d_eok": -124.3,
+        "foreign_60d_eok": 23.7,
+        "inst_60d_eok": -293.4,
+        "indiv_60d_eok": 274.5,
+        "foreign_streak": -5,
+        "inst_streak": -1,
+        "foreign_ratio_pct": 28.53,
+        "activity_share_20d": {
+          "foreign": 51.0,
+          "inst": 40.0,
+          "indiv": 10.0
+        },
+        "leader_20d": "외국인 매수 주도",
+        "summary": "20일 누적 외인 +645.0억 / 기관 -507.3억 / 개인 -124.3억 (외국인 매수 주도)"
+      },
+      "volume_profile": {
+        "bins": [
+          {
+            "low": 13530.0,
+            "high": 16258.0,
+            "mid": 14894.0,
+            "pct": 5.9,
+            "rel_width": 21.0,
+            "is_current": true
+          },
+          {
+            "low": 16258.0,
+            "high": 18985.0,
+            "mid": 17622.0,
+            "pct": 7.7,
+            "rel_width": 27.0,
+            "is_current": false
+          },
+          {
+            "low": 18985.0,
+            "high": 21712.0,
+            "mid": 20348.0,
+            "pct": 11.6,
+            "rel_width": 41.0,
+            "is_current": false
+          },
+          {
+            "low": 21712.0,
+            "high": 24440.0,
+            "mid": 23076.0,
+            "pct": 10.0,
+            "rel_width": 35.0,
+            "is_current": false
+          },
+          {
+            "low": 24440.0,
+            "high": 27168.0,
+            "mid": 25804.0,
+            "pct": 14.8,
+            "rel_width": 52.0,
+            "is_current": false
+          },
+          {
+            "low": 27168.0,
+            "high": 29895.0,
+            "mid": 28532.0,
+            "pct": 28.6,
+            "rel_width": 100.0,
+            "is_current": false
+          },
+          {
+            "low": 29895.0,
+            "high": 32622.0,
+            "mid": 31258.0,
+            "pct": 14.9,
+            "rel_width": 52.0,
+            "is_current": false
+          },
+          {
+            "low": 32622.0,
+            "high": 35350.0,
+            "mid": 33986.0,
+            "pct": 6.5,
+            "rel_width": 23.0,
+            "is_current": false
+          }
+        ],
+        "poc_price": 28532.0,
+        "support_zone": "하단 지지 매물대 없음",
+        "resistance_zone": "27,168~29,895원 (28.6%)"
+      },
       "news": [
-        "'어려울 때 함께한 헌신에 감사'…삼성중공업, 퇴직자 반납 임금 돌려준다 - 뉴스핌",
-        "삼성중공업 주가 장중 6%대 올라, LNG운반선·셔틀탱커 신규 수주 확보 - 비즈니스포스트"
+        {
+          "title": "'어려울 때 함께한 헌신에 감사'…삼성중공업, 퇴직자 반납 임금 돌려준다 - 뉴스핌",
+          "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE8yb3BrcmVMcUQyeDBIUzJwTTlEMGI2SEdkUG9iUXoxVjAtTXdHUTVFbUhSLTVVUnRnQ1VEbzItYUFDdzVZdmhhQnJtUDNSWnBhQ1Q2X3E0QWZYM284?oc=5"
+        },
+        {
+          "title": "삼성중공업 주가 장중 6%대 올라, LNG운반선·셔틀탱커 신규 수주 확보 - 비즈니스포스트",
+          "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5rUEtTNktqMVVSSnF2RXNjUDZVQS1RTGs2bUk2ZkZxRXJwR3BFcjdoZk1zT0tZVG1wbmhRVWtDck1iVkJLaGpVUzJSY2R4Ui13T3NlQWZpYVBSQTBaWVBoYWlmemJYVm9hQzlkSXJVTW1IZlk?oc=5"
+        },
+        {
+          "title": "삼성중공업 주가 1,220원 하락 후 장마감 - 아시아뉴스통신",
+          "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBVNVY2ZXkxYUFtNXBJR1Q2MllsSENCS0dKYzBnMU9wYUZ0UUdYZDl6dVhET0VOOF9xak9wWW52OWc2MllpWUtIdkdsb3J3WXNuSnpWX1d2OThIUzhBWDFvaDBrX2VrNDRLWmtvSGVwMmRXS090?oc=5"
+        }
+      ],
+      "pre_signals": [
+        "[주의] 외국인 5일 연속 순매도",
+        "[주의] 이평선 장기 역배열"
       ]
     },
     "082740.KS": {
@@ -99,21 +409,176 @@
       "ma20": 24775.0,
       "ma60": 35458.0,
       "ma200": 48488.0,
+      "w_ma60": 48266.0,
+      "w_ma120": 36850.0,
+      "w_ma200": 26146.0,
       "trend": "바닥권 단기 반등 시도",
+      "period_years": 10.0,
+      "cycle_stage_auto": "① 침체·바닥기",
       "pos_52w_pct": 8.4,
-      "pos_3y_pct": 22.0,
+      "pos_10y_pct": 27.8,
+      "mdd_10y_pct": -71.0,
       "ret_1y_pct": -41.6,
-      "ret_3y_pct": 167.0,
-      "high_3y": 89500.0,
-      "low_3y": 8060.0,
+      "ret_10y_pct": 964.3,
+      "high_10y": 89500.0,
+      "low_10y": 1498.0,
+      "yearly_returns": {
+        "2022": 7.8,
+        "2023": 35.0,
+        "2024": 88.0,
+        "2025": 129.8,
+        "2026": -38.3
+      },
       "rsi14": 51.5,
       "vol_ratio": 1.06,
-      "per": 7.56,
-      "pbr": null,
-      "roe_pct": null,
+      "per": 10.94,
+      "pbr": 3.52,
+      "roe_pct": 25.8,
+      "foreign_ratio_pct": 16.6,
+      "major_shareholder_pct": null,
+      "financial_trend": [
+        {
+          "period": "2023.12.",
+          "revenue": 8544.0,
+          "op_profit": 87.0,
+          "roe": -0.19,
+          "per": -1642.52,
+          "pbr": 3.12
+        },
+        {
+          "period": "2024.12.",
+          "revenue": 12022.0,
+          "op_profit": 715.0,
+          "roe": 25.64,
+          "per": 19.01,
+          "pbr": 3.91
+        },
+        {
+          "period": "2025.12.",
+          "revenue": 13711.0,
+          "op_profit": 1301.0,
+          "roe": 36.6,
+          "per": 20.63,
+          "pbr": 6.44
+        },
+        {
+          "period": "2026.12.",
+          "revenue": 15512.0,
+          "op_profit": 1986.0,
+          "roe": 25.83,
+          "per": 13.2,
+          "pbr": 3.01
+        }
+      ],
+      "supply": {
+        "foreign_5d_eok": -123.3,
+        "inst_5d_eok": 154.5,
+        "indiv_5d_eok": -31.4,
+        "foreign_20d_eok": 81.9,
+        "inst_20d_eok": 5.6,
+        "indiv_20d_eok": -132.0,
+        "foreign_60d_eok": 94.5,
+        "inst_60d_eok": -227.6,
+        "indiv_60d_eok": 105.5,
+        "foreign_streak": -8,
+        "inst_streak": -1,
+        "foreign_ratio_pct": 16.6,
+        "activity_share_20d": {
+          "foreign": 37.0,
+          "inst": 3.0,
+          "indiv": 60.0
+        },
+        "leader_20d": "외국인+기관 쌍끌이 매수",
+        "summary": "20일 누적 외인 +81.9억 / 기관 +5.6억 / 개인 -132.0억 (외국인+기관 쌍끌이 매수)"
+      },
+      "volume_profile": {
+        "bins": [
+          {
+            "low": 19700.0,
+            "high": 29038.0,
+            "mid": 24369.0,
+            "pct": 6.8,
+            "rel_width": 21.0,
+            "is_current": true
+          },
+          {
+            "low": 29038.0,
+            "high": 38375.0,
+            "mid": 33706.0,
+            "pct": 5.9,
+            "rel_width": 18.0,
+            "is_current": false
+          },
+          {
+            "low": 38375.0,
+            "high": 47712.0,
+            "mid": 43044.0,
+            "pct": 29.6,
+            "rel_width": 91.0,
+            "is_current": false
+          },
+          {
+            "low": 47712.0,
+            "high": 57050.0,
+            "mid": 52381.0,
+            "pct": 32.6,
+            "rel_width": 100.0,
+            "is_current": false
+          },
+          {
+            "low": 57050.0,
+            "high": 66388.0,
+            "mid": 61719.0,
+            "pct": 8.5,
+            "rel_width": 26.0,
+            "is_current": false
+          },
+          {
+            "low": 66388.0,
+            "high": 75725.0,
+            "mid": 71056.0,
+            "pct": 6.3,
+            "rel_width": 19.0,
+            "is_current": false
+          },
+          {
+            "low": 75725.0,
+            "high": 85062.0,
+            "mid": 80394.0,
+            "pct": 5.9,
+            "rel_width": 18.0,
+            "is_current": false
+          },
+          {
+            "low": 85062.0,
+            "high": 94400.0,
+            "mid": 89731.0,
+            "pct": 4.3,
+            "rel_width": 13.0,
+            "is_current": false
+          }
+        ],
+        "poc_price": 52381.0,
+        "support_zone": "하단 지지 매물대 없음",
+        "resistance_zone": "47,712~57,050원 (32.6%)"
+      },
       "news": [
-        "[장중수급포착] 한화엔진, 기관 7일 연속 순매수행진... 주가 +5.72% - 뉴스핌",
-        "한투증권 “한화엔진, 3분기 실적 기대치 하회”…목표가 하향 조정 - 브릿지경제"
+        {
+          "title": "[장중수급포착] 한화엔진, 기관 7일 연속 순매수행진... 주가 +5.72% - 뉴스핌",
+          "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBNbWRJQklPSUlZVVlEY1M0a1BwWEZrZXFOejBYX0wzR0hIbmpOTnJWcXpnT00xSzB4UzB1TzVWNkp6dEViSnd6UFgtX1BBdnJ6em9LT25pWDhPdHJU?oc=5"
+        },
+        {
+          "title": "한투증권 “한화엔진, 3분기 실적 기대치 하회”…목표가 하향 조정 - 브릿지경제",
+          "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1FTWdnQlBVNGZBNXVBbWJBS3FfaTFhX2VUWlZlNnNaMk9FTHdOT2RsN21Henl2U3ZFblJjOUl5cnhiTTNkRGdSWEgzcXBPQzBydktQc0E1cw?oc=5"
+        },
+        {
+          "title": "조선 대신 선박엔진 살때?…다올證 “한화엔진·마린엔진 저평가” - 매일경제 마켓",
+          "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5vTENrdzRmaFlHRHNjSkFEaFVmVDU2bnZVYzF1S3FkRHltbnVYMzFtcjRMcFB2eUFBOVh5bnYtQ1F1MnlKcEhaQWtERW1jTWpUVnc?oc=5"
+        }
+      ],
+      "pre_signals": [
+        "[매수] 외국인+기관 20일 쌍끌이",
+        "[주의] 외국인 8일 연속 순매도"
       ]
     },
     "005930.KS": {
@@ -126,21 +591,176 @@
       "ma20": 191440.0,
       "ma60": 225290.0,
       "ma200": 239390.0,
+      "w_ma60": 205230.0,
+      "w_ma120": 132324.0,
+      "w_ma200": 106429.0,
       "trend": "장기 역배열(하락 추세)",
+      "period_years": 10.0,
+      "cycle_stage_auto": "⑤ 하락·조정기",
       "pos_52w_pct": 35.2,
-      "pos_3y_pct": 45.8,
+      "pos_10y_pct": 49.3,
+      "mdd_10y_pct": -47.0,
       "ret_1y_pct": 87.1,
-      "ret_3y_pct": 178.3,
-      "high_3y": 355930.0,
-      "low_3y": 47538.0,
+      "ret_10y_pct": 616.4,
+      "high_10y": 355930.0,
+      "low_10y": 26353.0,
+      "yearly_returns": {
+        "2022": -28.0,
+        "2023": 44.4,
+        "2024": -31.7,
+        "2025": 129.4,
+        "2026": 49.9
+      },
       "rsi14": 46.2,
       "vol_ratio": 1.49,
-      "per": 2.46,
-      "pbr": null,
-      "roe_pct": 41.6,
+      "per": 6.0,
+      "pbr": 2.05,
+      "roe_pct": 53.7,
+      "foreign_ratio_pct": 46.03,
+      "major_shareholder_pct": null,
+      "financial_trend": [
+        {
+          "period": "2023.12.",
+          "revenue": 2589355.0,
+          "op_profit": 65670.0,
+          "roe": 4.15,
+          "per": 36.84,
+          "pbr": 1.51
+        },
+        {
+          "period": "2024.12.",
+          "revenue": 3008709.0,
+          "op_profit": 327260.0,
+          "roe": 9.03,
+          "per": 10.75,
+          "pbr": 0.92
+        },
+        {
+          "period": "2025.12.",
+          "revenue": 3336059.0,
+          "op_profit": 436011.0,
+          "roe": 10.85,
+          "per": 18.27,
+          "pbr": 1.87
+        },
+        {
+          "period": "2026.12.",
+          "revenue": 7204827.0,
+          "op_profit": 3826979.0,
+          "roe": 53.72,
+          "per": 4.15,
+          "pbr": 1.74
+        }
+      ],
+      "supply": {
+        "foreign_5d_eok": 17911.8,
+        "inst_5d_eok": 3848.3,
+        "indiv_5d_eok": -20800.7,
+        "foreign_20d_eok": 8645.8,
+        "inst_20d_eok": 11530.9,
+        "indiv_20d_eok": -19398.2,
+        "foreign_60d_eok": -81183.3,
+        "inst_60d_eok": 27337.0,
+        "indiv_60d_eok": -9528.7,
+        "foreign_streak": -1,
+        "inst_streak": 3,
+        "foreign_ratio_pct": 46.03,
+        "activity_share_20d": {
+          "foreign": 22.0,
+          "inst": 29.0,
+          "indiv": 49.0
+        },
+        "leader_20d": "외국인+기관 쌍끌이 매수",
+        "summary": "20일 누적 외인 +8645.8억 / 기관 +11530.9억 / 개인 -19398.2억 (외국인+기관 쌍끌이 매수)"
+      },
+      "volume_profile": {
+        "bins": [
+          {
+            "low": 97413.0,
+            "high": 131201.0,
+            "mid": 114307.0,
+            "pct": 7.0,
+            "rel_width": 34.0,
+            "is_current": false
+          },
+          {
+            "low": 131201.0,
+            "high": 164988.0,
+            "mid": 148094.0,
+            "pct": 13.5,
+            "rel_width": 67.0,
+            "is_current": false
+          },
+          {
+            "low": 164988.0,
+            "high": 198776.0,
+            "mid": 181882.0,
+            "pct": 20.2,
+            "rel_width": 100.0,
+            "is_current": true
+          },
+          {
+            "low": 198776.0,
+            "high": 232563.0,
+            "mid": 215670.0,
+            "pct": 17.9,
+            "rel_width": 88.0,
+            "is_current": false
+          },
+          {
+            "low": 232563.0,
+            "high": 266350.0,
+            "mid": 249456.0,
+            "pct": 16.2,
+            "rel_width": 80.0,
+            "is_current": false
+          },
+          {
+            "low": 266350.0,
+            "high": 300138.0,
+            "mid": 283244.0,
+            "pct": 13.5,
+            "rel_width": 67.0,
+            "is_current": false
+          },
+          {
+            "low": 300138.0,
+            "high": 333925.0,
+            "mid": 317032.0,
+            "pct": 6.4,
+            "rel_width": 32.0,
+            "is_current": false
+          },
+          {
+            "low": 333925.0,
+            "high": 367713.0,
+            "mid": 350819.0,
+            "pct": 5.3,
+            "rel_width": 26.0,
+            "is_current": false
+          }
+        ],
+        "poc_price": 181882.0,
+        "support_zone": "131,201~164,988원 (13.5%)",
+        "resistance_zone": "198,776~232,563원 (17.9%)"
+      },
       "news": [
-        "'삼전닉스 이익 늘어난다... 조금만 더 참고 버티시길' - 조선일보",
-        "'삼성전자 주가, 단기 반등 후 내년 봄 다시 하락할 수도'…김영익 교수 - 뉴시스"
+        {
+          "title": "삼성전자 주가, 오늘 왜 급락했나? - Investing.com 한국어",
+          "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9xQVpWdWdGVVhKcjdSMWhEM0tJUFA4V0RNYmNGeDVGbktrZXBTTGo0bU9lWk10QVdRVlFlOFhJelBvbGtHS1loTlZIY29GS1VXVXRfZXNmd2tfT2M3MnBpZ0toODFoVVQ2OW1nRkZucVlqdU9xSGlv?oc=5"
+        },
+        {
+          "title": "삼성전자 주가 전망 2026: 증권가 목표주가 27만 ~ 67만 원, 시각차가 벌어진 이유 - Mitrade",
+          "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNUEZBaDJhYU1lSV81ZHpzQVhwS3kzUFFSZV9WS1hqdzdQYWc0NU9aVDFsV1Rwb0h4aVBldG90UHRxX2lqNDJJR2YwYnhweHAzZ05NMkxYaHZMSk9WVnJWakhuWFZMdC1VbVhPdHZpb2UwVzlua00yTE13ZTVYeDc0allkWVNXaGZEdWxPeEhn?oc=5"
+        },
+        {
+          "title": "'100조 시대' 삼성전자 최대 실적...주가는 하락 - YTN",
+          "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFA4UkJrM1AzSVhST3VEazB3RTNjV1p6U0RtTVAzOEpQMEF0SFAycWFKbDVJU3RqaGs5cUhsQnZXWDdWUDFHY1FsREROT2loVEdHOXBDQTgwUUM2VzdiQXc?oc=5"
+        }
+      ],
+      "pre_signals": [
+        "[매수] 외국인+기관 20일 쌍끌이",
+        "[주의] 이평선 장기 역배열"
       ]
     },
     "000660.KS": {
@@ -153,22 +773,174 @@
       "ma20": 1163080.0,
       "ma60": 1414415.0,
       "ma200": 1515983.0,
+      "w_ma60": 1262004.0,
+      "w_ma120": 738350.0,
+      "w_ma200": 496823.0,
       "trend": "바닥권 단기 반등 시도",
+      "period_years": 10.0,
+      "cycle_stage_auto": "⑤ 하락·조정기",
       "pos_52w_pct": 31.3,
-      "pos_3y_pct": 41.3,
+      "pos_10y_pct": 43.0,
+      "mdd_10y_pct": -56.2,
       "ret_1y_pct": 135.3,
-      "ret_3y_pct": 893.3,
-      "high_3y": 2862938.0,
-      "low_3y": 120853.0,
+      "ret_10y_pct": 3164.0,
+      "high_10y": 2862938.0,
+      "low_10y": 38388.0,
+      "yearly_returns": {
+        "2022": -40.9,
+        "2023": 88.9,
+        "2024": 22.7,
+        "2025": 284.2,
+        "2026": 89.1
+      },
       "rsi14": 59.5,
       "vol_ratio": 1.44,
-      "per": 2.33,
-      "pbr": null,
-      "roe_pct": 92.5,
+      "per": 4.85,
+      "pbr": 2.92,
+      "roe_pct": 100.4,
+      "foreign_ratio_pct": 49.5,
+      "major_shareholder_pct": null,
+      "financial_trend": [
+        {
+          "period": "2023.12.",
+          "revenue": 327657.0,
+          "op_profit": -77303.0,
+          "roe": -15.61,
+          "per": -11.3,
+          "pbr": 1.82
+        },
+        {
+          "period": "2024.12.",
+          "revenue": 661930.0,
+          "op_profit": 234673.0,
+          "roe": 31.06,
+          "per": 6.4,
+          "pbr": 1.62
+        },
+        {
+          "period": "2025.12.",
+          "revenue": 971467.0,
+          "op_profit": 472063.0,
+          "roe": 44.15,
+          "per": 11.04,
+          "pbr": 3.79
+        },
+        {
+          "period": "2026.12.",
+          "revenue": 3630248.0,
+          "op_profit": 2835879.0,
+          "roe": 100.43,
+          "per": 3.54,
+          "pbr": 2.26
+        }
+      ],
+      "supply": {
+        "foreign_5d_eok": 11451.9,
+        "inst_5d_eok": -21656.5,
+        "indiv_5d_eok": -32491.1,
+        "foreign_20d_eok": -10991.1,
+        "inst_20d_eok": -34360.6,
+        "indiv_20d_eok": -62743.0,
+        "foreign_60d_eok": -237154.7,
+        "inst_60d_eok": -18487.1,
+        "indiv_60d_eok": -65810.6,
+        "foreign_streak": -2,
+        "inst_streak": 1,
+        "foreign_ratio_pct": 49.5,
+        "activity_share_20d": {
+          "foreign": 10.0,
+          "inst": 32.0,
+          "indiv": 58.0
+        },
+        "leader_20d": "혼조세",
+        "summary": "20일 누적 외인 -10991.1억 / 기관 -34360.6억 / 개인 -62743.0억 (혼조세)"
+      },
+      "volume_profile": {
+        "bins": [
+          {
+            "low": 513882.0,
+            "high": 815851.0,
+            "mid": 664866.0,
+            "pct": 14.9,
+            "rel_width": 63.0,
+            "is_current": false
+          },
+          {
+            "low": 815851.0,
+            "high": 1117820.0,
+            "mid": 966836.0,
+            "pct": 23.7,
+            "rel_width": 100.0,
+            "is_current": false
+          },
+          {
+            "low": 1117820.0,
+            "high": 1419788.0,
+            "mid": 1268804.0,
+            "pct": 16.1,
+            "rel_width": 68.0,
+            "is_current": true
+          },
+          {
+            "low": 1419788.0,
+            "high": 1721757.0,
+            "mid": 1570772.0,
+            "pct": 14.2,
+            "rel_width": 60.0,
+            "is_current": false
+          },
+          {
+            "low": 1721757.0,
+            "high": 2023726.0,
+            "mid": 1872742.0,
+            "pct": 14.7,
+            "rel_width": 62.0,
+            "is_current": false
+          },
+          {
+            "low": 2023726.0,
+            "high": 2325694.0,
+            "mid": 2174710.0,
+            "pct": 9.5,
+            "rel_width": 40.0,
+            "is_current": false
+          },
+          {
+            "low": 2325694.0,
+            "high": 2627663.0,
+            "mid": 2476678.0,
+            "pct": 4.7,
+            "rel_width": 20.0,
+            "is_current": false
+          },
+          {
+            "low": 2627663.0,
+            "high": 2929632.0,
+            "mid": 2778648.0,
+            "pct": 2.2,
+            "rel_width": 9.0,
+            "is_current": false
+          }
+        ],
+        "poc_price": 966836.0,
+        "support_zone": "815,851~1,117,820원 (23.7%)",
+        "resistance_zone": "1,721,757~2,023,726원 (14.7%)"
+      },
       "news": [
-        "'삼전닉스 이익 늘어난다... 조금만 더 참고 버티시길' - 조선일보",
-        "다시 돌아온 AI 우려…SK하이닉스 주가, 자사주 매입이 떠받칠까 - 연합인포맥스"
-      ]
+        {
+          "title": "다시 돌아온 AI 우려…SK하이닉스 주가, 자사주 매입이 떠받칠까 - 연합인포맥스",
+          "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9JdXdOQm5mSVRwTDR6b3pjZFZiQjVENTl0cXF1bjNBeVBrdXNXcmVzMjVaUFZORU9BQU1Yamh0RW54Mmk4M0NHaHYxRXBleVBPQVpRSW01NXh2WUE5ZXRzMFZGcERyVzRNMlI0a1lVU08?oc=5"
+        },
+        {
+          "title": "삼전닉스 주가 충분히 빠졌다…AI·HBM 수요 업고 다시 오를까 - 뉴시스",
+          "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE0yak45Y2lSRjlKWTdOMHppX09KX0FCSHdxTGZZcVFqM2V0eUlYMl9Yc09PbHEyeGhVYkdVQzF2WDZQZEd2Z3V3UFhSckRpOHdvNGI1SkkxUjlRMjdzbHlyZdIBeEFVX3lxTE1mZ0hqMm1EVHhmRlJRTlN5TjY5QWN3S0E4UzlwWktpMEtkdm1LSG9OSnNyTmpmM2QwY1dHdWEwS0pzeTVkUERXVEFtOWwyeWkxNzJ1TklsQ0FwRjZiWHZmMm84NTZqNjd1V0NkY2VROXQ1QjdjWGJnag?oc=5"
+        },
+        {
+          "title": "美·유럽 ELS까지 발목 잡은 ‘삼전닉스’…주가 반등에 조기 상환 기대[투자360] - 헤럴드경제",
+          "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE44V2d0SWk0M2otbjBTaUUwVnozay10c0lQbmFBT2xHZHJuRU9nSnp3SVBfVUxhWmRPendTcGNEZlRJdlp5M3dIcFh3NUg4TlRlSGpIaXQxcw?oc=5"
+        }
+      ],
+      "pre_signals": []
     },
     "058610.KQ": {
       "name": "에스피지",
@@ -180,21 +952,175 @@
       "ma20": 82350.0,
       "ma60": 87349.0,
       "ma200": 100907.0,
+      "w_ma60": 93177.0,
+      "w_ma120": 59011.0,
+      "w_ma200": 47110.0,
       "trend": "바닥권 단기 반등 시도",
+      "period_years": 10.0,
+      "cycle_stage_auto": "② 회복·초기 상승기",
       "pos_52w_pct": 36.3,
-      "pos_3y_pct": 50.9,
+      "pos_10y_pct": 55.5,
+      "mdd_10y_pct": -43.6,
       "ret_1y_pct": 78.9,
-      "ret_3y_pct": 179.0,
-      "high_3y": 157941.0,
-      "low_3y": 17771.0,
+      "ret_10y_pct": 1807.0,
+      "high_10y": 157941.0,
+      "low_10y": 3263.0,
+      "yearly_returns": {
+        "2022": 31.3,
+        "2023": 121.5,
+        "2024": -34.7,
+        "2025": 187.3,
+        "2026": 7.8
+      },
       "rsi14": 65.7,
       "vol_ratio": 1.08,
-      "per": null,
-      "pbr": null,
-      "roe_pct": null,
+      "per": 357.14,
+      "pbr": 7.81,
+      "roe_pct": 4.1,
+      "foreign_ratio_pct": 5.51,
+      "major_shareholder_pct": null,
+      "financial_trend": [
+        {
+          "period": "2023.12.",
+          "revenue": 3938.0,
+          "op_profit": 160.0,
+          "roe": 5.09,
+          "per": 72.61,
+          "pbr": 3.65
+        },
+        {
+          "period": "2024.12.",
+          "revenue": 3885.0,
+          "op_profit": 123.0,
+          "roe": 5.54,
+          "per": 39.57,
+          "pbr": 2.04
+        },
+        {
+          "period": "2025.12.",
+          "revenue": 3417.0,
+          "op_profit": 179.0,
+          "roe": 3.57,
+          "per": 197.41,
+          "pbr": 6.99
+        },
+        {
+          "period": "2026.12.",
+          "revenue": 3445.0,
+          "op_profit": 181.0,
+          "roe": 4.11,
+          "per": 184.24,
+          "pbr": 7.49
+        }
+      ],
+      "supply": {
+        "foreign_5d_eok": 222.2,
+        "inst_5d_eok": -137.0,
+        "indiv_5d_eok": -83.0,
+        "foreign_20d_eok": -112.2,
+        "inst_20d_eok": 381.8,
+        "indiv_20d_eok": -270.2,
+        "foreign_60d_eok": 178.4,
+        "inst_60d_eok": 174.4,
+        "indiv_60d_eok": -355.2,
+        "foreign_streak": 5,
+        "inst_streak": -4,
+        "foreign_ratio_pct": 5.51,
+        "activity_share_20d": {
+          "foreign": 15.0,
+          "inst": 50.0,
+          "indiv": 35.0
+        },
+        "leader_20d": "기관 매수 주도",
+        "summary": "20일 누적 외인 -112.2억 / 기관 +381.8억 / 개인 -270.2억 (기관 매수 주도)"
+      },
+      "volume_profile": {
+        "bins": [
+          {
+            "low": 43379.0,
+            "high": 58648.0,
+            "mid": 51014.0,
+            "pct": 2.2,
+            "rel_width": 10.0,
+            "is_current": false
+          },
+          {
+            "low": 58648.0,
+            "high": 73918.0,
+            "mid": 66283.0,
+            "pct": 15.8,
+            "rel_width": 73.0,
+            "is_current": false
+          },
+          {
+            "low": 73918.0,
+            "high": 89187.0,
+            "mid": 81552.0,
+            "pct": 21.7,
+            "rel_width": 100.0,
+            "is_current": true
+          },
+          {
+            "low": 89187.0,
+            "high": 104456.0,
+            "mid": 96822.0,
+            "pct": 21.6,
+            "rel_width": 100.0,
+            "is_current": false
+          },
+          {
+            "low": 104456.0,
+            "high": 119726.0,
+            "mid": 112091.0,
+            "pct": 16.8,
+            "rel_width": 77.0,
+            "is_current": false
+          },
+          {
+            "low": 119726.0,
+            "high": 134995.0,
+            "mid": 127360.0,
+            "pct": 12.1,
+            "rel_width": 56.0,
+            "is_current": false
+          },
+          {
+            "low": 134995.0,
+            "high": 150264.0,
+            "mid": 142630.0,
+            "pct": 5.1,
+            "rel_width": 23.0,
+            "is_current": false
+          },
+          {
+            "low": 150264.0,
+            "high": 165533.0,
+            "mid": 157898.0,
+            "pct": 4.5,
+            "rel_width": 21.0,
+            "is_current": false
+          }
+        ],
+        "poc_price": 81552.0,
+        "support_zone": "58,648~73,918원 (15.8%)",
+        "resistance_zone": "89,187~104,456원 (21.6%)"
+      },
       "news": [
-        "[MK시그널] 에스피지, 로봇용 정밀 감속기 생산 기술력 부각에 주가 상승세... MK시그널 추천 후 상승률 23.27% 기록 - 매일경제 마켓",
-        "[장중수급포착] 에스피지, 기관 12일 연속 순매수행진... 주가 +6.98% - 뉴스핌"
+        {
+          "title": "[MK시그널] 에스피지, 로봇용 정밀 감속기 생산 기술력 부각에 주가 상승세... MK시그널 추천 후 상승률 23.27% 기록 - 매일경제 마켓",
+          "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9rMmxlRXBJRjZ0cVBWWGxYeEo2LUVOQVF6SE0tSDJnUWsyMGZmdGFfd1BBLVlpLTBqYzY5OHlzcUtsVEtmSi1OV1NMQ0owb0JXUkE?oc=5"
+        },
+        {
+          "title": "[장중수급포착] 에스피지, 기관 12일 연속 순매수행진... 주가 +6.98% - 뉴스핌",
+          "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9JZ3d0c0VzTUFrcEVOQzBuWWxVWG9tZWhWRGI4YjI4T1pZakdmUW1waVJ0bngxR0xzc0I4Nnc2WEh4dnBYVU5pQnJmM0stVDdndUdXaHF0Y29rZV9S?oc=5"
+        },
+        {
+          "title": "에스피지, 주주 삼성자산운용 측 주식등 보유 비율 1.18%p 증가 - 디지털투데이",
+          "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE45TlBFUHotUUpWeXIxOGZEUzlhVURDTV8wVVVjaU1MV3d6U2xBSzFDM05xbWpKcWo0TklVbHA1cE9Kd3dsSTF4SmNwR3FZSk9OWXZaRUhnRVdOdDZkdGl0Nl9NSVdzMURhTzJseHlnVEsyMG44Z3E3UXlZYw?oc=5"
+        }
+      ],
+      "pre_signals": [
+        "[매수] 외국인 5일 연속 순매수"
       ]
     },
     "147830.KQ": {
@@ -207,22 +1133,166 @@
       "ma20": 5522.0,
       "ma60": 6307.0,
       "ma200": 7337.0,
+      "w_ma60": 7080.0,
+      "w_ma120": 6463.0,
+      "w_ma200": 5532.0,
       "trend": "바닥권 단기 반등 시도",
+      "period_years": 10.0,
+      "cycle_stage_auto": "⑤ 하락·조정기",
       "pos_52w_pct": 9.2,
-      "pos_3y_pct": 26.2,
+      "pos_10y_pct": 37.3,
+      "mdd_10y_pct": -57.0,
       "ret_1y_pct": 4.0,
-      "ret_3y_pct": 83.2,
-      "high_3y": 13730.0,
-      "low_3y": 3114.0,
+      "ret_10y_pct": 81.6,
+      "high_10y": 13730.0,
+      "low_10y": 1243.0,
+      "yearly_returns": {
+        "2022": -9.7,
+        "2023": 26.2,
+        "2024": 57.0,
+        "2025": 13.8,
+        "2026": -13.5
+      },
       "rsi14": 59.7,
       "vol_ratio": 0.91,
-      "per": null,
-      "pbr": null,
-      "roe_pct": 22.0,
+      "per": 6.05,
+      "pbr": 1.18,
+      "roe_pct": 13.9,
+      "foreign_ratio_pct": 2.46,
+      "major_shareholder_pct": null,
+      "financial_trend": [
+        {
+          "period": "2023.12.",
+          "revenue": 409.0,
+          "op_profit": 56.0,
+          "roe": 9.73,
+          "per": 9.9,
+          "pbr": 0.91
+        },
+        {
+          "period": "2024.12.",
+          "revenue": 293.0,
+          "op_profit": 41.0,
+          "roe": 8.07,
+          "per": 17.62,
+          "pbr": 1.34
+        },
+        {
+          "period": "2025.12.",
+          "revenue": 379.0,
+          "op_profit": 106.0,
+          "roe": 13.94,
+          "per": 10.72,
+          "pbr": 1.37
+        }
+      ],
+      "supply": {
+        "foreign_5d_eok": -24.7,
+        "inst_5d_eok": 1.2,
+        "indiv_5d_eok": 23.3,
+        "foreign_20d_eok": -27.7,
+        "inst_20d_eok": 0.9,
+        "indiv_20d_eok": 27.0,
+        "foreign_60d_eok": -28.6,
+        "inst_60d_eok": 0.6,
+        "indiv_60d_eok": 28.4,
+        "foreign_streak": 2,
+        "inst_streak": 4,
+        "foreign_ratio_pct": 2.46,
+        "activity_share_20d": {
+          "foreign": 50.0,
+          "inst": 2.0,
+          "indiv": 49.0
+        },
+        "leader_20d": "개인 순매수 우위",
+        "summary": "20일 누적 외인 -27.7억 / 기관 +0.9억 / 개인 +27.0억 (개인 순매수 우위)"
+      },
+      "volume_profile": {
+        "bins": [
+          {
+            "low": 4935.0,
+            "high": 6244.0,
+            "mid": 5590.0,
+            "pct": 6.1,
+            "rel_width": 22.0,
+            "is_current": true
+          },
+          {
+            "low": 6244.0,
+            "high": 7554.0,
+            "mid": 6899.0,
+            "pct": 23.3,
+            "rel_width": 84.0,
+            "is_current": false
+          },
+          {
+            "low": 7554.0,
+            "high": 8863.0,
+            "mid": 8208.0,
+            "pct": 27.8,
+            "rel_width": 100.0,
+            "is_current": false
+          },
+          {
+            "low": 8863.0,
+            "high": 10172.0,
+            "mid": 9518.0,
+            "pct": 8.0,
+            "rel_width": 29.0,
+            "is_current": false
+          },
+          {
+            "low": 10172.0,
+            "high": 11482.0,
+            "mid": 10827.0,
+            "pct": 14.0,
+            "rel_width": 50.0,
+            "is_current": false
+          },
+          {
+            "low": 11482.0,
+            "high": 12791.0,
+            "mid": 12136.0,
+            "pct": 12.4,
+            "rel_width": 45.0,
+            "is_current": false
+          },
+          {
+            "low": 12791.0,
+            "high": 14101.0,
+            "mid": 13446.0,
+            "pct": 8.3,
+            "rel_width": 30.0,
+            "is_current": false
+          },
+          {
+            "low": 14101.0,
+            "high": 15410.0,
+            "mid": 14756.0,
+            "pct": 0.0,
+            "rel_width": 0.0,
+            "is_current": false
+          }
+        ],
+        "poc_price": 8208.0,
+        "support_zone": "하단 지지 매물대 없음",
+        "resistance_zone": "7,554~8,863원 (27.8%)"
+      },
       "news": [
-        "제룡산업 2일 8.2% 상승…거래량 359만주 - 비건뉴스",
-        "씽크풀 : 제룡산업(147830)밀릴때마다 물량 모아둘 기회로 보이며 이후 전망 및 대응전략. - ThinkPool"
-      ]
+        {
+          "title": "제룡산업 2일 8.2% 상승…거래량 359만주 - 비건뉴스",
+          "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBHTS1WOC1NcGdQWkN2QWdqSl96cUYxb3d3QVBuMUpERXZxSklhVHoyei1TdmJjQ2M5dTRVQVNWQVY0VVk4dVhjaWxZT2xnMnVVaW4wMUVmaFdjdGRESk05UlBzbDhkQQ?oc=5"
+        },
+        {
+          "title": "씽크풀 : 제룡산업(147830)밀릴때마다 물량 모아둘 기회로 보이며 이후 전망 및 대응전략. - ThinkPool",
+          "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE14a1lRQnZfbC1GdU1zX2V1R1ZjR3d3MWE0VVRQdFdHQUZBazFPaU81UjFTRGJIaE9HZk5HVk1mOTU3Sm10THN5bkNVT3hLSG9yekYtbzc3dTl5RldZ?oc=5"
+        },
+        {
+          "title": "제룡산업, 보통주 1주당 300원 현금배당 결정 - 디지털투데이",
+          "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBCVTZ1ZTVBWmtRX09BSjFqLV9sTlU1ZGtxZkZCR0hlSmJia3kzbWJCMnRpOF9SQ3VYeEQ0R3ZYNUpiem1qSl9pczVTT2pFUHBCMHp6VUt2UFJyWWJtRkM3czNrX0hlVTY3WU9uRVBLb29DSFU?oc=5"
+        }
+      ],
+      "pre_signals": []
     },
     "321370.KQ": {
       "name": "센서뷰",
@@ -234,21 +1304,166 @@
       "ma20": 1224.0,
       "ma60": 1419.0,
       "ma200": 4778.0,
+      "w_ma60": 5720.0,
+      "w_ma120": 6692.0,
+      "w_ma200": null,
       "trend": "바닥권 단기 반등 시도",
+      "period_years": 3.4,
+      "cycle_stage_auto": "① 침체·바닥기",
       "pos_52w_pct": 1.8,
-      "pos_3y_pct": 1.5,
+      "pos_10y_pct": 1.5,
+      "mdd_10y_pct": -95.0,
       "ret_1y_pct": -71.4,
-      "ret_3y_pct": -91.9,
-      "high_3y": 26101.0,
-      "low_3y": 989.0,
+      "ret_10y_pct": -93.0,
+      "high_10y": 27196.0,
+      "low_10y": 989.0,
+      "yearly_returns": {
+        "2023": -13.8,
+        "2024": -58.1,
+        "2025": -21.7,
+        "2026": -81.1
+      },
       "rsi14": 64.5,
       "vol_ratio": 2.14,
-      "per": null,
-      "pbr": null,
-      "roe_pct": -63.6,
+      "per": -3.91,
+      "pbr": 3.11,
+      "roe_pct": -94.4,
+      "foreign_ratio_pct": 2.3,
+      "major_shareholder_pct": null,
+      "financial_trend": [
+        {
+          "period": "2023.12.",
+          "revenue": 85.0,
+          "op_profit": -180.0,
+          "roe": -130.31,
+          "per": -5.77,
+          "pbr": 8.3
+        },
+        {
+          "period": "2024.12.",
+          "revenue": 156.0,
+          "op_profit": -158.0,
+          "roe": -107.72,
+          "per": -2.99,
+          "pbr": 3.65
+        },
+        {
+          "period": "2025.12.",
+          "revenue": 190.0,
+          "op_profit": -116.0,
+          "roe": -94.38,
+          "per": -3.91,
+          "pbr": 4.77
+        }
+      ],
+      "supply": {
+        "foreign_5d_eok": 4.4,
+        "inst_5d_eok": 0.0,
+        "indiv_5d_eok": -1.8,
+        "foreign_20d_eok": 1.5,
+        "inst_20d_eok": -0.1,
+        "indiv_20d_eok": 1.1,
+        "foreign_60d_eok": -25.1,
+        "inst_60d_eok": -5.8,
+        "indiv_60d_eok": 31.1,
+        "foreign_streak": -1,
+        "inst_streak": 0,
+        "foreign_ratio_pct": 2.3,
+        "activity_share_20d": {
+          "foreign": 56.0,
+          "inst": 2.0,
+          "indiv": 42.0
+        },
+        "leader_20d": "외국인 매수 주도",
+        "summary": "20일 누적 외인 +1.5억 / 기관 -0.1억 / 개인 +1.1억 (외국인 매수 주도)"
+      },
+      "volume_profile": {
+        "bins": [
+          {
+            "low": 965.0,
+            "high": 4057.0,
+            "mid": 2511.0,
+            "pct": 81.0,
+            "rel_width": 100.0,
+            "is_current": true
+          },
+          {
+            "low": 4057.0,
+            "high": 7149.0,
+            "mid": 5603.0,
+            "pct": 1.2,
+            "rel_width": 1.0,
+            "is_current": false
+          },
+          {
+            "low": 7149.0,
+            "high": 10241.0,
+            "mid": 8695.0,
+            "pct": 1.6,
+            "rel_width": 2.0,
+            "is_current": false
+          },
+          {
+            "low": 10241.0,
+            "high": 13332.0,
+            "mid": 11786.0,
+            "pct": 2.3,
+            "rel_width": 3.0,
+            "is_current": false
+          },
+          {
+            "low": 13332.0,
+            "high": 16424.0,
+            "mid": 14878.0,
+            "pct": 4.6,
+            "rel_width": 6.0,
+            "is_current": false
+          },
+          {
+            "low": 16424.0,
+            "high": 19516.0,
+            "mid": 17970.0,
+            "pct": 6.3,
+            "rel_width": 8.0,
+            "is_current": false
+          },
+          {
+            "low": 19516.0,
+            "high": 22608.0,
+            "mid": 21062.0,
+            "pct": 1.7,
+            "rel_width": 2.0,
+            "is_current": false
+          },
+          {
+            "low": 22608.0,
+            "high": 25700.0,
+            "mid": 24154.0,
+            "pct": 1.4,
+            "rel_width": 2.0,
+            "is_current": false
+          }
+        ],
+        "poc_price": 2511.0,
+        "support_zone": "하단 지지 매물대 없음",
+        "resistance_zone": "16,424~19,516원 (6.3%)"
+      },
       "news": [
-        "[장중수급포착] 센서뷰, 외국인 5일 연속 순매수행진... 주가 +4.34% - 뉴스핌",
-        "유증도 줄고 주가도 밀리고…센서뷰, 자금조달 '이중 부담' - 딜사이트"
+        {
+          "title": "[장중수급포착] 센서뷰, 외국인 5일 연속 순매수행진... 주가 +4.34% - 뉴스핌",
+          "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBYYTJzd3lKd1V0V1V6Q01ZOVN2aW91OTlRZnl3eklNYjlzYlZORm5JY1JMTmExcE1ndTY5eTVJdVZtRGFSOHpqY0R5aElabTA1UXVpdFE3b0JlS2lp?oc=5"
+        },
+        {
+          "title": "유증도 줄고 주가도 밀리고…센서뷰, 자금조달 '이중 부담' - 딜사이트",
+          "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1DNWRHQVNVdE1xZU9QV2o5cjc0YnBJaXQyTFpXekZuVk5tVmJYQVVoTFptLWhreXU3QUtEbHcxUldlbFROaThhdjlvczEtREU?oc=5"
+        },
+        {
+          "title": "[공시 Pick] 센서뷰, 한화시스템과 28억 수출 계약에 20%대 주가 강세 - 뉴스투데이",
+          "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBkN2dWa3hfQ1prdm9zNVBZeEQxcVhkQjVkbUphaHBIVFJFektiUlJVQUVkbXZpTDlJenk2cDJZVnR2MU0teXNnZXYwWTc0Z201TWFKbU42S3hna21oN1E?oc=5"
+        }
+      ],
+      "pre_signals": [
+        "[매수] 10년 장기 바닥권"
       ]
     },
     "189300.KQ": {
@@ -261,22 +1476,174 @@
       "ma20": 49550.0,
       "ma60": 56939.0,
       "ma200": 90581.0,
+      "w_ma60": 82009.0,
+      "w_ma120": 63243.0,
+      "w_ma200": 65476.0,
       "trend": "바닥권 단기 반등 시도",
+      "period_years": 10.0,
+      "cycle_stage_auto": "② 회복·초기 상승기",
       "pos_52w_pct": 15.9,
-      "pos_3y_pct": 20.8,
+      "pos_10y_pct": 30.9,
+      "mdd_10y_pct": -65.0,
       "ret_1y_pct": 53.8,
-      "ret_3y_pct": -17.4,
-      "high_3y": 172400.0,
-      "low_3y": 30941.0,
+      "ret_10y_pct": 331.6,
+      "high_10y": 172400.0,
+      "low_10y": 10418.0,
+      "yearly_returns": {
+        "2022": -27.5,
+        "2023": 9.8,
+        "2024": -49.9,
+        "2025": 53.9,
+        "2026": -11.4
+      },
       "rsi14": 65.8,
       "vol_ratio": 1.63,
-      "per": null,
-      "pbr": null,
-      "roe_pct": null,
+      "per": 41.09,
+      "pbr": 2.43,
+      "roe_pct": 9.6,
+      "foreign_ratio_pct": 19.32,
+      "major_shareholder_pct": null,
+      "financial_trend": [
+        {
+          "period": "2023.12.",
+          "revenue": 3050.0,
+          "op_profit": 107.0,
+          "roe": 2.44,
+          "per": 131.8,
+          "pbr": 2.77
+        },
+        {
+          "period": "2024.12.",
+          "revenue": 2578.0,
+          "op_profit": -194.0,
+          "roe": -1.12,
+          "per": -133.65,
+          "pbr": 1.47
+        },
+        {
+          "period": "2025.12.",
+          "revenue": 3196.0,
+          "op_profit": 120.0,
+          "roe": 2.81,
+          "per": 85.56,
+          "pbr": 2.28
+        },
+        {
+          "period": "2026.12.",
+          "revenue": 3876.0,
+          "op_profit": 298.0,
+          "roe": 9.59,
+          "per": 24.35,
+          "pbr": 2.14
+        }
+      ],
+      "supply": {
+        "foreign_5d_eok": -31.8,
+        "inst_5d_eok": 58.7,
+        "indiv_5d_eok": -34.0,
+        "foreign_20d_eok": -97.7,
+        "inst_20d_eok": 145.3,
+        "indiv_20d_eok": -49.7,
+        "foreign_60d_eok": -221.7,
+        "inst_60d_eok": 149.2,
+        "indiv_60d_eok": 63.5,
+        "foreign_streak": -2,
+        "inst_streak": -1,
+        "foreign_ratio_pct": 19.32,
+        "activity_share_20d": {
+          "foreign": 33.0,
+          "inst": 50.0,
+          "indiv": 17.0
+        },
+        "leader_20d": "기관 매수 주도",
+        "summary": "20일 누적 외인 -97.7억 / 기관 +145.3억 / 개인 -49.7억 (기관 매수 주도)"
+      },
+      "volume_profile": {
+        "bins": [
+          {
+            "low": 38650.0,
+            "high": 56344.0,
+            "mid": 47497.0,
+            "pct": 11.6,
+            "rel_width": 42.0,
+            "is_current": false
+          },
+          {
+            "low": 56344.0,
+            "high": 74038.0,
+            "mid": 65191.0,
+            "pct": 27.3,
+            "rel_width": 100.0,
+            "is_current": true
+          },
+          {
+            "low": 74038.0,
+            "high": 91731.0,
+            "mid": 82884.0,
+            "pct": 8.1,
+            "rel_width": 30.0,
+            "is_current": false
+          },
+          {
+            "low": 91731.0,
+            "high": 109425.0,
+            "mid": 100578.0,
+            "pct": 11.7,
+            "rel_width": 43.0,
+            "is_current": false
+          },
+          {
+            "low": 109425.0,
+            "high": 127119.0,
+            "mid": 118272.0,
+            "pct": 16.1,
+            "rel_width": 59.0,
+            "is_current": false
+          },
+          {
+            "low": 127119.0,
+            "high": 144812.0,
+            "mid": 135966.0,
+            "pct": 17.6,
+            "rel_width": 65.0,
+            "is_current": false
+          },
+          {
+            "low": 144812.0,
+            "high": 162506.0,
+            "mid": 153659.0,
+            "pct": 5.9,
+            "rel_width": 22.0,
+            "is_current": false
+          },
+          {
+            "low": 162506.0,
+            "high": 180200.0,
+            "mid": 171353.0,
+            "pct": 1.7,
+            "rel_width": 6.0,
+            "is_current": false
+          }
+        ],
+        "poc_price": 65191.0,
+        "support_zone": "38,650~56,344원 (11.6%)",
+        "resistance_zone": "127,119~144,812원 (17.6%)"
+      },
       "news": [
-        "인텔리안테크, '2억불 수출의 탑' 수상 - 뉴스핌",
-        "인텔리안테크 주가, 웃음꽃... 어떤 회사길래? - 금강일보"
-      ]
+        {
+          "title": "인텔리안테크, '2억불 수출의 탑' 수상 - 뉴스핌",
+          "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5fLTd0Ml9mN2FsUnEyQW5SNWllVkJHQ3l3eUpvdThNUTQyQW9KSXg2Mk5hdkZ4bVhxemhQUTZnYVEyMGp6eU1ZT3RLVFZRSHZfRW1RdUF5NHd1b2lt?oc=5"
+        },
+        {
+          "title": "[서치 e종목] 인텔리안테크, 非 스타링크 진영 서비스 확대로 중장기 성장 지속? - 데일리인베스트",
+          "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1GN1RJbHdtZ2xCbG9LbU1DRzNxN3REd0xVVGlKbmwzZ2JQeGZCdEN6OW1EekJGVkdXRFZxd3UtcVpIdjY3dURoZzdpNm9saUR4RUNnUEYyN1NXWFE2a1ZnbTdXS3p0aHNVWGN30gFvQVVfeXFMTkpScEtkZHNyQlpUWEVCaEdQTzd2T19INTdVSVdWRTcwSGF3emI0LWlaN2U2dWY0cHp5QTJnWlJzWW5zS0l6VDE2cnFjeUFNZG9DRW5fbDRHYjFfb3VQZEhpbWJjU2Q4eHQ4UWlKQUJJ?oc=5"
+        },
+        {
+          "title": "인텔리안테크 주가, 웃음꽃... 어떤 회사길래? - 금강일보",
+          "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFB1a2g3WHBOdkY1UkljNHg1MFhUdjNfTmRQM2tQTlRtQ0hwQVlHNDRkTkFsa2h3WTBoV25pOC13U2JUUzdnbUR1M250MkROeF9KTEdtZHlDMWM5VHBTY1k2bmhPT3FRUmxrVXc?oc=5"
+        }
+      ],
+      "pre_signals": []
     },
     "010120.KS": {
       "name": "LS ELECTRIC",
@@ -288,21 +1655,176 @@
       "ma20": 125750.0,
       "ma60": 162843.0,
       "ma200": 190695.0,
+      "w_ma60": 163192.0,
+      "w_ma120": 103161.0,
+      "w_ma200": 69771.0,
       "trend": "바닥권 단기 반등 시도",
+      "period_years": 10.0,
+      "cycle_stage_auto": "⑤ 하락·조정기",
       "pos_52w_pct": 29.3,
-      "pos_3y_pct": 46.8,
+      "pos_10y_pct": 48.1,
+      "mdd_10y_pct": -51.1,
       "ret_1y_pct": 67.4,
-      "ret_3y_pct": 1007.4,
-      "high_3y": 318500.0,
-      "low_3y": 12361.0,
+      "ret_10y_pct": 2309.4,
+      "high_10y": 318500.0,
+      "low_10y": 4643.0,
+      "yearly_returns": {
+        "2022": 3.2,
+        "2023": 38.2,
+        "2024": 123.4,
+        "2025": 165.3,
+        "2026": 58.7
+      },
       "rsi14": 65.6,
       "vol_ratio": 1.9,
-      "per": 28.41,
-      "pbr": null,
-      "roe_pct": 19.9,
+      "per": 51.96,
+      "pbr": 9.52,
+      "roe_pct": 24.6,
+      "foreign_ratio_pct": 18.62,
+      "major_shareholder_pct": null,
+      "financial_trend": [
+        {
+          "period": "2023.12.",
+          "revenue": 42305.0,
+          "op_profit": 3249.0,
+          "roe": 12.61,
+          "per": 10.66,
+          "pbr": 1.25
+        },
+        {
+          "period": "2024.12.",
+          "revenue": 45518.0,
+          "op_profit": 3897.0,
+          "roe": 13.44,
+          "per": 20.21,
+          "pbr": 2.6
+        },
+        {
+          "period": "2025.12.",
+          "revenue": 49658.0,
+          "op_profit": 4264.0,
+          "roe": 14.67,
+          "per": 48.15,
+          "pbr": 6.61
+        },
+        {
+          "period": "2026.12.",
+          "revenue": 67818.0,
+          "op_profit": 7761.0,
+          "roe": 24.61,
+          "per": 41.7,
+          "pbr": 9.33
+        }
+      ],
+      "supply": {
+        "foreign_5d_eok": -154.1,
+        "inst_5d_eok": 1016.1,
+        "indiv_5d_eok": -844.3,
+        "foreign_20d_eok": 347.8,
+        "inst_20d_eok": 1014.7,
+        "indiv_20d_eok": -1319.6,
+        "foreign_60d_eok": 619.5,
+        "inst_60d_eok": -292.4,
+        "indiv_60d_eok": -283.2,
+        "foreign_streak": -4,
+        "inst_streak": 5,
+        "foreign_ratio_pct": 18.62,
+        "activity_share_20d": {
+          "foreign": 13.0,
+          "inst": 38.0,
+          "indiv": 49.0
+        },
+        "leader_20d": "외국인+기관 쌍끌이 매수",
+        "summary": "20일 누적 외인 +347.8억 / 기관 +1014.7억 / 개인 -1319.6억 (외국인+기관 쌍끌이 매수)"
+      },
+      "volume_profile": {
+        "bins": [
+          {
+            "low": 87151.0,
+            "high": 118132.0,
+            "mid": 102642.0,
+            "pct": 21.9,
+            "rel_width": 100.0,
+            "is_current": false
+          },
+          {
+            "low": 118132.0,
+            "high": 149114.0,
+            "mid": 133623.0,
+            "pct": 13.3,
+            "rel_width": 61.0,
+            "is_current": false
+          },
+          {
+            "low": 149114.0,
+            "high": 180095.0,
+            "mid": 164604.0,
+            "pct": 15.9,
+            "rel_width": 73.0,
+            "is_current": true
+          },
+          {
+            "low": 180095.0,
+            "high": 211076.0,
+            "mid": 195586.0,
+            "pct": 17.7,
+            "rel_width": 81.0,
+            "is_current": false
+          },
+          {
+            "low": 211076.0,
+            "high": 242057.0,
+            "mid": 226566.0,
+            "pct": 13.0,
+            "rel_width": 60.0,
+            "is_current": false
+          },
+          {
+            "low": 242057.0,
+            "high": 273038.0,
+            "mid": 257548.0,
+            "pct": 11.6,
+            "rel_width": 53.0,
+            "is_current": false
+          },
+          {
+            "low": 273038.0,
+            "high": 304019.0,
+            "mid": 288528.0,
+            "pct": 4.4,
+            "rel_width": 20.0,
+            "is_current": false
+          },
+          {
+            "low": 304019.0,
+            "high": 335000.0,
+            "mid": 319510.0,
+            "pct": 2.3,
+            "rel_width": 10.0,
+            "is_current": false
+          }
+        ],
+        "poc_price": 102642.0,
+        "support_zone": "87,151~118,132원 (21.9%)",
+        "resistance_zone": "180,095~211,076원 (17.7%)"
+      },
       "news": [
-        "[장중수급포착] LS ELECTRIC, 외국인/기관 동시 순매수… 주가 +10.61% - 뉴스핌",
-        "[Hot 종목 체크] LS일렉트릭, 美 AIDC 단납기 배전 수주로 내년 실적 고성장할까 - 데일리인베스트"
+        {
+          "title": "[장중수급포착] LS ELECTRIC, 외국인/기관 동시 순매수… 주가 +10.61% - 뉴스핌",
+          "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE4tTXBZYU5vanVRckkyZ20zT1I3eXY3MTA1Y08wRk9vZmdXdXBvOENqVGdPd1lfRTlsd1VLU1plN19DTUU3LUhaUjJ1WHl2UHdYWXBWWDZuU3h1S0k1?oc=5"
+        },
+        {
+          "title": "[Hot 종목 체크] LS일렉트릭, 美 AIDC 단납기 배전 수주로 내년 실적 고성장할까 - 데일리인베스트",
+          "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFA0bXRYdERnSHZoY1QwcTJiaWVkeGFOeTduc2YtRjJhVE9JZ1RRYlE1X0JxS2R5NnZSRlR6MTNnbU5zTU01elE4VG1UMmhYd3NRVkJUa1pKNXdKXzFtYVVpd2IxeFV3RmxCb1NKM9IBb0FVX3lxTE41R3FRcVF2UWJ2TFlpYXFDRXZGTXBJcGZ5UWM5NFJDTnN1TTBVNzF4MlpER29vVTNjNVFWRXh3a0dBcGZVM2dLT09kWFNYdWNZWEZZQXg1Sm9yRk4zWXBZWVc3Q0xXSUVueURLOS1KYw?oc=5"
+        },
+        {
+          "title": "LS ELECTRIC(엘에스일렉트릭), 591억원 규모 LS파워솔루션 주식 추가 취득…지분율 62.77% - CBC뉴스",
+          "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBZdUt0dkkxQzRCNnlJLW9vd3dqYWQ0YWlWSnJzU2JHeHV0Nm1Ja09zamx4RUJfS1hRQ1dLckhWOGlhVGRJNWs2dldxT1hucWs2dS1BekZMR0NPaWR0RndLX2FIa2NWaEgt?oc=5"
+        }
+      ],
+      "pre_signals": [
+        "[매수] 외국인+기관 20일 쌍끌이",
+        "[주의] 외국인 4일 연속 순매도"
       ]
     },
     "046120.KQ": {
@@ -315,21 +1837,168 @@
       "ma20": 3024.0,
       "ma60": 4126.0,
       "ma200": 6494.0,
+      "w_ma60": 5879.0,
+      "w_ma120": 4325.0,
+      "w_ma200": 4064.0,
       "trend": "바닥권 단기 반등 시도",
+      "period_years": 10.0,
+      "cycle_stage_auto": "① 침체·바닥기",
       "pos_52w_pct": 9.8,
-      "pos_3y_pct": 15.7,
+      "pos_10y_pct": 18.3,
+      "mdd_10y_pct": -73.4,
       "ret_1y_pct": -5.6,
-      "ret_3y_pct": 9.3,
-      "high_3y": 13990.0,
-      "low_3y": 1800.0,
+      "ret_10y_pct": -9.5,
+      "high_10y": 13990.0,
+      "low_10y": 1420.0,
+      "yearly_returns": {
+        "2022": -28.5,
+        "2023": -18.8,
+        "2024": -44.5,
+        "2025": 94.6,
+        "2026": -7.7
+      },
       "rsi14": 64.1,
       "vol_ratio": 2.99,
-      "per": null,
-      "pbr": null,
-      "roe_pct": -10.7,
+      "per": 131.53,
+      "pbr": 1.3,
+      "roe_pct": 1.3,
+      "foreign_ratio_pct": 4.76,
+      "major_shareholder_pct": null,
+      "financial_trend": [
+        {
+          "period": "2023.12.",
+          "revenue": 640.0,
+          "op_profit": -43.0,
+          "roe": -4.01,
+          "per": -42.11,
+          "pbr": 1.75
+        },
+        {
+          "period": "2024.12.",
+          "revenue": 665.0,
+          "op_profit": 7.0,
+          "roe": 3.97,
+          "per": 24.22,
+          "pbr": 0.91
+        },
+        {
+          "period": "2025.12.",
+          "revenue": 579.0,
+          "op_profit": -140.0,
+          "roe": 1.34,
+          "per": 131.53,
+          "pbr": 1.68
+        }
+      ],
+      "supply": {
+        "foreign_5d_eok": 9.1,
+        "inst_5d_eok": 0.8,
+        "indiv_5d_eok": -7.2,
+        "foreign_20d_eok": 13.7,
+        "inst_20d_eok": 1.0,
+        "indiv_20d_eok": -14.0,
+        "foreign_60d_eok": -37.7,
+        "inst_60d_eok": -0.1,
+        "indiv_60d_eok": 45.2,
+        "foreign_streak": 2,
+        "inst_streak": -1,
+        "foreign_ratio_pct": 4.76,
+        "activity_share_20d": {
+          "foreign": 48.0,
+          "inst": 4.0,
+          "indiv": 49.0
+        },
+        "leader_20d": "외국인+기관 쌍끌이 매수",
+        "summary": "20일 누적 외인 +13.7억 / 기관 +1.0억 / 개인 -14.0억 (외국인+기관 쌍끌이 매수)"
+      },
+      "volume_profile": {
+        "bins": [
+          {
+            "low": 2545.0,
+            "high": 4278.0,
+            "mid": 3412.0,
+            "pct": 8.1,
+            "rel_width": 34.0,
+            "is_current": true
+          },
+          {
+            "low": 4278.0,
+            "high": 6011.0,
+            "mid": 5144.0,
+            "pct": 23.6,
+            "rel_width": 100.0,
+            "is_current": false
+          },
+          {
+            "low": 6011.0,
+            "high": 7744.0,
+            "mid": 6878.0,
+            "pct": 18.2,
+            "rel_width": 77.0,
+            "is_current": false
+          },
+          {
+            "low": 7744.0,
+            "high": 9478.0,
+            "mid": 8611.0,
+            "pct": 11.3,
+            "rel_width": 48.0,
+            "is_current": false
+          },
+          {
+            "low": 9478.0,
+            "high": 11211.0,
+            "mid": 10344.0,
+            "pct": 14.6,
+            "rel_width": 62.0,
+            "is_current": false
+          },
+          {
+            "low": 11211.0,
+            "high": 12944.0,
+            "mid": 12078.0,
+            "pct": 14.9,
+            "rel_width": 63.0,
+            "is_current": false
+          },
+          {
+            "low": 12944.0,
+            "high": 14677.0,
+            "mid": 13810.0,
+            "pct": 9.2,
+            "rel_width": 39.0,
+            "is_current": false
+          },
+          {
+            "low": 14677.0,
+            "high": 16410.0,
+            "mid": 15544.0,
+            "pct": 0.0,
+            "rel_width": 0.0,
+            "is_current": false
+          }
+        ],
+        "poc_price": 5144.0,
+        "support_zone": "하단 지지 매물대 없음",
+        "resistance_zone": "4,278~6,011원 (23.6%)"
+      },
       "news": [
-        "오르비텍(046120) : 씽크풀 - ThinkPool",
-        "오르비텍 주가, 급등세... 이유는? - 금강일보"
+        {
+          "title": "오르비텍(046120) : 씽크풀 - ThinkPool",
+          "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE1YSFJ5enNwVVJiZk96UzZ1dlZHNDBENXU0aHktTDlEdlVWWDV3MlJ1dnBJZzZMaGgwYWdnVFE4aWNJQ2JQM3Q5WDM0Zw?oc=5"
+        },
+        {
+          "title": "[특징주] 알멕, 오르비텍 항공사업부 인수…주가 24% 급등 - 뉴스드림",
+          "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9YN0lMX3JZUUVRYnhEUjE4QzcwS3JncDJkOXR1Z3pvWThrQW9yWXQ1XzZWQXBVUktIdkF0LWkzQ1pJeU1MeUo5NkZfRDlZaFpHbFQ1amYxNEpjNTU5STdzZWxpQUthSVV3THfSAW5BVV95cUxNRV9QdHNwQ0lRU1FXRGVQcVBObWhPUXlLX1N0R3MtSWlkU0pRRnN4R0xnb3VGQlg0ejJWU0pGWTZOTFRhLUdoRzdPcGVGemVwZkZfX3E3VktKSi00eV9VcmdXNjVicFRiSnVCaURSZw?oc=5"
+        },
+        {
+          "title": "[특징주] 알멕, 오르비텍 항공사업부 인수.. 16% '급등' - 글로벌이코노믹",
+          "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPV3oxbGl0R2dhbktsVURKR29qTWk1Y3lwRjVvMGNPOWNFemthLUxHN0JVQllDdUJYbFhOUmZRZGdxVkV1d1ZZV2ZMX2FYNFVZWDNUX1ZVZU9ZODZJNEpSVFhYWFFadnc4WFZXR3Zwa3dqSURYZW10VC01Mm5CczZDb3FDVzJySUNH?oc=5"
+        }
+      ],
+      "pre_signals": [
+        "[매수] 외국인+기관 20일 쌍끌이",
+        "[매수] 10년 장기 바닥권"
       ]
     },
     "004020.KS": {
@@ -342,21 +2011,176 @@
       "ma20": 27742.0,
       "ma60": 29268.0,
       "ma200": 32675.0,
+      "w_ma60": 32588.0,
+      "w_ma120": 29572.0,
+      "w_ma200": 30301.0,
       "trend": "장기 역배열(하락 추세)",
+      "period_years": 10.0,
+      "cycle_stage_auto": "⑤ 하락·조정기",
       "pos_52w_pct": 10.9,
-      "pos_3y_pct": 28.7,
+      "pos_10y_pct": 33.7,
+      "mdd_10y_pct": -53.1,
       "ret_1y_pct": -10.0,
-      "ret_3y_pct": -18.1,
-      "high_3y": 46150.0,
-      "low_3y": 19078.0,
+      "ret_10y_pct": -37.1,
+      "high_10y": 57284.0,
+      "low_10y": 11413.0,
+      "yearly_returns": {
+        "2022": -26.5,
+        "2023": 19.9,
+        "2024": -40.7,
+        "2025": 53.1,
+        "2026": -11.0
+      },
       "rsi14": 40.7,
       "vol_ratio": 1.08,
-      "per": 11.07,
-      "pbr": null,
-      "roe_pct": 0.3,
+      "per": 71.35,
+      "pbr": 0.18,
+      "roe_pct": 0.5,
+      "foreign_ratio_pct": 14.62,
+      "major_shareholder_pct": null,
+      "financial_trend": [
+        {
+          "period": "2023.12.",
+          "revenue": 259148.0,
+          "op_profit": 7983.0,
+          "roe": 2.44,
+          "per": 10.56,
+          "pbr": 0.25
+        },
+        {
+          "period": "2024.12.",
+          "revenue": 232261.0,
+          "op_profit": 1595.0,
+          "roe": -0.06,
+          "per": -241.71,
+          "pbr": 0.15
+        },
+        {
+          "period": "2025.12.",
+          "revenue": 227332.0,
+          "op_profit": 2192.0,
+          "roe": -0.04,
+          "per": -599.08,
+          "pbr": 0.21
+        },
+        {
+          "period": "2026.12.",
+          "revenue": 238766.0,
+          "op_profit": 2875.0,
+          "roe": 0.51,
+          "per": 35.78,
+          "pbr": 0.18
+        }
+      ],
+      "supply": {
+        "foreign_5d_eok": 39.6,
+        "inst_5d_eok": -107.2,
+        "indiv_5d_eok": 68.4,
+        "foreign_20d_eok": 52.4,
+        "inst_20d_eok": -50.0,
+        "indiv_20d_eok": 0.8,
+        "foreign_60d_eok": -390.1,
+        "inst_60d_eok": -104.0,
+        "indiv_60d_eok": -170.2,
+        "foreign_streak": 2,
+        "inst_streak": -5,
+        "foreign_ratio_pct": 14.62,
+        "activity_share_20d": {
+          "foreign": 51.0,
+          "inst": 48.0,
+          "indiv": 1.0
+        },
+        "leader_20d": "외국인 매수 주도",
+        "summary": "20일 누적 외인 +52.4억 / 기관 -50.0억 / 개인 +0.8억 (외국인 매수 주도)"
+      },
+      "volume_profile": {
+        "bins": [
+          {
+            "low": 23650.0,
+            "high": 26969.0,
+            "mid": 25310.0,
+            "pct": 6.5,
+            "rel_width": 33.0,
+            "is_current": true
+          },
+          {
+            "low": 26969.0,
+            "high": 30288.0,
+            "mid": 28628.0,
+            "pct": 18.9,
+            "rel_width": 95.0,
+            "is_current": false
+          },
+          {
+            "low": 30288.0,
+            "high": 33606.0,
+            "mid": 31947.0,
+            "pct": 19.9,
+            "rel_width": 100.0,
+            "is_current": false
+          },
+          {
+            "low": 33606.0,
+            "high": 36925.0,
+            "mid": 35266.0,
+            "pct": 18.4,
+            "rel_width": 93.0,
+            "is_current": false
+          },
+          {
+            "low": 36925.0,
+            "high": 40244.0,
+            "mid": 38584.0,
+            "pct": 12.8,
+            "rel_width": 65.0,
+            "is_current": false
+          },
+          {
+            "low": 40244.0,
+            "high": 43562.0,
+            "mid": 41903.0,
+            "pct": 12.4,
+            "rel_width": 62.0,
+            "is_current": false
+          },
+          {
+            "low": 43562.0,
+            "high": 46881.0,
+            "mid": 45222.0,
+            "pct": 11.1,
+            "rel_width": 56.0,
+            "is_current": false
+          },
+          {
+            "low": 46881.0,
+            "high": 50200.0,
+            "mid": 48540.0,
+            "pct": 0.0,
+            "rel_width": 0.0,
+            "is_current": false
+          }
+        ],
+        "poc_price": 31947.0,
+        "support_zone": "하단 지지 매물대 없음",
+        "resistance_zone": "30,288~33,606원 (19.9%)"
+      },
       "news": [
-        "현대제철 주가 상승 중 - 아시아뉴스통신",
-        "증권가 현대제철 목표주가 상향…美 제철소 진출에 AI 호재 겹쳤다 - 연합인포맥스"
+        {
+          "title": "증권가 현대제철 목표주가 상향…美 제철소 진출에 AI 호재 겹쳤다 - 연합인포맥스",
+          "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE12d3ppY2x0S2pBNnlUbk9WREVUU2pkMmJnTlNEMjRVNmVsVFBsQ2tBQTB5TG5Ed09YLWtsTlpQN0JQU05oV2Njb1hmaFJaMW1ZTDRBLWdjeUtKX0VXUzVpc2twT2lNbXdES3NBd29Qc0s?oc=5"
+        },
+        {
+          "title": "[장중수급포착] 현대제철, 외국인/기관 동시 순매수… 주가 +1.34% - 뉴스핌",
+          "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1SX05uUnhGeC1Za2lvNzA0SDZTUVNJTmZOaGhLWFRGMTVMX1NPNGJxWklhdlEyUWRBbWlYX3ZnQ1R1ZUZqN3ZzbTNtLVB3cGxyVGV1WmVSaExadnRJ?oc=5"
+        },
+        {
+          "title": "현대제철 주가 상승 중 - 아시아뉴스통신",
+          "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFB0M0RqaGlOYWE2LUo1R1FPdUMyRm9DX3Y3M2padlZLRDdJd2VDYl9tUGpNTjZHeFprUTYxZlNJZXQ5d2IwUE5xMkwtQW0tQWlRQzVPemlLa3dnZDctUElHalV3?oc=5"
+        }
+      ],
+      "pre_signals": [
+        "[주의] 이평선 장기 역배열",
+        "[매수] 저PBR 구간 (0.18배)"
       ]
     },
     "183190.KS": {
@@ -369,21 +2193,178 @@
       "ma20": 8384.0,
       "ma60": 9329.0,
       "ma200": 10213.0,
+      "w_ma60": 10780.0,
+      "w_ma120": 10886.0,
+      "w_ma200": 10393.0,
       "trend": "장기 역배열(하락 추세)",
+      "period_years": 10.0,
+      "cycle_stage_auto": "⑤ 하락·조정기",
       "pos_52w_pct": 0.7,
-      "pos_3y_pct": 0.6,
+      "pos_10y_pct": 29.3,
+      "mdd_10y_pct": -56.0,
       "ret_1y_pct": -33.1,
-      "ret_3y_pct": -21.7,
-      "high_3y": 14366.0,
-      "low_3y": 7690.0,
+      "ret_10y_pct": 32.6,
+      "high_10y": 17568.0,
+      "low_10y": 3660.0,
+      "yearly_returns": {
+        "2022": -32.0,
+        "2023": 19.4,
+        "2024": -0.1,
+        "2025": 21.4,
+        "2026": -35.2
+      },
       "rsi14": 29.5,
       "vol_ratio": 1.19,
-      "per": 3.81,
-      "pbr": null,
-      "roe_pct": 0.3,
+      "per": 77.03,
+      "pbr": 0.25,
+      "roe_pct": 3.0,
+      "foreign_ratio_pct": 4.36,
+      "major_shareholder_pct": null,
+      "financial_trend": [
+        {
+          "period": "2023.12.",
+          "revenue": 12005.0,
+          "op_profit": 1469.0,
+          "roe": 8.96,
+          "per": 4.56,
+          "pbr": 0.39
+        },
+        {
+          "period": "2024.12.",
+          "revenue": 11103.0,
+          "op_profit": 1408.0,
+          "roe": 7.65,
+          "per": 4.87,
+          "pbr": 0.35
+        },
+        {
+          "period": "2025.12.",
+          "revenue": 10228.0,
+          "op_profit": 771.0,
+          "roe": 1.55,
+          "per": 26.61,
+          "pbr": 0.4
+        },
+        {
+          "period": "2026.12.",
+          "revenue": 10542.0,
+          "op_profit": 669.0,
+          "roe": 3.04,
+          "per": 8.41,
+          "pbr": 0.25
+        }
+      ],
+      "supply": {
+        "foreign_5d_eok": -2.5,
+        "inst_5d_eok": -0.5,
+        "indiv_5d_eok": 3.0,
+        "foreign_20d_eok": -2.0,
+        "inst_20d_eok": -0.1,
+        "indiv_20d_eok": 5.2,
+        "foreign_60d_eok": 0.5,
+        "inst_60d_eok": -7.7,
+        "indiv_60d_eok": 12.5,
+        "foreign_streak": -1,
+        "inst_streak": 1,
+        "foreign_ratio_pct": 4.36,
+        "activity_share_20d": {
+          "foreign": 28.0,
+          "inst": 2.0,
+          "indiv": 71.0
+        },
+        "leader_20d": "개인 단독 매수 (외인·기관 매도)",
+        "summary": "20일 누적 외인 -2.0억 / 기관 -0.1억 / 개인 +5.2억 (개인 단독 매수 (외인·기관 매도))"
+      },
+      "volume_profile": {
+        "bins": [
+          {
+            "low": 7660.0,
+            "high": 8436.0,
+            "mid": 8048.0,
+            "pct": 2.4,
+            "rel_width": 6.0,
+            "is_current": true
+          },
+          {
+            "low": 8436.0,
+            "high": 9212.0,
+            "mid": 8824.0,
+            "pct": 8.5,
+            "rel_width": 22.0,
+            "is_current": false
+          },
+          {
+            "low": 9212.0,
+            "high": 9987.0,
+            "mid": 9600.0,
+            "pct": 10.9,
+            "rel_width": 29.0,
+            "is_current": false
+          },
+          {
+            "low": 9987.0,
+            "high": 10763.0,
+            "mid": 10375.0,
+            "pct": 11.7,
+            "rel_width": 31.0,
+            "is_current": false
+          },
+          {
+            "low": 10763.0,
+            "high": 11539.0,
+            "mid": 11151.0,
+            "pct": 11.2,
+            "rel_width": 29.0,
+            "is_current": false
+          },
+          {
+            "low": 11539.0,
+            "high": 12315.0,
+            "mid": 11927.0,
+            "pct": 38.1,
+            "rel_width": 100.0,
+            "is_current": false
+          },
+          {
+            "low": 12315.0,
+            "high": 13090.0,
+            "mid": 12702.0,
+            "pct": 13.6,
+            "rel_width": 36.0,
+            "is_current": false
+          },
+          {
+            "low": 13090.0,
+            "high": 13866.0,
+            "mid": 13478.0,
+            "pct": 3.6,
+            "rel_width": 9.0,
+            "is_current": false
+          }
+        ],
+        "poc_price": 11927.0,
+        "support_zone": "하단 지지 매물대 없음",
+        "resistance_zone": "11,539~12,315원 (38.1%)"
+      },
       "news": [
-        "아세아시멘트, 전쟁 여파로 착공 회복 속도 둔화…목표가↓-NH - 마켓인",
-        "[리포트 브리핑]아세아시멘트, '착공 현장이 늘어난다' 목표가 16,000원 - 신한투자증권 - 뉴스핌"
+        {
+          "title": "아세아시멘트, 전쟁 여파로 착공 회복 속도 둔화…목표가↓-NH - 마켓인",
+          "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBQcmhVVFhQeGJ6ODdWekRCYzdMcURNS3draEhMZWlpUDlyWUNQeGo3SnNSVEx2dG1pSHJOdm14bm9wSHpZR0I0Z1libzhtTTlHcEI5ZVVwclVMcVQ0a09NUThVNFByd3lyc19JcGl0dnFJeFk?oc=5"
+        },
+        {
+          "title": "[리포트 브리핑]아세아시멘트, '착공 현장이 늘어난다' 목표가 16,000원 - 신한투자증권 - 뉴스핌",
+          "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBBTldjSVhHNDd4cFFDc1ZqR3dDN0tzMVFXMkVkaDFjQ19xTUNQYjYzNVhfbE40dGZsSUFVdmNSUFNycXI4bDZyYWZuM0xjcUFERWFrQjlfX0doWVc0?oc=5"
+        },
+        {
+          "title": "[자사주 점검] 아세아, 겹악재로 주가 흔들…소각 돌파구 기대 - 연합인포맥스",
+          "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9wZ0pnYzVJUGJsZnIxdkE2RF9Yc0hRc255RWRYaVJDQUlNY0kwd3JycWRGRnFuSXp5RWltY25IMm5jdFFhbm5rRWtXLTB1TlA4Um9kelFscHBHcXp4UU5DV0wxbW1pWVhmVUpBeWI5RzM?oc=5"
+        }
+      ],
+      "pre_signals": [
+        "[주의] 외인·기관 이탈 & 개인 단독 매수",
+        "[주의] 이평선 장기 역배열",
+        "[매수] RSI 과매도 반등권",
+        "[매수] 저PBR 구간 (0.25배)"
       ]
     },
     "103140.KS": {
@@ -396,107 +2377,244 @@
       "ma20": 49785.0,
       "ma60": 62177.0,
       "ma200": 79088.0,
+      "w_ma60": 87584.0,
+      "w_ma120": 82309.0,
+      "w_ma200": 65882.0,
       "trend": "바닥권 단기 반등 시도",
+      "period_years": 10.0,
+      "cycle_stage_auto": "① 침체·바닥기",
       "pos_52w_pct": 9.4,
-      "pos_3y_pct": 14.0,
+      "pos_10y_pct": 26.8,
+      "mdd_10y_pct": -67.9,
       "ret_1y_pct": -47.0,
-      "ret_3y_pct": 52.0,
-      "high_3y": 161931.0,
-      "low_3y": 33919.0,
+      "ret_10y_pct": 66.2,
+      "high_10y": 161931.0,
+      "low_10y": 11535.0,
+      "yearly_returns": {
+        "2022": 6.7,
+        "2023": 22.7,
+        "2024": 28.4,
+        "2025": 115.5,
+        "2026": -50.4
+      },
       "rsi14": 50.5,
       "vol_ratio": 1.49,
-      "per": 6.55,
-      "pbr": null,
-      "roe_pct": 9.9,
+      "per": 6.31,
+      "pbr": 0.58,
+      "roe_pct": 10.6,
+      "foreign_ratio_pct": 13.42,
+      "major_shareholder_pct": null,
+      "financial_trend": [
+        {
+          "period": "2023.12.",
+          "revenue": 41253.0,
+          "op_profit": 2286.0,
+          "roe": 8.22,
+          "per": 7.02,
+          "pbr": 0.54
+        },
+        {
+          "period": "2024.12.",
+          "revenue": 45544.0,
+          "op_profit": 3238.0,
+          "roe": 11.33,
+          "per": 5.93,
+          "pbr": 0.62
+        },
+        {
+          "period": "2025.12.",
+          "revenue": 50486.0,
+          "op_profit": 2974.0,
+          "roe": 6.54,
+          "per": 20.28,
+          "pbr": 1.27
+        },
+        {
+          "period": "2026.12.",
+          "revenue": 61830.0,
+          "op_profit": 3844.0,
+          "roe": 10.62,
+          "per": 5.69,
+          "pbr": 0.56
+        }
+      ],
+      "supply": {
+        "foreign_5d_eok": 10.3,
+        "inst_5d_eok": -4.6,
+        "indiv_5d_eok": -4.8,
+        "foreign_20d_eok": 75.3,
+        "inst_20d_eok": -91.2,
+        "indiv_20d_eok": 12.2,
+        "foreign_60d_eok": 58.2,
+        "inst_60d_eok": -266.0,
+        "indiv_60d_eok": 183.3,
+        "foreign_streak": -1,
+        "inst_streak": 2,
+        "foreign_ratio_pct": 13.42,
+        "activity_share_20d": {
+          "foreign": 42.0,
+          "inst": 51.0,
+          "indiv": 7.0
+        },
+        "leader_20d": "개인 순매수 우위",
+        "summary": "20일 누적 외인 +75.3억 / 기관 -91.2억 / 개인 +12.2억 (개인 순매수 우위)"
+      },
+      "volume_profile": {
+        "bins": [
+          {
+            "low": 43400.0,
+            "high": 57505.0,
+            "mid": 50452.0,
+            "pct": 3.6,
+            "rel_width": 11.0,
+            "is_current": true
+          },
+          {
+            "low": 57505.0,
+            "high": 71610.0,
+            "mid": 64558.0,
+            "pct": 11.6,
+            "rel_width": 34.0,
+            "is_current": false
+          },
+          {
+            "low": 71610.0,
+            "high": 85715.0,
+            "mid": 78662.0,
+            "pct": 12.5,
+            "rel_width": 37.0,
+            "is_current": false
+          },
+          {
+            "low": 85715.0,
+            "high": 99819.0,
+            "mid": 92767.0,
+            "pct": 13.9,
+            "rel_width": 41.0,
+            "is_current": false
+          },
+          {
+            "low": 99819.0,
+            "high": 113924.0,
+            "mid": 106872.0,
+            "pct": 33.8,
+            "rel_width": 100.0,
+            "is_current": false
+          },
+          {
+            "low": 113924.0,
+            "high": 128029.0,
+            "mid": 120976.0,
+            "pct": 18.4,
+            "rel_width": 55.0,
+            "is_current": false
+          },
+          {
+            "low": 128029.0,
+            "high": 142134.0,
+            "mid": 135082.0,
+            "pct": 6.3,
+            "rel_width": 19.0,
+            "is_current": false
+          },
+          {
+            "low": 142134.0,
+            "high": 156239.0,
+            "mid": 149186.0,
+            "pct": 0.0,
+            "rel_width": 0.0,
+            "is_current": false
+          }
+        ],
+        "poc_price": 106872.0,
+        "support_zone": "하단 지지 매물대 없음",
+        "resistance_zone": "99,819~113,924원 (33.8%)"
+      },
       "news": [
-        "구리·방산사업 풍산 주가 '반토막' 왜 - CNews",
-        "[장중수급포착] 풍산, 외국인 9일 연속 순매수행진... 주가 +3.78% - 뉴스핌"
+        {
+          "title": "구리·방산사업 풍산 주가 '반토막' 왜 - CNews",
+          "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5PRmFkN285ZFhwem5nU0R2RU5nQ215TktLX0RZb1FvWF8zUjZ5LU1GbGpDdVFaMHVBVkZBQUs2SWo5aG9hdm5KR0FvMVlFT21QWnQzUkowOHNwZFA2Z3luUGZWdHE3WjNVWmRNYzZHQWRnbEVQb2dN?oc=5"
+        },
+        {
+          "title": "[장중수급포착] 풍산, 외국인 9일 연속 순매수행진... 주가 +3.78% - 뉴스핌",
+          "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBDQlBUMnB2UVNZdUFOS2FQekJINjhCT1dIOUFJLW01MWl6cWZlRGFmWnpkamN1Q1UxX2NfWnhRcEoySHZWZzRfMld0QlJ5TVA5cmo4MlhVUHRfVHBJ?oc=5"
+        },
+        {
+          "title": "[장중수급포착] 풍산, 외국인 7일 연속 순매수행진... 주가 +1.41% - 뉴스핌",
+          "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBNcUFrOW5HNnBtb0JnQ29ORWpXUTJBdVVpQ1ExaFZaTk5FWDNSNmgzU051a0MydjJycld1OC1xemtEQ3ZPRDQtMGVpTUpIRXQycnZFZ1U3ZDJOU0Zw?oc=5"
+        }
+      ],
+      "pre_signals": [
+        "[매수] 저PBR 구간 (0.58배)"
       ]
     }
   },
   "analysis": {
     "market_summary": {
-      "kospi_outlook": "미국 증시의 급락과 반도체 섹터 약세 여파로 코스피가 5241선까지 후퇴하며 조정을 받고 있습니다. 단기 하방 압력이 거세나 주요 지지선 근처에서 저가 매수세 유입 여부를 주시해야 합니다.",
+      "kospi_outlook": "미국 필라델피아 반도체 지수(-6.4%) 및 기술주 급락 여파로 코스피가 -5.01% 밀리며 단기 변동성이 극대화되었습니다. 52주 고점 대비 24.4% 수준까지 내려앉은 만큼 매도세 진정 및 지지선 확인 전까지는 신중한 분할 접근이 필요합니다.",
       "market_mode": "방어",
-      "cycle_diagnosis": "코스피 52주 백분위수가 24.4%로 하단 부근에 위치해 있으며, 글로벌 증시 동조화로 인한 변동성 장세가 이어지고 있습니다.",
+      "cycle_diagnosis": "글로벌 기술주 차익 실현과 거시 변동성 확대로 코스피는 하락·조정 국면의 막바지 바닥 탐색 단계에 진입해 있습니다.",
       "key_drivers": [
-        "미국 S&P500 및 나스닥의 하락세",
-        "반도체 및 조선 등 주력 산업의 단기 조정",
-        "원달러 환율 안정세 유지"
+        "미국 필라델피아 반도체 지수 급락(-6.4%)",
+        "원/달러 환율 1,317원대 안정 여부",
+        "외국인/기관 동반 차익 실현 및 수급 이탈"
       ]
     },
     "sector_analyses": [
       {
         "sector": "조선",
-        "cycle_stage": "조정기",
-        "outlook": "장기 역배열 속에서 LNG운반선 등 신규 수주가 이어지고 있으나 주가는 단기 조정을 겪고 있습니다. 밸류에이션 매력이 부각되는 구간에서 선별적인 접근이 유효합니다.",
-        "key_catalyst": "LNG운반선 및 친환경 선박 추가 수주 모멘텀",
+        "cycle_stage": "① 침체·바닥기",
+        "outlook": "조선 및 선박엔진 업종은 2025년 급등 이후 2026년 가파른 가격 조정을 거쳐 10년 밴드 하단에 도달했습니다. 수주 잔고와 고선가 선박 매출 인식이 본격화되는 국면이므로 하반기 턴어라운드를 겨냥한 분할 매수 구간입니다.",
+        "key_catalyst": "친환경 선박 교체 수요 및 LNG 운반선·엔진 납기 확정",
         "recommended_stocks": [
-          {
-            "name": "삼성중공업",
-            "ticker": "010140.KS",
-            "current_price": 15380.0,
-            "target_1": 17500.0,
-            "target_2": 20000.0,
-            "stop_loss": 14000.0,
-            "consensus": "선제적 관심",
-            "reason": "우수한 ROE와 지속적인 수주 확보로 실적 개선 기대감이 유효합니다."
-          },
           {
             "name": "한화엔진",
             "ticker": "082740.KS",
-            "current_price": 25950.0,
-            "target_1": 30000.0,
-            "target_2": 35000.0,
-            "stop_loss": 23500.0,
-            "consensus": "관망",
-            "reason": "기관의 순매수 유입에도 불구하고 3분기 실적 기대치 하회 영향으로 단기 보수적 접근이 필요합니다."
+            "current_price": 25950,
+            "target_1": 35000,
+            "target_2": 45000,
+            "stop_loss": 23000,
+            "consensus": "선제적 관심",
+            "pattern_tag": "10년 바닥권 + 20일 외인/기관 쌍끌이",
+            "reason": "영업이익이 1,986억 원 규모로 사상 최대 수준에 근접함에도 주가는 10년 위치 27.8%로 과도하게 낙폭을 키워 밸류에이션 매력이 높습니다."
           }
         ]
       },
       {
         "sector": "로봇",
-        "cycle_stage": "바닥권",
-        "outlook": "정밀 감속기 등 핵심 기술력을 바탕으로 로봇 랠리 재개 가능성이 논의되고 있습니다. 주가 바닥권에서 거래량과 수급이 유입되는 양상을 보이고 있습니다.",
-        "key_catalyst": "로봇용 핵심 부품 국산화 및 기술력 부각",
+        "cycle_stage": "② 회복·초기 상승기",
+        "outlook": "제조업 자동화 및 AI 피지컬 로봇 도입 확산으로 중장기 구조적 성장 궤도에 재진입하고 있습니다. 감속기 등 핵심 부품의 국산화와 대기업 밸류체인 진입에 힘입어 실적 회복 속도가 가속화될 전망입니다.",
+        "key_catalyst": "대기업 로봇 라인업 양산 본격화 및 정밀 감속기 수주 확대",
         "recommended_stocks": [
           {
             "name": "에스피지",
             "ticker": "058610.KQ",
-            "current_price": 89100.0,
-            "target_1": 100000.0,
-            "target_2": 115000.0,
-            "stop_loss": 80000.0,
-            "consensus": "강력 추천",
-            "reason": "로봇용 정밀 감속기 생산 기술력이 부각되며 기관의 연속 순매수세가 유입되고 있습니다."
+            "current_price": 89100,
+            "target_1": 105000,
+            "target_2": 120000,
+            "stop_loss": 80000,
+            "consensus": "선제적 관심",
+            "pattern_tag": "외국인 5일 연속 순매수 + 회복기 진입",
+            "reason": "로봇 핵심 부품인 정밀 감속기 분야의 독보적 경쟁력과 최근 외국인 5일 연속 순매수세가 하방 지지력을 형성하고 있습니다."
           }
         ]
       },
       {
         "sector": "원전·에너지",
-        "cycle_stage": "바닥권",
-        "outlook": "AI 데이터센터 관련 전력 인프라 수요 증가로 실적 고성장 기대감이 유효합니다. 단기 주가 조정 이후 반등을 시도하는 국면입니다.",
-        "key_catalyst": "미국 AIDC 단납기 배전 및 전력기기 수주 확대",
+        "cycle_stage": "② 회복·초기 상승기",
+        "outlook": "글로벌 AI 데이터센터 전력망 확충과 원전 르네상스가 맞물려 전력 인프라 기기 전반의 슈퍼사이클이 이어지고 있습니다. 실적 고성장이 뒷받침되는 대형 전력기기주 중심으로 단기 가격 조정 시 저가 매수가 유효합니다.",
+        "key_catalyst": "북미 AI 데이터센터향 배전반 수주 및 초고압 전력망 교체",
         "recommended_stocks": [
           {
             "name": "LS ELECTRIC",
             "ticker": "010120.KS",
-            "current_price": 155700.0,
-            "target_1": 180000.0,
-            "target_2": 210000.0,
-            "stop_loss": 140000.0,
+            "current_price": 155700,
+            "target_1": 180000,
+            "target_2": 210000,
+            "stop_loss": 140000,
             "consensus": "강력 추천",
-            "reason": "미국 전력망 및 배전 수주 호조로 내년 높은 실적 성장이 예상됩니다."
-          },
-          {
-            "name": "제룡산업",
-            "ticker": "147830.KQ",
-            "current_price": 5900.0,
-            "target_1": 6800.0,
-            "target_2": 7500.0,
-            "stop_loss": 5300.0,
-            "consensus": "선제적 관심",
-            "reason": "전력 및 에너지 인프라 관련 눌림목 구간에서 분할 매수 기회가 엿보입니다."
+            "pattern_tag": "20일 외인+기관 쌍끌이 및 실적 고성장",
+            "reason": "영업이익이 7,761억 원에 달하는 폭발적 성장세 속에 기관이 20일간 1,000억 원 이상 순매수하며 수급 기반이 매우 탄탄합니다."
           }
         ]
       }
@@ -507,22 +2625,24 @@
         "ticker": "010120.KS",
         "sector": "원전·에너지",
         "consensus": "강력 추천",
-        "current_price": 155700.0,
-        "target_1": 180000.0,
-        "target_2": 210000.0,
-        "stop_loss": 140000.0,
-        "reason": "미국 AI 데이터센터 수혜와 전력 인프라 호조로 확실한 실적 성장이 기대되는 종목입니다."
+        "pattern_tag": "외인·기관 20일 쌍끌이 + 폭발적 실적 성장",
+        "current_price": 155700,
+        "target_1": 180000,
+        "target_2": 210000,
+        "stop_loss": 140000,
+        "reason": "AI 데이터센터발 전력 인프라 호황으로 2026년 영업이익이 전년 대비 82% 급증하는 가운데 기관의 집중 매수세가 지속되고 있습니다."
       },
       {
-        "name": "에스피지",
-        "ticker": "058610.KQ",
-        "sector": "로봇",
-        "consensus": "강력 추천",
-        "current_price": 89100.0,
-        "target_1": 100000.0,
-        "target_2": 115000.0,
-        "stop_loss": 80000.0,
-        "reason": "로봇 감속기 핵심 기술력을 보유하고 있으며 기관의 지속적인 매수세가 유입되고 있습니다."
+        "name": "한화엔진",
+        "ticker": "082740.KS",
+        "sector": "조선",
+        "consensus": "선제적 관심",
+        "pattern_tag": "10년 주기 침체 바닥권 + 실적 사상 최대",
+        "current_price": 25950,
+        "target_1": 35000,
+        "target_2": 45000,
+        "stop_loss": 23000,
+        "reason": "영업이익이 1,986억 원으로 급증하는 호황기임에도 주가는 10년 밴드 27.8% 수준까지 과도하게 하락하여 안전마진이 충분합니다."
       }
     ],
     "stock_analyses": [
@@ -532,74 +2652,131 @@
         "sector": "자동차",
         "is_my_stock": true,
         "consensus": "선제적 관심",
-        "cycle_comment": "3년 사이클 백분위수 19.6%로 바닥권에 위치하며 200일선 아래에서 반등을 모색 중입니다.",
+        "cycle_stage": "⑤ 하락·조정기",
+        "cycle_comment": "10년 주가 위치 31.7% 수준으로 2025년 고점 이후 장기 하락 조정 구간의 바닥권을 다지는 형태입니다.",
+        "detected_patterns": [
+          {
+            "type": "매수",
+            "name": "외국인+기관 20일 쌍끌이",
+            "detail": "20일 누적 외인 +592.8억, 기관 +133.4억 동반 순매수"
+          },
+          {
+            "type": "매수",
+            "name": "극단적 저PBR 구간",
+            "detail": "PBR 0.61배, PER 9.47배로 청산가치 수준 하회"
+          }
+        ],
+        "supply_forecast": {
+          "direction": "횡보·탐색",
+          "comment": "최근 5일간 차익 매물이 나왔으나 20일 쌍끌이 기조와 23.85% 외인 지분율을 바탕으로 26만 원대 지지력이 공고해질 것입니다."
+        },
         "track_a_masters": {
           "score": 75,
           "verdict": "매수",
-          "comment": "낮은 PER(6.7배)과 우수한 재무 구조로 가치 투자 관점에서 매력적입니다."
+          "comment": "PBR 0.61배의 절대적 저평가 매력과 10조 원대 영업이익 체력으로 가치투자 관점의 훌륭한 안전마진을 확보했습니다."
         },
         "track_b_pure_ai": {
-          "score": 70,
-          "verdict": "매수",
-          "comment": "외국인과 기관의 동시 순매수세가 유입되며 로봇 등 신사업 모멘텀이 기대됩니다."
+          "score": 68,
+          "verdict": "관망",
+          "comment": "매물대 저항선(43만 원)과 이평선 간격이 커 기술적 V자 반등보다는 점진적 박스권 횡보 바닥 다지기가 예상됩니다."
         },
         "targets": {
-          "target_1_conservative": 290000.0,
-          "target_2_optimistic": 330000.0,
-          "stop_loss_review": 250000.0
+          "target_1_conservative": 305000,
+          "target_2_optimistic": 350000,
+          "stop_loss_review": 250000
         },
-        "outlook": "단기 박스권 상단을 돌파할 경우 점진적인 우상향 흐름이 예상됩니다.",
-        "risk": "글로벌 자동차 업황 부진 및 환율 변동성"
+        "outlook": "26만 원 선에서 20일선을 발판 삼아 60일선(30.6만 원) 회복을 타진하는 흐름이 전개될 것입니다.",
+        "risk": "글로벌 자동차 수요 둔화 우려 및 43만 원대 누적된 장기 악성 매물대 저항입니다.",
+        "risk_article_title": "100만원 꿈꾸던 현대차, 26만원대 '털썩'…로봇랠리 다시 올까[급등주 지금은] - 뉴시스",
+        "risk_article_url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1WcmZBbUxxRENpUG9KTUVSaEFSQkUyR1ozc24wcWFOano0ZDhQRlZURDk4NXMwLXhoSVNoclJJUFV0VUd1SVpveVNIblhhTEpaM09Hc01DVk9iUk94eXFsYdIBeEFVX3lxTFBCTDVrVktHR0kwSjZ4aUtOYkhfelJqUmdCSF9EajZXWkl2N1N1TkRlWlZ4V3gySmZJRzRKeFpNN2xqRUNIbjJqUklrYWlGOGNzeXRWZ0J1NzVZaG8wSzktSzc5dUFHV2R2WHBzV2x2MVQ4MEM4WUVWcQ?oc=5"
       },
       {
         "name": "삼성중공업",
         "ticker": "010140.KS",
         "sector": "조선",
         "is_my_stock": true,
-        "consensus": "선제적 관심",
-        "cycle_comment": "3년 사이클 백분위수 30.5%이며 200일선 하향 이탈 후 바닥 다지기를 진행 중입니다.",
+        "consensus": "관망",
+        "cycle_stage": "⑤ 하락·조정기",
+        "cycle_comment": "10년 주가 위치 39.5%이며 주봉 120주선(19,584원)을 이탈해 중기 하락 추세가 이어지는 국면입니다.",
+        "detected_patterns": [
+          {
+            "type": "주의",
+            "name": "외국인 5일 연속 순매도",
+            "detail": "외국인이 5일간 194.3억 원을 지속 매도하며 하방 압력 가중"
+          },
+          {
+            "type": "주의",
+            "name": "이평선 장기 역배열",
+            "detail": "주가가 20일, 60일, 200일선 아래에 위치하며 지지선 부재"
+          }
+        ],
+        "supply_forecast": {
+          "direction": "하락 압력",
+          "comment": "20일 외인 누적 매수는 유지 중이나 최근 5일간 매도세가 거세지며 기관의 매도 압력과 겹쳐 추가 저점 탐색이 불가피합니다."
+        },
         "track_a_masters": {
-          "score": 72,
-          "verdict": "매수",
-          "comment": "높은 ROE(22%)와 안정적인 수주 잔고가 장기 가치를 지지합니다."
+          "score": 62,
+          "verdict": "관망",
+          "comment": "ROE 23%로 실적 개선세는 뚜렷하나 PBR 3.16배로 밸류 부담이 남아있고 추세 역배열로 오닐 모멘텀 관점에서는 제외 대상입니다."
         },
         "track_b_pure_ai": {
-          "score": 70,
-          "verdict": "매수",
-          "comment": "LNG운반선 수주 지속으로 업황 턴어라운드가 기대되는 시점입니다."
+          "score": 60,
+          "verdict": "관망",
+          "comment": "하단 지지 매물대가 비어있어 시장 급락 시 언더슈팅 위험이 있으므로 외국인 수급 복귀를 확인해야 합니다."
         },
         "targets": {
-          "target_1_conservative": 17500.0,
-          "target_2_optimistic": 20000.0,
-          "stop_loss_review": 14000.0
+          "target_1_conservative": 175000,
+          "target_2_optimistic": 20000,
+          "stop_loss_review": 14000
         },
-        "outlook": "수주 모멘텀을 바탕으로 점진적인 주가 회복이 예상됩니다.",
-        "risk": "원자재 가격 상승 및 후판 가격 협상 리스크"
+        "outlook": "14,000~16,000원 밴드에서 수급 공방을 벌이며 하방 경직성을 확인하는 과정이 필요합니다.",
+        "risk": "외국인 단기 연속 이탈과 27,000원대 집중된 두터운 중기 매물대 저항입니다.",
+        "risk_article_title": "삼성중공업 주가 1,220원 하락 후 장마감 - 아시아뉴스통신",
+        "risk_article_url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBVNVY2ZXkxYUFtNXBJR1Q2MllsSENCS0dKYzBnMU9wYUZ0UUdYZDl6dVhET0VOOF9xak9wWW52OWc2MllpWUtIdkdsb3J3WXNuSnpWX1d2OThIUzhBWDFvaDBrX2VrNDRLWmtvSGVwMmRXS090?oc=5"
       },
       {
         "name": "한화엔진",
         "ticker": "082740.KS",
         "sector": "조선",
         "is_my_stock": true,
-        "consensus": "관망",
-        "cycle_comment": "3년 사이클 백분위수 22.0%로 바닥권에 머물며 200일선 회복을 시도하고 있습니다.",
+        "consensus": "선제적 관심",
+        "cycle_stage": "① 침체·바닥기",
+        "cycle_comment": "10년 위치 27.8%로 장기 사이클상 바닥권에 근접했으며 2026년 실적 피크를 앞두고 주가 과매도 국면입니다.",
+        "detected_patterns": [
+          {
+            "type": "매수",
+            "name": "외국인+기관 20일 쌍끌이",
+            "detail": "20일간 외인 +81.9억, 기관 +5.6억 순매수 유입"
+          },
+          {
+            "type": "주의",
+            "name": "외국인 8일 연속 순매도",
+            "detail": "최근 8일 연속 단기 차익 실현 출회로 25,000원대 위협"
+          }
+        ],
+        "supply_forecast": {
+          "direction": "횡보·탐색",
+          "comment": "외국인 단기 매도에도 불구하고 5일간 기관이 154.5억 원을 방어 매수하며 수급 교체가 진행 중입니다."
+        },
         "track_a_masters": {
-          "score": 65,
-          "verdict": "관망",
-          "comment": "실적 기대치 하회 리포트가 반영되며 단기적인 가치 검증이 필요합니다."
+          "score": 78,
+          "verdict": "매수",
+          "comment": "ROE 25.8%, 2026년 영업이익 1,986억 전망으로 피터 린치형 이익 급증 종목에 부합하며 밸류에이션 매력이 뛰어납니다."
         },
         "track_b_pure_ai": {
-          "score": 68,
-          "verdict": "관망",
-          "comment": "기관의 연속 순매수에도 불구하고 실적 가시성이 좀 더 확보되어야 합니다."
+          "score": 75,
+          "verdict": "매수",
+          "comment": "단기 급락으로 20일선 부근까지 내려앉았으나 조선업 엔진 납기 병목에 따른 독점 수혜가 지속될 것입니다."
         },
         "targets": {
-          "target_1_conservative": 28000.0,
-          "target_2_optimistic": 32000.0,
-          "stop_loss_review": 23500.0
+          "target_1_conservative": 35000,
+          "target_2_optimistic": 45000,
+          "stop_loss_review": 23000
         },
-        "outlook": "단기 기술적 반등은 가능하나 본격 추세 전환에는 시간이 필요합니다.",
-        "risk": "목표가 하향 조정 및 실적 추정치 부합 여부"
+        "outlook": "24,000원 선을 강력한 바닥으로 확인한 뒤 60일선(35,458원)을 향한 반등 흐름이 예상됩니다.",
+        "risk": "단기 3분기 실적 기대치 하회 노이즈 및 외국인의 지속적인 포지션 청산 리스크입니다.",
+        "risk_article_title": "한투증권 “한화엔진, 3분기 실적 기대치 하회”…목표가 하향 조정 - 브릿지경제",
+        "risk_article_url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1FTWdnQlBVNGZBNXVBbWJBS3FfaTFhX2VUWlZlNnNaMk9FTHdOT2RsN21Henl2U3ZFblJjOUl5cnhiTTNkRGdSWEgzcXBPQzBydktQc0E1cw?oc=5"
       },
       {
         "name": "삼성전자",
@@ -607,99 +2784,175 @@
         "sector": "반도체",
         "is_my_stock": true,
         "consensus": "선제적 관심",
-        "cycle_comment": "3년 사이클 백분위수 45.8%이며 장기 역배열 속에서 반등을 타진하고 있습니다.",
+        "cycle_stage": "⑤ 하락·조정기",
+        "cycle_comment": "10년 위치 49.3%의 중간 지대이며 주봉 120주선(132,324원) 상단에서 중장기 조정을 거치고 있습니다.",
+        "detected_patterns": [
+          {
+            "type": "매수",
+            "name": "외국인+기관 20일 대규모 쌍끌이",
+            "detail": "20일간 외인 +8,645.8억, 기관 +11,530.9억 대량 순매수 유입"
+          },
+          {
+            "type": "주의",
+            "name": "이평선 역배열 저항",
+            "detail": "20일(191,440원) 및 60일선(225,290원) 하회"
+          }
+        ],
+        "supply_forecast": {
+          "direction": "상승 우세",
+          "comment": "최근 5일 외인 1.79조, 기관 3,848억 원의 압도적 쌍끌이 유입으로 개인 물량을 흡수하며 바닥을 굳히고 있습니다."
+        },
         "track_a_masters": {
-          "score": 78,
+          "score": 82,
           "verdict": "매수",
-          "comment": "매우 낮은 PER(2.46배)과 높은 ROE로 저평가 매력이 충분합니다."
+          "comment": "PER 6.0배, ROE 53.7%에 달하는 폭발적 실적 대비 저평가 상태로 린치와 버핏 기준의 안전마진이 매우 높습니다."
         },
         "track_b_pure_ai": {
-          "score": 72,
+          "score": 79,
           "verdict": "매수",
-          "comment": "메모리 반도체 이익 개선 사이클에 진입하여 장기 보유 관점이 유효합니다."
+          "comment": "반도체 업황 피크아웃 우려가 선반영되었으며 18만 원 초반의 POC 매물대(181,882원)가 단단한 지지벽 역할을 합니다."
         },
         "targets": {
-          "target_1_conservative": 210000.0,
-          "target_2_optimistic": 240000.0,
-          "stop_loss_review": 175000.0
+          "target_1_conservative": 215000,
+          "target_2_optimistic": 235000,
+          "stop_loss_review": 175000
         },
-        "outlook": "단기 변동성이 크겠으나 업황 개선 기대감으로 점진적 우상향이 기대됩니다.",
-        "risk": "미국 반도체 섹터 급락 및 지수 연동 하방 압력"
+        "outlook": "18만 원 지지를 기반으로 매물 공방을 마친 후 20만 원대 저항선 회복을 시도할 전망입니다.",
+        "risk": "필라델피아 반도체 지수 급락에 따른 글로벌 테크주 멀티플 축소 및 메모리 업황 변동성입니다.",
+        "risk_article_title": "삼성전자 주가, 오늘 왜 급락했나? - Investing.com 한국어",
+        "risk_article_url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9xQVpWdWdGVVhKcjdSMWhEM0tJUFA4V0RNYmNGeDVGbktrZXBTTGo0bU9lWk10QVdRVlFlOFhJelBvbGtHS1loTlZIY29GS1VXVXRfZXNmd2tfT2M3MnBpZ0toODFoVVQ2OW1nRkZucVlqdU9xSGlv?oc=5"
       },
       {
         "name": "SK하이닉스",
         "ticker": "000660.KS",
         "sector": "반도체",
         "is_my_stock": true,
-        "consensus": "강력 추천",
-        "cycle_comment": "3년 사이클 백분위수 41.3%로 중기 조정 후 반등 흐름을 나타내고 있습니다.",
-        "track_a_masters": {
-          "score": 82,
-          "verdict": "매수",
-          "comment": "압도적인 ROE(92.5%)와 자사주 매입 기대감이 주가를 강력하게 지지합니다."
+        "consensus": "선제적 관심",
+        "cycle_stage": "⑤ 하락·조정기",
+        "cycle_comment": "10년 위치 43.0%로 2025년 대세 랠리(284%) 이후 가파른 되돌림 조정을 소화 중인 구간입니다.",
+        "detected_patterns": [
+          {
+            "type": "매수",
+            "name": "단기 20일 이평선 안착 시도",
+            "detail": "20일선(1,163,080원) 위에서 RSI 59.5로 모멘텀 회복세"
+          },
+          {
+            "type": "주의",
+            "name": "기관 대량 순매도",
+            "detail": "20일간 기관 -34,360.6억 원 누적 매도세 지속"
+          }
+        ],
+        "supply_forecast": {
+          "direction": "횡보·탐색",
+          "comment": "최근 5일 외인이 1.14조 원 순매수하며 방어에 나섰으나 기관의 차익 실현 출회로 120만 원 선에서 힘겨루기가 이어질 것입니다."
         },
-        "track_b_pure_ai": {
+        "track_a_masters": {
           "score": 85,
           "verdict": "매수",
-          "comment": "HBM 중심의 AI 반도체 수요가 견조하여 실적 성장이 가장 확실한 종목입니다."
+          "comment": "PER 4.85배, ROE 100%에 달하는 압도적 현금 창출력과 HBM 시장 지배력으로 실적 가치 대비 극단적 저평가 상태입니다."
+        },
+        "track_b_pure_ai": {
+          "score": 76,
+          "verdict": "매수",
+          "comment": "미국 반도체 지수 조정 충격이 있으나 110만~115만 원대 매물대 지지력이 공고하여 하방 경직성을 유지할 것입니다."
         },
         "targets": {
-          "target_1_conservative": 1380000.0,
-          "target_2_optimistic": 1550000.0,
-          "stop_loss_review": 1150000.0
+          "target_1_conservative": 1400000,
+          "target_2_optimistic": 1550000,
+          "stop_loss_review": 1150000
         },
-        "outlook": "AI 우려가 완화되는 국면에서 가파른 상승 탄력을 회복할 가능성이 높습니다.",
-        "risk": "글로벌 AI 투자 축소 우려 및 필라델피아 반도체 지수 약세"
+        "outlook": "120만 원 초반에서 바닥을 다진 후 AI 메모리 공급 계약 호재와 함께 140만 원대 복귀를 타진할 전망입니다.",
+        "risk": "빅테크 AI CAPEX 속도 조절에 따른 투자 심리 냉각 및 기관의 지속적인 비중 축소입니다.",
+        "risk_article_title": "다시 돌아온 AI 우려…SK하이닉스 주가, 자사주 매입이 떠받칠까 - 연합인포맥스",
+        "risk_article_url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9JdXdOQm5mSVRwTDR6b3pjZFZiQjVENTl0cXF1bjNBeVBrdXNXcmVzMjVaUFZORU9BQU1Yamh0RW54Mmk4M0NHaHYxRXBleVBPQVpRSW01NXh2WUE5ZXRzMFZGcERyVzRNMlI0a1lVU08?oc=5"
       },
       {
         "name": "에스피지",
         "ticker": "058610.KQ",
         "sector": "로봇",
         "is_my_stock": true,
-        "consensus": "강력 추천",
-        "cycle_comment": "3년 사이클 백분위수 50.9%로 중위권에 위치하며 20대 이동평균선 위에서 반등 중입니다.",
+        "consensus": "선제적 관심",
+        "cycle_stage": "② 회복·초기 상승기",
+        "cycle_comment": "10년 주가 위치 55.5%이며 주봉 120주선(59,011원) 상단에서 바닥을 다지고 회복기로 전환 중입니다.",
+        "detected_patterns": [
+          {
+            "type": "매수",
+            "name": "외국인 5일 연속 순매수",
+            "detail": "외국인이 5일간 222.2억 원 규모를 집중 순매수"
+          },
+          {
+            "type": "주의",
+            "name": "고밸류에이션 부담",
+            "detail": "PER 357배, PBR 7.81배로 실적 대비 멀티플 프리미엄 과다"
+          }
+        ],
+        "supply_forecast": {
+          "direction": "상승 우세",
+          "comment": "외국인이 5일 연속 매수를 견인하고 기관의 20일 누적 순매수(+381.8억)가 뒷받침되어 우상향 흐름이 유지될 전망입니다."
+        },
         "track_a_masters": {
-          "score": 80,
-          "verdict": "매수",
-          "comment": "성장성과 수급이 모두 집중되는 로봇 대장주 성격의 모멘텀을 보유하고 있습니다."
+          "score": 58,
+          "verdict": "주의",
+          "comment": "PBR 7.8배와 ROE 4.1%는 벤저민 그레이엄과 버핏 관점에서 밸류에이션 부담이 커 성장성에 의존해야 합니다."
         },
         "track_b_pure_ai": {
-          "score": 88,
+          "score": 77,
           "verdict": "매수",
-          "comment": "정밀 감속기 국산화 및 기관의 12일 연속 순매수세로 상승 추세가 매우 강합니다."
+          "comment": "정밀 감속기 수주 확대와 로봇 산업 개화 모멘텀이 유효하며 POC 매물대(81,552원) 지지가 안정적입니다."
         },
         "targets": {
-          "target_1_conservative": 100000.0,
-          "target_2_optimistic": 115000.0,
-          "stop_loss_review": 80000.0
+          "target_1_conservative": 100000,
+          "target_2_optimistic": 115000,
+          "stop_loss_review": 80000
         },
-        "outlook": "기관 수급 유입과 로봇 테마 강세로 추가 상승 여력이 충분합니다.",
-        "risk": "성장주 전반의 투심 악화 및 지수 급락"
+        "outlook": "85,000원 선에서 지지선을 확립한 뒤 10만 원대 매물대 돌파를 시도할 것으로 예상됩니다.",
+        "risk": "높은 밸류에이션으로 인한 성장 둔화 노이즈 시 변동성 확대 및 기관의 단기 매도 전환입니다.",
+        "risk_article_title": "",
+        "risk_article_url": ""
       },
       {
         "name": "제룡산업",
         "ticker": "147830.KQ",
         "sector": "원전·에너지",
         "is_my_stock": true,
-        "consensus": "선제적 관심",
-        "cycle_comment": "3년 사이클 백분위수 26.2%로 바닥권에 위치하며 반등을 시도하고 있습니다.",
+        "consensus": "관망",
+        "cycle_stage": "⑤ 하락·조정기",
+        "cycle_comment": "10년 위치 37.3%로 중하단에 머물고 있으며 60일(6,307원) 및 200일선 아래에서 역배열 조정을 받고 있습니다.",
+        "detected_patterns": [
+          {
+            "type": "주의",
+            "name": "개인 순매수 우위 수급",
+            "detail": "20일간 개인이 27억 원 매수하고 외인은 27.7억 원 매도"
+          },
+          {
+            "type": "매수",
+            "name": "RSI 60선 회복 시도",
+            "detail": "20일선(5,522원) 상회 및 단기 반등 모멘텀"
+          }
+        ],
+        "supply_forecast": {
+          "direction": "횡보·탐색",
+          "comment": "최근 2일 외인 순매수가 들어왔으나 전체 수급 규모가 크지 않아 추세적 상승보다는 박스권 탐색이 유력합니다."
+        },
         "track_a_masters": {
           "score": 70,
           "verdict": "매수",
-          "comment": "양호한 ROE(22%) 대비 저평가된 가격 구간에서 모아갈 가치가 있습니다."
+          "comment": "PER 6.05배, PBR 1.18배, ROE 13.9%로 우수한 재무 구조와 배당 매력을 갖춰 중소형 가치주로 합격점입니다."
         },
         "track_b_pure_ai": {
-          "score": 72,
-          "verdict": "매수",
-          "comment": "전력 및 인프라 수요 증가에 따른 수혜가 지속될 전망입니다."
+          "score": 62,
+          "verdict": "관망",
+          "comment": "송배전 테마 모멘텀이 있으나 7,500원 이상의 두터운 저항 매물대(27.8%)를 단숨에 뚫기는 거래량이 부족합니다."
         },
         "targets": {
-          "target_1_conservative": 6800.0,
-          "target_2_optimistic": 7500.0,
-          "stop_loss_review": 5300.0
+          "target_1_conservative": 6800,
+          "target_2_optimistic": 7600,
+          "stop_loss_review": 5300
         },
-        "outlook": "밀릴 때마다 분할 매수 관점으로 접근 시 안정적인 수익이 기대됩니다.",
-        "risk": "거래량 변동성 및 테마성 수급 이탈"
+        "outlook": "5,500원을 하단 지지선으로 삼아 6,300원대 60일선 저항을 테스트하는 점진적 반등이 예상됩니다.",
+        "risk": "수급 주포 부재에 따른 유동성 축소 및 테마성 차익 실현 매물 출회입니다.",
+        "risk_article_title": "",
+        "risk_article_url": ""
       },
       {
         "name": "센서뷰",
@@ -707,24 +2960,43 @@
         "sector": "기타",
         "is_my_stock": true,
         "consensus": "가치 함정 경계",
-        "cycle_comment": "3년 사이클 백분위수 1.5%로 극단적 바닥권이며 장기 하락 추세에 있습니다.",
+        "cycle_stage": "① 침체·바닥기",
+        "cycle_comment": "10년 위치 1.5%, MDD -95%에 달하는 극단적 침체 국면으로 주봉 역배열이 장기화되고 있습니다.",
+        "detected_patterns": [
+          {
+            "type": "주의",
+            "name": "지속적 대규모 적자",
+            "detail": "ROE -94.4%, 3년 연속 영업손실 지속"
+          },
+          {
+            "type": "매수",
+            "name": "10년 장기 바닥권 반등 시도",
+            "detail": "20일선(1,224원)을 딛고 단기 거래량 증가"
+          }
+        ],
+        "supply_forecast": {
+          "direction": "하락 압력",
+          "comment": "외국인과 개인이 소폭 매수하고 있으나 메이저 기관 수급이 전무하여 상승 탄력 지속이 어렵습니다."
+        },
         "track_a_masters": {
-          "score": 40,
+          "score": 25,
           "verdict": "주의",
-          "comment": "마이너스 ROE(-63.6%)와 자금 조달 부담으로 펀더멘털 리스크가 큽니다."
+          "comment": "극심한 자본 잠식 위험과 마이너스 ROE로 가치투자 대가들의 투자 원칙에 전면 위배되는 가치 함정 종목입니다."
         },
         "track_b_pure_ai": {
-          "score": 45,
+          "score": 38,
           "verdict": "주의",
-          "comment": "외국인 단기 매수세가 유입되나 유상증자 및 자금 압박 우려가 상존합니다."
+          "comment": "하단 지지 매물대가 완전히 부재하며 추가 자금 조달 리스크가 상존하므로 기술적 반등 시 비중 축소가 타당합니다."
         },
         "targets": {
-          "target_1_conservative": 1500.0,
-          "target_2_optimistic": 1800.0,
-          "stop_loss_review": 1200.0
+          "target_1_conservative": 1550,
+          "target_2_optimistic": 1800,
+          "stop_loss_review": 1200
         },
-        "outlook": "단기 기술적 반등에 그칠 가능성이 높아 보수적인 관점이 필요합니다.",
-        "risk": "자금 조달 부담 및 실적 적자 지속"
+        "outlook": "단기 기술적 반등이 나오더라도 1,400원선(60일선) 부근에서 매물 저항을 맞고 밀릴 가능성이 큽니다.",
+        "risk": "지속적인 적자 누적으로 인한 자금 조달 및 추가 유상증자 발행에 따른 주주가치 희석입니다.",
+        "risk_article_title": "유증도 줄고 주가도 밀리고…센서뷰, 자금조달 '이중 부담' - 딜사이트",
+        "risk_article_url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1DNWRHQVNVdE1xZU9QV2o5cjc0YnBJaXQyTFpXekZuVk5tVmJYQVVoTFptLWhreXU3QUtEbHcxUldlbFROaThhdjlvczEtREU?oc=5"
       },
       {
         "name": "인텔리안테크",
@@ -732,24 +3004,43 @@
         "sector": "기타",
         "is_my_stock": true,
         "consensus": "선제적 관심",
-        "cycle_comment": "3년 사이클 백분위수 20.8%로 바닥권에서 거래량이 유입되며 반등 중입니다.",
+        "cycle_stage": "② 회복·초기 상승기",
+        "cycle_comment": "10년 위치 30.9%로 바닥을 탈피해 20일선(49,550원) 위로 급격히 올라서며 회복기 초입에 진입했습니다.",
+        "detected_patterns": [
+          {
+            "type": "매수",
+            "name": "기관 매수 주도 및 턴어라운드",
+            "detail": "20일간 기관 145.3억 원 집중 매수 및 흑자 전환"
+          },
+          {
+            "type": "매수",
+            "name": "주봉 120주선 수렴 돌파",
+            "detail": "주봉 120주선(63,243원) 탈환 시도 중"
+          }
+        ],
+        "supply_forecast": {
+          "direction": "상승 우세",
+          "comment": "외국인 매도세에도 불구하고 최근 5일간 기관이 58.7억 원을 순매수하며 주가 바닥을 견고히 끌어올리고 있습니다."
+        },
         "track_a_masters": {
           "score": 72,
           "verdict": "매수",
-          "comment": "수출의 탑 수상 등 글로벌 시장에서의 가시적인 성과가 나타나고 있습니다."
+          "comment": "2024년 적자에서 2026년 영업이익 298억 원으로 가파른 턴어라운드가 확인되어 린치형 회복주 요건을 충족합니다."
         },
         "track_b_pure_ai": {
-          "score": 75,
+          "score": 74,
           "verdict": "매수",
-          "comment": "저궤도 위성 통신 안테나 수요 확대에 따른 성장성이 유효합니다."
+          "comment": "저궤도 위성 통신 단말기 수주 호조와 글로벌 수출 모멘텀이 살아나며 POC 매물대(65,191원) 돌파 가능성이 높습니다."
         },
         "targets": {
-          "target_1_conservative": 68000.0,
-          "target_2_optimistic": 78000.0,
-          "stop_loss_review": 54000.0
+          "target_1_conservative": 70000,
+          "target_2_optimistic": 82000,
+          "stop_loss_review": 53000
         },
-        "outlook": "위성통신 인프라 투자 확대와 함께 완만한 우상향이 예상됩니다.",
-        "risk": "우주항공 섹터 전반의 수급 변동성"
+        "outlook": "6만 원 선 안착 후 주봉 저항선인 6.5만 원을 넘어서며 추세적 우상향 곡선을 그릴 것으로 보입니다.",
+        "risk": "12만 원대에 집중된 과거 장기 매물대 저항과 글로벌 우주항공 섹터 투자 심리 위축입니다.",
+        "risk_article_title": "",
+        "risk_article_url": ""
       },
       {
         "name": "LS ELECTRIC",
@@ -757,74 +3048,131 @@
         "sector": "원전·에너지",
         "is_my_stock": true,
         "consensus": "강력 추천",
-        "cycle_comment": "3년 사이클 백분위수 46.8%로 견조한 흐름을 보이며 외국인과 기관의 매수세가 유입 중입니다.",
+        "cycle_stage": "⑤ 하락·조정기",
+        "cycle_comment": "10년 위치 48.1%로 중장기 급등 후 숨고르기 조정 중이나 주봉 120주선(103,161원)을 크게 상회하는 대세 상승 추세선상에 있습니다.",
+        "detected_patterns": [
+          {
+            "type": "매수",
+            "name": "외국인+기관 20일 쌍끌이 매수",
+            "detail": "20일간 외인 +347.8억, 기관 +1,014.7억 동반 유입"
+          },
+          {
+            "type": "매수",
+            "name": "기관 5일 연속 집중 순매수",
+            "detail": "최근 5일간 기관 홀로 1,016.1억 원 순매수"
+          }
+        ],
+        "supply_forecast": {
+          "direction": "상승 우세",
+          "comment": "외국인의 단기 차익 실현을 기관이 1,000억 원 이상 강력 흡수하고 있어 지수 급락 진정 시 가장 강한 탄력을 보일 것입니다."
+        },
         "track_a_masters": {
-          "score": 85,
+          "score": 88,
           "verdict": "매수",
-          "comment": "우수한 ROE(19.9%)와 강력한 실적 성장성을 겸비한 우량주입니다."
+          "comment": "ROE 24.6%와 2026년 영업이익 7,761억 원(전년비 82% 급증)으로 오닐의 CAN SLIM 원칙에 가장 부합하는 주도주입니다."
         },
         "track_b_pure_ai": {
-          "score": 90,
+          "score": 86,
           "verdict": "매수",
-          "comment": "미국 AIDC 단납기 배전 수주 성공으로 내년 고성장이 확정적입니다."
+          "comment": "북미 AI 데이터센터 전력기기 공급 부족 수혜가 명확하며 10만 원대 탄탄한 지지 매물대 위에서 상방 룸이 열려 있습니다."
         },
         "targets": {
-          "target_1_conservative": 180000.0,
-          "target_2_optimistic": 210000.0,
-          "stop_loss_review": 140000.0
+          "target_1_conservative": 180000,
+          "target_2_optimistic": 210000,
+          "stop_loss_review": 140000
         },
-        "outlook": "전력기기 슈퍼사이클과 AI 인프라 수혜로 주가 상승 랠리가 지속될 전망입니다.",
-        "risk": "원자재 가격 상승 및 글로벌 인프라 투자 속도 조절"
+        "outlook": "15만 원대 초반에서 조정을 마무리하고 기관 매수세에 힘입어 18만 원 돌파를 시도할 것입니다.",
+        "risk": "외국인 4일 연속 순매도 출회 및 북미 변압기/배전반 납기 지연 가능성입니다.",
+        "risk_article_title": "",
+        "risk_article_url": ""
       },
       {
         "name": "오르비텍",
         "ticker": "046120.KQ",
         "sector": "원전·에너지",
         "is_my_stock": true,
-        "consensus": "관망",
-        "cycle_comment": "3년 사이클 백분위수 15.7%로 저점 부근에서 거래량이 급증하며 반등을 시도 중입니다.",
+        "consensus": "선제적 관심",
+        "cycle_stage": "① 침체·바닥기",
+        "cycle_comment": "10년 주가 위치 18.3%, MDD -73.4%로 역사적 바닥 구간에서 거래량 급증과 함께 기저 탈출을 시도하고 있습니다.",
+        "detected_patterns": [
+          {
+            "type": "매수",
+            "name": "외국인+기관 20일 쌍끌이",
+            "detail": "20일간 외인 +13.7억, 기관 +1.0억 순매수"
+          },
+          {
+            "type": "매수",
+            "name": "10년 장기 바닥권 거래량 폭발",
+            "detail": "거래량 비율 2.99배로 전일 대비 폭발적 증가"
+          }
+        ],
+        "supply_forecast": {
+          "direction": "상승 우세",
+          "comment": "외국인이 최근 5일간 9.1억 원을 순매수하며 지분을 늘리고 있어 바닥권 매집 징후가 뚜렷합니다."
+        },
         "track_a_masters": {
           "score": 60,
           "verdict": "관망",
-          "comment": "마이너스 ROE(-10.7%)로 실적 안정성이 다소 부족합니다."
+          "comment": "PBR 1.3배 수준이나 2025년 적자 전환으로 펀더멘털 안전마진은 다소 미흡하여 턴어라운드 확인이 필요합니다."
         },
         "track_b_pure_ai": {
-          "score": 65,
-          "verdict": "관망",
-          "comment": "원전 관련 테마성 수급으로 급등세를 보이나 추세적 안착 여부를 확인해야 합니다."
+          "score": 71,
+          "verdict": "매수",
+          "comment": "항공사업부 매각을 통한 재무구조 개선 및 원전 방사선 관리 본업 모멘텀으로 바닥 탈출 시세 분출이 가능합니다."
         },
         "targets": {
-          "target_1_conservative": 4200.0,
-          "target_2_optimistic": 4800.0,
-          "stop_loss_review": 3300.0
+          "target_1_conservative": 4300,
+          "target_2_optimistic": 5000,
+          "stop_loss_review": 3200
         },
-        "outlook": "테마 순환매에 따른 단기 변동성이 클 것으로 예상됩니다.",
-        "risk": "실적 적자 및 변동성 높은 거래량"
+        "outlook": "3,500원 지지선을 확보한 후 항공사업부 인수 이슈와 연동되어 4,200원대 매물대 진입을 노릴 것입니다.",
+        "risk": "본업 실적 둔화 및 4,200~6,000원에 걸친 23.6% 두터운 매물벽 저항입니다.",
+        "risk_article_title": "[특징주] 알멕, 오르비텍 항공사업부 인수…주가 24% 급등 - 뉴스드림",
+        "risk_article_url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9YN0lMX3JZUUVRYnhEUjE4QzcwS3JncDJkOXR1Z3pvWThrQW9yWXQ1XzZWQXBVUktIdkF0LWkzQ1pJeU1MeUo5NkZfRDlZaFpHbFQ1amYxNEpjNTU5STdzZWxpQUthSVV3THfSAW5BVV95cUxNRV9QdHNwQ0lRU1FXRGVQcVBObWhPUXlLX1N0R3MtSWlkU0pRRnN4R0xnb3VGQlg0ejJWU0pGWTZOTFRhLUdoRzdPcGVGemVwZkZfX3E3VktKSi00eV9VcmdXNjVicFRiSnVCaURSZw?oc=5"
       },
       {
         "name": "현대제철",
         "ticker": "004020.KS",
         "sector": "기타",
         "is_my_stock": true,
-        "consensus": "관망",
-        "cycle_comment": "3년 사이클 백분위수 28.7%로 장기 역배열 하락 추세에 위치해 있습니다.",
+        "consensus": "가치 함정 경계",
+        "cycle_stage": "⑤ 하락·조정기",
+        "cycle_comment": "10년 위치 33.7%로 장기 하락 밴드에 갇혀 있으며 주봉 120주선(29,572원) 하회 중입니다.",
+        "detected_patterns": [
+          {
+            "type": "매수",
+            "name": "초저평가 PBR 구간",
+            "detail": "PBR 0.18배로 역사적 최하단 수준"
+          },
+          {
+            "type": "주의",
+            "name": "기관 5일 연속 순매도",
+            "detail": "기관이 5일간 107.2억 원을 내던지며 수급 악화"
+          }
+        ],
+        "supply_forecast": {
+          "direction": "하락 압력",
+          "comment": "외국인이 소폭 매수하고 있으나 기관의 거센 매도 공세로 인해 단기 반등 모멘텀이 제한적입니다."
+        },
         "track_a_masters": {
-          "score": 62,
-          "verdict": "관망",
-          "comment": "낮은 ROE(0.3%)로 자본 효율성이 다소 떨어지는 편입니다."
+          "score": 52,
+          "verdict": "주의",
+          "comment": "PBR 0.18배는 매력적이나 ROE가 0.5%에 불과하여 자본 효율성이 극도로 낮아 가치 함정 소지가 큽니다."
         },
         "track_b_pure_ai": {
-          "score": 68,
+          "score": 55,
           "verdict": "관망",
-          "comment": "미국 제철소 진출 및 AI 호재로 목표가 상향 리포트가 있으나 업황 반등 확인이 필요합니다."
+          "comment": "건설 경기 둔화와 중국 철강 덤핑 영향으로 하단 지지 매물대가 취약하여 지루한 박스권이 이어질 전망입니다."
         },
         "targets": {
-          "target_1_conservative": 30000.0,
-          "target_2_optimistic": 34000.0,
-          "stop_loss_review": 24500.0
+          "target_1_conservative": 29000,
+          "target_2_optimistic": 32000,
+          "stop_loss_review": 25000
         },
-        "outlook": "제조업 업황 회복 지연으로 당분간 박스권 등락이 예상됩니다.",
-        "risk": "철강 수요 부진 및 중국산 철강 저가 공세"
+        "outlook": "26,000원 선에서 횡보 바닥 다지기를 진행하며 업황 개선 소식을 기다리는 흐름이 예상됩니다.",
+        "risk": "건설 착공 위축에 따른 봉형강 수요 부진 및 기관의 지속적 이탈입니다.",
+        "risk_article_title": "",
+        "risk_article_url": ""
       },
       {
         "name": "아세아시멘트",
@@ -832,24 +3180,43 @@
         "sector": "기타",
         "is_my_stock": true,
         "consensus": "가치 함정 경계",
-        "cycle_comment": "3년 사이클 백분위수 0.6%로 최바닥권에 위치하며 신저가 부근에서 등락 중입니다.",
+        "cycle_stage": "⑤ 하락·조정기",
+        "cycle_comment": "10년 위치 29.3%로 중기 하락 추세가 지속되며 20일선(8,384원)마저 하향 이탈했습니다.",
+        "detected_patterns": [
+          {
+            "type": "주의",
+            "name": "외인·기관 동반 이탈 & 개인 단독 매수",
+            "detail": "20일간 외인 -2.0억, 기관 -0.1억, 개인만 +5.2억 매수"
+          },
+          {
+            "type": "매수",
+            "name": "RSI 과매도 반등권",
+            "detail": "RSI 29.5로 단기 과매도 신호 발생"
+          }
+        ],
+        "supply_forecast": {
+          "direction": "하락 압력",
+          "comment": "개인만 나홀로 순매수하는 전형적인 약세 수급 구조로 외인·기관의 매수 전환 없이는 반등이 어렵습니다."
+        },
         "track_a_masters": {
-          "score": 55,
+          "score": 48,
           "verdict": "주의",
-          "comment": "낮은 PER(3.8배)이나 극도로 낮은 ROE와 착공 회복 지연으로 가치 함정에 유의해야 합니다."
+          "comment": "PBR 0.25배로 자산가치는 높으나 전방 착공 부진으로 영업이익이 3년 연속 하락세여서 린치 기준 매력도가 낮습니다."
         },
         "track_b_pure_ai": {
           "score": 50,
-          "verdict": "주의",
-          "comment": "전쟁 여파 및 건설 경기 침체로 목표가가 하향 조정되는 등 업황이 부진합니다."
+          "verdict": "관망",
+          "comment": "11,500원대 집중된 38.1%의 거대한 매물대가 강력한 저항선으로 버티고 있어 상방이 제한됩니다."
         },
         "targets": {
-          "target_1_conservative": 8500.0,
-          "target_2_optimistic": 9500.0,
-          "stop_loss_review": 7300.0
+          "target_1_conservative": 8400,
+          "target_2_optimistic": 9300,
+          "stop_loss_review": 7200
         },
-        "outlook": "건설 경기 착공 지표가 돌아서기 전까지는 지루한 횡보세가 지속될 것입니다.",
-        "risk": "국내 건설 및 주택 착공 회복 속도 둔화"
+        "outlook": "RSI 과매도에 따른 소폭 기술적 반사가 예상되나 8,400원선에서 저항을 받을 것입니다.",
+        "risk": "건설 착공 회복 속도 둔화로 인한 시멘트 출하량 감소 및 이익 역성장입니다.",
+        "risk_article_title": "아세아시멘트, 전쟁 여파로 착공 회복 속도 둔화…목표가↓-NH - 마켓인",
+        "risk_article_url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBQcmhVVFhQeGJ6ODdWekRCYzdMcURNS3draEhMZWlpUDlyWUNQeGo3SnNSVEx2dG1pSHJOdm14bm9wSHpZR0I0Z1libzhtTTlHcEI5ZVVwclVMcVQ0a09NUThVNFByd3lyc19JcGl0dnFJeFk?oc=5"
       },
       {
         "name": "풍산",
@@ -857,24 +3224,43 @@
         "sector": "기타",
         "is_my_stock": true,
         "consensus": "선제적 관심",
-        "cycle_comment": "3년 사이클 백분위수 14.0%로 주가 조정을 거친 뒤 외국인 순매수와 함께 반등을 모색 중입니다.",
+        "cycle_stage": "① 침체·바닥기",
+        "cycle_comment": "10년 위치 26.8%로 2025년 랠리 후 주가가 반토막(-50.4%) 나며 장기 바닥 사이클에 진입했습니다.",
+        "detected_patterns": [
+          {
+            "type": "매수",
+            "name": "저PER·저PBR 동시 충족",
+            "detail": "PER 6.31배, PBR 0.58배로 밸류에이션 리셋 완료"
+          },
+          {
+            "type": "매수",
+            "name": "외국인 20일 누적 순매수 우위",
+            "detail": "외국인 20일간 +75.3억, 최근 5일간 +10.3억 순매수"
+          }
+        ],
+        "supply_forecast": {
+          "direction": "횡보·탐색",
+          "comment": "기관 매도세가 다소 진정되고 외국인이 꾸준히 저가 매수세를 유입시키며 5만 원 선 지지력을 형성하고 있습니다."
+        },
         "track_a_masters": {
-          "score": 75,
+          "score": 77,
           "verdict": "매수",
-          "comment": "합리적인 PER(6.5배)과 구리 및 방산 사업의 안정적인 펀더멘털을 보유하고 있습니다."
+          "comment": "방산 수출 확대와 2026년 영업이익 3,844억 원 정상화 전망으로 린치와 버핏 기준의 안전마진이 충분합니다."
         },
         "track_b_pure_ai": {
-          "score": 78,
+          "score": 73,
           "verdict": "매수",
-          "comment": "외국인의 연속 순매수세가 유입되며 방산 및 비철금속 모멘텀이 살아나고 있습니다."
+          "comment": "구리 가격 변동성 우려가 과도하게 반영된 주가 반토막 상태로 20일선(49,785원) 지지력을 바탕으로 턴어라운드가 기대됩니다."
         },
         "targets": {
-          "target_1_conservative": 58000.0,
-          "target_2_optimistic": 65000.0,
-          "stop_loss_review": 47000.0
+          "target_1_conservative": 62000,
+          "target_2_optimistic": 75000,
+          "stop_loss_review": 47000
         },
-        "outlook": "방산 수출 호조와 구리 가격 안정화에 힘입어 점진적 상승이 기대됩니다.",
-        "risk": "구리 가격 변동성 및 지정학적 리스크 완화"
+        "outlook": "5만 원 선을 바닥으로 굳힌 뒤 방산 수주 모멘텀을 타고 60일선(62,177원) 회복을 시도할 것입니다.",
+        "risk": "글로벌 경기 둔화에 따른 전기동 가격 급락 및 10만 원대 누적된 장기 악성 매물대입니다.",
+        "risk_article_title": "구리·방산사업 풍산 주가 '반토막' 왜 - CNews",
+        "risk_article_url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5PRmFkN285ZFhwem5nU0R2RU5nQ215TktLX0RZb1FvWF8zUjZ5LU1GbGpDdVFaMHVBVkZBQUs2SWo5aG9hdm5KR0FvMVlFT21QWnQzUkowOHNwZFA2Z3luUGZWdHE3WjNVWmRNYzZHQWRnbEVQb2dN?oc=5"
       }
     ]
   }
