@@ -48,12 +48,6 @@
       "active": true
     },
     {
-      "name": "하이록코리아",
-      "ticker": "013030",
-      "sector": "원전·에너지",
-      "active": true
-    },
-    {
       "name": "센서뷰",
       "ticker": "321370.KQ",
       "sector": "기타",
@@ -99,6 +93,12 @@
       "name": "아이에스동서",
       "ticker": "017808.KS",
       "sector": "기타",
+      "active": true
+    },
+    {
+      "name": "하이록코리아",
+      "ticker": "013030.KQ",
+      "sector": "원전·에너지",
       "active": true
     }
   ],
