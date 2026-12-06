@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-06 19:19 KST",
+  "updated_at": "2026-12-07 00:19 KST",
   "mode": "post_market",
-  "model_used": "gemini-flash-latest",
+  "model_used": "gemini-flash-lite-latest",
   "selected_sectors": [
-    "반도체",
     "조선",
-    "로봇"
+    "로봇",
+    "원전·에너지"
   ],
   "macro": {
     "KOSPI": {
@@ -29,9 +29,9 @@
       "pos_52w_pct": 33.6
     },
     "USD_KRW": {
-      "price": 1322.7,
-      "change_pct": 0.48,
-      "pos_52w_pct": 2.7
+      "price": 1318.08,
+      "change_pct": 0.13,
+      "pos_52w_pct": 0.7
     }
   },
   "raw_metrics": {
@@ -59,7 +59,7 @@
       "roe_pct": 6.8,
       "news": [
         "100만원 꿈꾸던 현대차, 26만원대 '털썩'…로봇랠리 다시 올까[급등주 지금은] - 뉴시스",
-        "다올투자증권 '현대차 판매 부진 지속…주가에 상당 부분 반영' - 연합뉴스"
+        "[장중수급포착] 현대차, 외국인/기관 동시 순매수… 주가 +0.91% - 뉴스핌"
       ]
     },
     "010140.KS": {
@@ -139,8 +139,8 @@
       "pbr": null,
       "roe_pct": 41.6,
       "news": [
-        "'삼성전자 주가, 단기 반등 후 내년 봄 다시 하락할 수도'…김영익 교수 - 뉴시스",
-        "삼성전자 주가, 오늘 왜 급락했나? - Investing.com 한국어"
+        "삼성전자 주가, 오늘 왜 급락했나? - Investing.com 한국어",
+        "삼성전자 주가 전망 2026: 증권가 목표주가 27만 ~ 67만 원, 시각차가 벌어진 이유 - Mitrade"
       ]
     },
     "000660.KS": {
@@ -193,309 +193,286 @@
       "pbr": null,
       "roe_pct": null,
       "news": [
-        "[장중수급포착] 에스피지, 기관 12일 연속 순매수행진... 주가 +6.98% - 뉴스핌",
-        "[MK시그널] 에스피지, 로봇용 정밀 감속기 생산 기술력 부각에 주가 상승세... MK시그널 추천 후 상승률 23.27% 기록 - 매일경제 마켓"
+        "[MK시그널] 에스피지, 로봇용 정밀 감속기 생산 기술력 부각에 주가 상승세... MK시그널 추천 후 상승률 23.27% 기록 - 매일경제 마켓",
+        "[장중수급포착] 에스피지, 기관 12일 연속 순매수행진... 주가 +6.98% - 뉴스핌"
       ]
     },
-    "042700.KS": {
-      "name": "한미반도체",
-      "ticker": "042700.KS",
-      "sector": "반도체",
-      "is_my_stock": false,
-      "price": 169100.0,
-      "change_pct": -7.7,
-      "ma20": 167565.0,
-      "ma60": 203657.0,
-      "ma200": 249362.0,
+    "147830.KQ": {
+      "name": "제룡산업",
+      "ticker": "147830.KQ",
+      "sector": "원전·에너지",
+      "is_my_stock": true,
+      "price": 5900.0,
+      "change_pct": -4.38,
+      "ma20": 5522.0,
+      "ma60": 6307.0,
+      "ma200": 7337.0,
       "trend": "바닥권 단기 반등 시도",
-      "pos_52w_pct": 18.2,
-      "pos_3y_pct": 32.8,
-      "ret_1y_pct": 36.5,
-      "ret_3y_pct": 187.2,
-      "high_3y": 409500.0,
-      "low_3y": 51595.0,
-      "rsi14": 49.7,
-      "vol_ratio": 1.37,
-      "per": 37.24,
+      "pos_52w_pct": 9.2,
+      "pos_3y_pct": 26.2,
+      "ret_1y_pct": 4.0,
+      "ret_3y_pct": 83.2,
+      "high_3y": 13730.0,
+      "low_3y": 3114.0,
+      "rsi14": 59.7,
+      "vol_ratio": 0.91,
+      "per": null,
       "pbr": null,
-      "roe_pct": 26.6,
-      "news": [
-        "한미반도체 폭등 맞힌 ‘주식 타짜’ “다음 텐배거는 이 종목” - 중앙일보",
-        "한미반도체 주가 6,700원 상승 후 장마감 - 아시아뉴스통신"
-      ]
+      "roe_pct": 22.0,
+      "news": []
     },
-    "058470.KQ": {
-      "name": "리노공업",
-      "ticker": "058470.KQ",
-      "sector": "반도체",
-      "is_my_stock": false,
-      "price": 52200.0,
-      "change_pct": -7.28,
-      "ma20": 50108.0,
-      "ma60": 62292.0,
-      "ma200": 83762.0,
+    "321370.KQ": {
+      "name": "센서뷰",
+      "ticker": "321370.KQ",
+      "sector": "기타",
+      "is_my_stock": true,
+      "price": 1373.0,
+      "change_pct": -3.99,
+      "ma20": 1224.0,
+      "ma60": 1419.0,
+      "ma200": 4778.0,
       "trend": "바닥권 단기 반등 시도",
-      "pos_52w_pct": 9.1,
-      "pos_3y_pct": 23.5,
-      "ret_1y_pct": -18.4,
-      "ret_3y_pct": 35.6,
-      "high_3y": 127000.0,
-      "low_3y": 29190.0,
-      "rsi14": 54.2,
-      "vol_ratio": 1.38,
-      "per": 19.36,
+      "pos_52w_pct": 1.8,
+      "pos_3y_pct": 1.5,
+      "ret_1y_pct": -71.4,
+      "ret_3y_pct": -91.9,
+      "high_3y": 26101.0,
+      "low_3y": 989.0,
+      "rsi14": 64.5,
+      "vol_ratio": 2.14,
+      "per": null,
       "pbr": null,
-      "roe_pct": 18.6,
+      "roe_pct": -63.6,
       "news": [
-        "리노공업, 주가 조정 끝내고 반등 준비...AI 반도체가 다시 모멘텀 - 증권일보",
-        "[장중수급포착] 리노공업, 외국인/기관 동시 순매수… 주가 +9.17% - 뉴스핌"
+        "[장중수급포착] 센서뷰, 외국인 5일 연속 순매수행진... 주가 +4.34% - 뉴스핌",
+        "유증도 줄고 주가도 밀리고…센서뷰, 자금조달 '이중 부담' - 딜사이트"
       ]
     },
-    "329180.KS": {
-      "name": "HD현대중공업",
-      "ticker": "329180.KS",
-      "sector": "조선",
-      "is_my_stock": false,
-      "price": 253500.0,
-      "change_pct": -6.97,
-      "ma20": 257075.0,
-      "ma60": 336758.0,
-      "ma200": 488214.0,
+    "189300.KQ": {
+      "name": "인텔리안테크",
+      "ticker": "189300.KQ",
+      "sector": "기타",
+      "is_my_stock": true,
+      "price": 60400.0,
+      "change_pct": -9.45,
+      "ma20": 49550.0,
+      "ma60": 56939.0,
+      "ma200": 90581.0,
+      "trend": "바닥권 단기 반등 시도",
+      "pos_52w_pct": 15.9,
+      "pos_3y_pct": 20.8,
+      "ret_1y_pct": 53.8,
+      "ret_3y_pct": -17.4,
+      "high_3y": 172400.0,
+      "low_3y": 30941.0,
+      "rsi14": 65.8,
+      "vol_ratio": 1.63,
+      "per": null,
+      "pbr": null,
+      "roe_pct": null,
+      "news": [
+        "인텔리안테크, '2억불 수출의 탑' 수상 - 뉴스핌",
+        "인텔리안테크 주가, 웃음꽃... 어떤 회사길래? - 금강일보"
+      ]
+    },
+    "010120.KS": {
+      "name": "LS ELECTRIC",
+      "ticker": "010120.KS",
+      "sector": "원전·에너지",
+      "is_my_stock": true,
+      "price": 155700.0,
+      "change_pct": -9.48,
+      "ma20": 125750.0,
+      "ma60": 162843.0,
+      "ma200": 190695.0,
+      "trend": "바닥권 단기 반등 시도",
+      "pos_52w_pct": 29.3,
+      "pos_3y_pct": 46.8,
+      "ret_1y_pct": 67.4,
+      "ret_3y_pct": 1007.4,
+      "high_3y": 318500.0,
+      "low_3y": 12361.0,
+      "rsi14": 65.6,
+      "vol_ratio": 1.9,
+      "per": 28.41,
+      "pbr": null,
+      "roe_pct": 19.9,
+      "news": [
+        "[장중수급포착] LS ELECTRIC, 외국인/기관 동시 순매수… 주가 +10.61% - 뉴스핌",
+        "[Hot 종목 체크] LS일렉트릭, 美 AIDC 단납기 배전 수주로 내년 실적 고성장할까 - 데일리인베스트"
+      ]
+    },
+    "046120.KQ": {
+      "name": "오르비텍",
+      "ticker": "046120.KQ",
+      "sector": "원전·에너지",
+      "is_my_stock": true,
+      "price": 3715.0,
+      "change_pct": -11.76,
+      "ma20": 3024.0,
+      "ma60": 4126.0,
+      "ma200": 6494.0,
+      "trend": "바닥권 단기 반등 시도",
+      "pos_52w_pct": 9.8,
+      "pos_3y_pct": 15.7,
+      "ret_1y_pct": -5.6,
+      "ret_3y_pct": 9.3,
+      "high_3y": 13990.0,
+      "low_3y": 1800.0,
+      "rsi14": 64.1,
+      "vol_ratio": 2.99,
+      "per": null,
+      "pbr": null,
+      "roe_pct": -10.7,
+      "news": [
+        "오르비텍(046120) : 씽크풀 - ThinkPool",
+        "[특징주] 알멕, 오르비텍 항공사업부 인수…주가 24% 급등 - 뉴스드림"
+      ]
+    },
+    "004020.KS": {
+      "name": "현대제철",
+      "ticker": "004020.KS",
+      "sector": "기타",
+      "is_my_stock": true,
+      "price": 26850.0,
+      "change_pct": -3.42,
+      "ma20": 27742.0,
+      "ma60": 29268.0,
+      "ma200": 32675.0,
       "trend": "장기 역배열(하락 추세)",
-      "pos_52w_pct": 3.0,
-      "pos_3y_pct": 23.4,
-      "ret_1y_pct": -53.4,
-      "ret_3y_pct": 95.2,
-      "high_3y": 735980.0,
-      "low_3y": 106360.0,
-      "rsi14": 43.2,
-      "vol_ratio": 1.14,
-      "per": 7.53,
+      "pos_52w_pct": 10.9,
+      "pos_3y_pct": 28.7,
+      "ret_1y_pct": -10.0,
+      "ret_3y_pct": -18.1,
+      "high_3y": 46150.0,
+      "low_3y": 19078.0,
+      "rsi14": 40.7,
+      "vol_ratio": 1.08,
+      "per": 11.07,
       "pbr": null,
-      "roe_pct": 29.2,
+      "roe_pct": 0.3,
       "news": [
-        "[리포트 브리핑]HD현대중공업, '본업도 충분히 잘하는 중' 목표가 540,000원 - 대신증권 - 뉴스핌",
-        "조선주 약세…한화오션·HD현대중공업 등 새주 주가 향방은? - CBC뉴스"
+        "현대제철 주가 상승 중 - 아시아뉴스통신",
+        "현대제철, 한수원과 CCUS 협력…제철 부산물로 탄소 고정 - 뉴스핌"
       ]
     },
-    "042660.KS": {
-      "name": "한화오션",
-      "ticker": "042660.KS",
-      "sector": "조선",
-      "is_my_stock": false,
-      "price": 48750.0,
-      "change_pct": -6.61,
-      "ma20": 45908.0,
-      "ma60": 61364.0,
-      "ma200": 97086.0,
-      "trend": "바닥권 단기 반등 시도",
-      "pos_52w_pct": 8.0,
-      "pos_3y_pct": 21.3,
-      "ret_1y_pct": -55.9,
-      "ret_3y_pct": 80.9,
-      "high_3y": 149900.0,
-      "low_3y": 21400.0,
-      "rsi14": 53.6,
-      "vol_ratio": 0.94,
-      "per": 8.55,
+    "183190.KS": {
+      "name": "아세아시멘트",
+      "ticker": "183190.KS",
+      "sector": "기타",
+      "is_my_stock": true,
+      "price": 7730.0,
+      "change_pct": -3.38,
+      "ma20": 8384.0,
+      "ma60": 9329.0,
+      "ma200": 10213.0,
+      "trend": "장기 역배열(하락 추세)",
+      "pos_52w_pct": 0.7,
+      "pos_3y_pct": 0.6,
+      "ret_1y_pct": -33.1,
+      "ret_3y_pct": -21.7,
+      "high_3y": 14366.0,
+      "low_3y": 7690.0,
+      "rsi14": 29.5,
+      "vol_ratio": 1.19,
+      "per": 3.81,
       "pbr": null,
-      "roe_pct": 30.2,
+      "roe_pct": 0.3,
       "news": [
-        "[장중수급포착] 한화오션, 기관 5일 연속 순매수행진... 주가 +2.14% - 뉴스핌",
-        "조선주 약세…한화오션·HD현대중공업 등 새주 주가 향방은? - CBC뉴스"
-      ]
-    },
-    "277810.KQ": {
-      "name": "레인보우로보틱스",
-      "ticker": "277810.KQ",
-      "sector": "로봇",
-      "is_my_stock": false,
-      "price": 512000.0,
-      "change_pct": -14.09,
-      "ma20": 439500.0,
-      "ma60": 412417.0,
-      "ma200": 540615.0,
-      "trend": "바닥권 단기 반등 시도",
-      "pos_52w_pct": 36.3,
-      "pos_3y_pct": 52.0,
-      "ret_1y_pct": 33.5,
-      "ret_3y_pct": 214.9,
-      "high_3y": 880000.0,
-      "low_3y": 113500.0,
-      "rsi14": 66.7,
-      "vol_ratio": 2.3,
-      "per": -2438.1,
-      "pbr": null,
-      "roe_pct": -0.1,
-      "news": [
-        "유진투자 '레인보우로보틱스 성장 궤도, 삼성전자와 휴머노이드 협력이 핵심' - 비즈니스포스트",
-        "레인보우로보틱스 주가 84,000원 하락 후 마감 - 아시아뉴스통신"
-      ]
-    },
-    "454910.KS": {
-      "name": "두산로보틱스",
-      "ticker": "454910.KS",
-      "sector": "로봇",
-      "is_my_stock": false,
-      "price": 55900.0,
-      "change_pct": -8.96,
-      "ma20": 52498.0,
-      "ma60": 60139.0,
-      "ma200": 80961.0,
-      "trend": "바닥권 단기 반등 시도",
-      "pos_52w_pct": 7.0,
-      "pos_3y_pct": 12.3,
-      "ret_1y_pct": -23.9,
-      "ret_3y_pct": -30.0,
-      "high_3y": 166700.0,
-      "low_3y": 40300.0,
-      "rsi14": 60.1,
-      "vol_ratio": 1.35,
-      "per": -120.04,
-      "pbr": null,
-      "roe_pct": -17.0,
-      "news": [
-        "두산로보틱스 주가, 12월 3일 장중 60,600원 3.24퍼센트 상승 - 중앙이코노미뉴스",
-        "[장중수급포착] 두산로보틱스, 외국인/기관 동시 순매수… 주가 +5.79% - 뉴스핌"
-      ]
-    },
-    "108490.KQ": {
-      "name": "로보티즈",
-      "ticker": "108490.KQ",
-      "sector": "로봇",
-      "is_my_stock": false,
-      "price": 265500.0,
-      "change_pct": -11.94,
-      "ma20": 259925.0,
-      "ma60": 268892.0,
-      "ma200": 266496.0,
-      "trend": "바닥권 단기 반등 시도",
-      "pos_52w_pct": 43.4,
-      "pos_3y_pct": 64.1,
-      "ret_1y_pct": 24.9,
-      "ret_3y_pct": 962.0,
-      "high_3y": 405000.0,
-      "low_3y": 16210.0,
-      "rsi14": 57.3,
-      "vol_ratio": 1.43,
-      "per": 191.99,
-      "pbr": null,
-      "roe_pct": -2.7,
-      "news": [
-        "[리포트 브리핑]로보티즈, '액추에이터 초과수요 지속, 증설로 27년 흑자전환' 목표가 384,000원 - 미래에셋증권 - 뉴스핌",
-        "엔비디아와 손잡은 로보티즈, 장밋빛 전망의 실체 - 리드경제"
+        "아세아시멘트, 전쟁 여파로 착공 회복 속도 둔화…목표가↓-NH - 마켓인",
+        "[리포트 브리핑]아세아시멘트, '착공 현장이 늘어난다' 목표가 16,000원 - 신한투자증권 - 뉴스핌"
       ]
     }
   },
   "analysis": {
     "market_summary": {
-      "kospi_outlook": "코스피는 필라델피아 반도체 지수 급락(-6.4%) 및 기술주 전반의 변동성 확대로 인해 5.01% 급락하며 단기 변동성이 극대화된 상태입니다. 단기적으로 200일선 및 주요 지지선 회복 여부를 확인하며 보수적인 분할 접근이 필요합니다.",
+      "kospi_outlook": "미국 증시의 하락 압력과 원달러 환율 안정세 속에서 코스피는 5241포인트를 기록하며 단기 조정 국면을 맞이하고 있습니다. 글로벌 반도체 및 주요 기술주의 동반 약세가 지수 하방 압력을 가중시키고 있으나, 개별 섹터별 저가 매수세 유입 가능성을 주시해야 합니다.",
       "market_mode": "방어",
-      "cycle_diagnosis": "코스피는 52주 고점 대비 조정을 받으며 기술적 지지선을 테스트하는 국면으로, 단기 과매도에 따른 기술적 반등 가능성이 상존하나 신중한 리스크 관리가 요구됩니다.",
+      "cycle_diagnosis": "코스피 52주 백분위수가 24.4%로 하단 부근에 위치하여 단기 변동성이 높고 신중한 접근이 필요한 구간입니다.",
       "key_drivers": [
-        "글로벌 AI 및 반도체 업황 피크아웃 우려",
-        "원/달러 환율 안정화 여부",
-        "글로벌 매크로 긴축 기조 및 증시 유동성 추이"
+        "미국 반도체주(SOX) 급락 여파",
+        "원달러 환율 변동성",
+        "기관 및 외국인 수급 동향"
       ]
     },
     "sector_analyses": [
       {
-        "sector": "반도체",
-        "cycle_stage": "조정기",
-        "outlook": "AI 사이클 둔화 우려와 필라델피아 반도체 지수 급락 영향으로 단기 충격을 받고 있으나, 주요 메모리 공급사의 높은 이익 체력은 유지되고 있습니다. 단기 하락 폭이 컸던 만큼 3년 사이클 하단부에서 밸류에이션 매력을 바탕으로 한 기술적 반등이 기대됩니다.",
-        "key_catalyst": "HBM 수요 견조세 확인 및 자사주 매입 등 주주환원 정책",
-        "recommended_stocks": [
-          {
-            "name": "SK하이닉스",
-            "ticker": "000660.KS",
-            "current_price": 1253000.0,
-            "target_1": 1410000.0,
-            "target_2": 1510000.0,
-            "stop_loss": 1150000.0,
-            "consensus": "선제적 관심",
-            "reason": "PER 2.33배와 높은 ROE 대비 낙폭이 과도하며, 20일선 위에서 상대적 수급 방어력이 확인됩니다."
-          },
-          {
-            "name": "리노공업",
-            "ticker": "058470.KQ",
-            "current_price": 52200.0,
-            "target_1": 60000.0,
-            "target_2": 65000.0,
-            "stop_loss": 48000.0,
-            "consensus": "선제적 관심",
-            "reason": "3년 사이클 23.5% 수준의 저평가 영역에 위치해 있으며, 외국인 및 기관의 동시 순매수 유입이 긍정적입니다."
-          }
-        ]
-      },
-      {
         "sector": "조선",
-        "cycle_stage": "바닥권",
-        "outlook": "3년 고점 대비 큰 폭의 조정을 거친 후 장기 밸류에이션 바닥권을 형성하고 있습니다. 신조선가 유지와 신규 수주 모멘텀을 바탕으로 중장기 턴어라운드 흐름이 가시화될 전망입니다.",
-        "key_catalyst": "고부가가치 LNG선 수주 지속 및 실적 개선세 본격화",
+        "cycle_stage": "조정기",
+        "outlook": "LNG운반선 수주 확보 등 펀더멘털은 견조하나 최근 지수 하락과 맞물려 단기 조정 흐름을 보이고 있습니다. 중장기 수주 잔고를 바탕으로 한 실적 개선 기대감은 여전히 유효합니다.",
+        "key_catalyst": "LNG운반선 및 친환경 선박 추가 수주",
         "recommended_stocks": [
-          {
-            "name": "한화오션",
-            "ticker": "042660.KS",
-            "current_price": 48750.0,
-            "target_1": 58000.0,
-            "target_2": 65000.0,
-            "stop_loss": 44000.0,
-            "consensus": "선제적 관심",
-            "reason": "3년 사이클 위치 21.3%의 저점권으로 20일선 지지력을 확보하며 기관 매수세가 유입되고 있습니다."
-          },
           {
             "name": "삼성중공업",
             "ticker": "010140.KS",
-            "current_price": 15380.0,
-            "target_1": 17500.0,
-            "target_2": 19500.0,
-            "stop_loss": 14200.0,
-            "consensus": "관망",
-            "reason": "수주 모멘텀은 유효하나 장기 역배열 상태로 단기 매물 소화 과정이 우선 필요합니다."
+            "current_price": 15380,
+            "target_1": 17500,
+            "target_2": 20000,
+            "stop_loss": 14000,
+            "consensus": "선제적 관심",
+            "reason": "ROE 22%의 우수한 수익성과 신규 수주 모멘텀을 보유하여 조정 시 분할 매수 관점이 유효합니다."
           }
         ]
       },
       {
         "sector": "로봇",
-        "cycle_stage": "회복 초기",
-        "outlook": "단기 급등 이후 대규모 조정을 받았으나 감속기 및 협동로봇 중심의 기술력 부각으로 재반등을 모색 중입니다. 지수의 급격한 조정 국면에서 테마성 변동성이 확대될 수 있어 선별적 접근이 필요합니다.",
-        "key_catalyst": "글로벌 빅테크와의 협력 확대 및 산업용 로봇 감속기 국산화 가속",
+        "cycle_stage": "바닥권",
+        "outlook": "정밀 감속기 등 핵심 기술력을 바탕으로 한 성장 잠재력이 높으나 최근 시장 조정과 함께 매물이 출회되었습니다. 3년 사이클상 바닥권에서 반등을 모색하는 국면입니다.",
+        "key_catalyst": "로봇용 정밀 감속기 국산화 및 적용처 확대",
         "recommended_stocks": [
           {
             "name": "에스피지",
             "ticker": "058610.KQ",
-            "current_price": 89100.0,
-            "target_1": 100000.0,
-            "target_2": 115000.0,
-            "stop_loss": 81000.0,
-            "consensus": "선제적 관심",
-            "reason": "기관 12일 연속 순매수세가 유입 중이며 정밀 감속기 경쟁력을 바탕으로 한 기술적 반등 시도가 유효합니다."
+            "current_price": 89100,
+            "target_1": 105000,
+            "target_2": 120000,
+            "stop_loss": 80000,
+            "consensus": "강력 추천",
+            "reason": "기관의 연속 순매수와 로봇용 정밀 감속기 생산 기술력이 부각되며 단기 반등 탄력이 우수합니다."
+          }
+        ]
+      },
+      {
+        "sector": "원전·에너지",
+        "cycle_stage": "회복 초기",
+        "outlook": "미국 AI 데이터센터(AIDC) 향 전력 인프라 수요 증가로 실적 고성장 기대감이 지속되고 있습니다. 주가 조정기를 거치며 수급이 재정비되는 모습입니다.",
+        "key_catalyst": "북미 중심 배전 및 전력기기 수주 확대",
+        "recommended_stocks": [
+          {
+            "name": "LS ELECTRIC",
+            "ticker": "010120.KS",
+            "current_price": 155700,
+            "target_1": 180000,
+            "target_2": 210000,
+            "stop_loss": 140000,
+            "consensus": "강력 추천",
+            "reason": "미국 AIDC 단납기 배전 수주 호조로 내년 실적 고성장이 예상되며 외국인과 기관의 동시 매수세가 유입 중입니다."
           }
         ]
       }
     ],
     "top_picks": [
       {
-        "name": "SK하이닉스",
-        "ticker": "000660.KS",
-        "sector": "반도체",
+        "name": "LS ELECTRIC",
+        "ticker": "010120.KS",
+        "sector": "원전·에너지",
         "consensus": "강력 추천",
-        "current_price": 1253000.0,
-        "target_1": 1410000.0,
-        "target_2": 1510000.0,
-        "stop_loss": 1150000.0,
-        "reason": "글로벌 매크로 급락 속에서도 PER 2.3배 수준의 극단적 저평가와 20일선 상회 추세를 유지하고 있어 반등 탄력이 가장 강력할 전망입니다."
+        "current_price": 155700,
+        "target_1": 180000,
+        "target_2": 210000,
+        "stop_loss": 140000,
+        "reason": "북미 전력 인프라 수요 급증에 따른 실적 성장이 가시화되며 수급 모멘텀이 우수합니다."
       },
       {
-        "name": "한화오션",
-        "ticker": "042660.KS",
-        "sector": "조선",
-        "consensus": "선제적 관심",
-        "current_price": 48750.0,
-        "target_1": 58000.0,
-        "target_2": 65000.0,
-        "stop_loss": 44000.0,
-        "reason": "3년 사이클 하단 21.3% 위치에서 기관 연속 순매수가 유입되며 단기 바닥 탈출 시그널이 뚜렷합니다."
+        "name": "에스피지",
+        "ticker": "058610.KQ",
+        "sector": "로봇",
+        "consensus": "강력 추천",
+        "current_price": 89100,
+        "target_1": 105000,
+        "target_2": 120000,
+        "stop_loss": 80000,
+        "reason": "로봇 핵심 부품인 정밀 감속기 국산화 선도 기업으로 기관 수급 유입과 함께 반등 시도가 뚜렷합니다."
       }
     ],
     "stock_analyses": [
@@ -504,75 +481,75 @@
         "ticker": "005380.KS",
         "sector": "자동차",
         "is_my_stock": true,
-        "consensus": "관망",
-        "cycle_comment": "3년 사이클 위치 19.6% 및 52주 최저가 근접 수준이나 200일선(444,572원) 대비 장기 이격이 크게 벌어져 있습니다.",
+        "consensus": "선제적 관심",
+        "cycle_comment": "3년 사이클 백분위수 19.6%로 바닥권에 위치하며 200일선 아래에서 반등을 모색 중입니다.",
         "track_a_masters": {
-          "score": 62,
-          "verdict": "관망",
-          "comment": "PER 6.7배의 저평가 매력은 존재하나 모멘텀 지표가 취약해 추세 전환 확인이 필요합니다."
+          "score": 75,
+          "verdict": "매수",
+          "comment": "PER 6.73배의 저평가 매력이 돋보이며 버핏식 가치 투자 관점에서 매력적인 구간입니다."
         },
         "track_b_pure_ai": {
-          "score": 65,
-          "verdict": "관망",
-          "comment": "단기 20일선 반등 시도가 나타나고 있으나 판매 부진 우려가 선반영되는 과정으로 탄력은 제한적입니다."
+          "score": 70,
+          "verdict": "매수",
+          "comment": "외국인과 기관의 동시 순매수가 유입되며 로봇 모멘텀과의 결합 가능성이 주목됩니다."
         },
         "targets": {
-          "target_1_conservative": 300000.0,
-          "target_2_optimistic": 340000.0,
-          "stop_loss_review": 255000.0
+          "target_1_conservative": 290000,
+          "target_2_optimistic": 330000,
+          "stop_loss_review": 250000
         },
-        "outlook": "26만원대 바닥권을 다지며 기간 조정을 거친 후 완만한 반등을 시도할 것으로 전망됩니다.",
-        "risk": "글로벌 완성차 수요 둔화 및 판매 부진 지속 리스크"
+        "outlook": "단기 박스권 상단 돌파 시 점진적인 우상향 흐름이 예상됩니다.",
+        "risk": "글로벌 자동차 수요 둔화 및 환율 변동성"
       },
       {
         "name": "삼성중공업",
         "ticker": "010140.KS",
         "sector": "조선",
         "is_my_stock": true,
-        "consensus": "관망",
-        "cycle_comment": "3년 사이클 30.5% 수준에 위치하나 200일선(23,630원) 아래에서 장기 역배열 하락세가 이어지고 있습니다.",
+        "consensus": "선제적 관심",
+        "cycle_comment": "3년 사이클 백분위수 30.5%이며 장기 하락 추세 속에서 수주 모멘텀을 바탕으로 바닥 다지기를 진행 중입니다.",
         "track_a_masters": {
-          "score": 58,
-          "verdict": "관망",
-          "comment": "ROE 22%의 실적 개선 흐름은 긍정적이나 하락 추세가 지속되고 있어 보수적 관점이 요구됩니다."
+          "score": 70,
+          "verdict": "매수",
+          "comment": "ROE 22%의 높은 자본 효율성을 기록하여 린치 관점의 턴어라운드 매력이 있습니다."
         },
         "track_b_pure_ai": {
-          "score": 64,
-          "verdict": "관망",
-          "comment": "신규 수주 낭보에도 불구하고 시장 급락에 동조하며 20일선을 하회해 수급 안정이 선행되어야 합니다."
+          "score": 75,
+          "verdict": "매수",
+          "comment": "LNG운반선 중심의 고부가가치 수주가 지속되며 실적 개선세가 기대됩니다."
         },
         "targets": {
-          "target_1_conservative": 17500.0,
-          "target_2_optimistic": 19500.0,
-          "stop_loss_review": 14200.0
+          "target_1_conservative": 17500,
+          "target_2_optimistic": 20000,
+          "stop_loss_review": 14000
         },
-        "outlook": "15,000원 선 부근에서 기술적 지지력을 테스트하며 바닥 확인 과정을 거칠 전망입니다.",
-        "risk": "글로벌 경기 둔화 우려에 따른 선박 발주 지연 가능성"
+        "outlook": "수주 잔고의 매출 인식이 본격화되면서 주가의 점진적 회복이 전망됩니다.",
+        "risk": "후판 가격 인상 및 지정학적 리스크"
       },
       {
         "name": "한화엔진",
         "ticker": "082740.KS",
         "sector": "조선",
         "is_my_stock": true,
-        "consensus": "선제적 관심",
-        "cycle_comment": "3년 사이클 22.0% 수준의 저평가 국면으로 20일선(24,775원)을 지지하며 단기 반등을 모색 중입니다.",
+        "consensus": "관망",
+        "cycle_comment": "3년 사이클 백분위수 22.0%로 바닥권에 있으나 200일선 하향 안정화가 진행 중입니다.",
         "track_a_masters": {
-          "score": 68,
-          "verdict": "매수",
-          "comment": "PER 7.56배 수준의 밸류에이션 매력과 기관 7일 연속 순매수가 유입되며 하방 경직성을 보입니다."
+          "score": 60,
+          "verdict": "관망",
+          "comment": "실적 기대치 하회 리포트 발행 이후 단기 수급을 확인하며 보수적으로 접근해야 합니다."
         },
         "track_b_pure_ai": {
-          "score": 70,
-          "verdict": "매수",
-          "comment": "3분기 실적 우려가 주가에 반영 완료되었으며 조선 업황 턴어라운드에 따른 엔진 수요 회복이 기대됩니다."
+          "score": 65,
+          "verdict": "관망",
+          "comment": "기관의 순매수 행진에도 불구하고 목표가 하향 조정 여파로 추세 전환 확인이 필요합니다."
         },
         "targets": {
-          "target_1_conservative": 30000.0,
-          "target_2_optimistic": 35000.0,
-          "stop_loss_review": 23500.0
+          "target_1_conservative": 28000,
+          "target_2_optimistic": 33000,
+          "stop_loss_review": 23000
         },
-        "outlook": "20일선을 발판 삼아 60일선(35,458원) 방향으로 점진적 낙폭 과대 회복 시도가 전개될 전망입니다.",
-        "risk": "목표주가 하향에 따른 단기 투자 심리 위축 리스크"
+        "outlook": "조선 업황 회복 속도에 연동되어 박스권 등락을 보일 것입니다.",
+        "risk": "엔진 부품 수급 차질 및 실적 컨센서스 하회"
       },
       {
         "name": "삼성전자",
@@ -580,249 +557,249 @@
         "sector": "반도체",
         "is_my_stock": true,
         "consensus": "관망",
-        "cycle_comment": "3년 사이클 45.8% 수준이며 200일선(239,390원)을 밑도는 장기 역배열 국면이 지속되고 있습니다.",
+        "cycle_comment": "3년 사이클 백분위수 45.8%로 중위권에 위치하며 200일선 아래에서 역배열 조정을 받고 있습니다.",
         "track_a_masters": {
-          "score": 60,
+          "score": 65,
           "verdict": "관망",
-          "comment": "PER 2.46배로 극단적 저평가이나 이평선 역배열과 시장 급락세가 맞물려 분할 관망이 유리합니다."
+          "comment": "PER 2.46배로 저렴하나 주가 하방 경직성 확보와 추세 반전 시그널 확인이 우선입니다."
         },
         "track_b_pure_ai": {
-          "score": 62,
-          "verdict": "관망",
-          "comment": "글로벌 반도체 지수 급락 영향으로 추가 하방 압력이 존재하며 단기 바닥 확인이 필요합니다."
+          "score": 60,
+          "verdict": "주의",
+          "comment": "필라델피아 반도체 지수 급락과 글로벌 AI 업황 우려로 단기 변동성이 확대되었습니다."
         },
         "targets": {
-          "target_1_conservative": 210000.0,
-          "target_2_optimistic": 230000.0,
-          "stop_loss_review": 178000.0
+          "target_1_conservative": 205000,
+          "target_2_optimistic": 230000,
+          "stop_loss_review": 175000
         },
-        "outlook": "단기 급락 이후 18만원대 초반에서 지지력을 확인한 뒤 제한적인 기술적 반등을 모색할 전망입니다.",
-        "risk": "글로벌 반도체 업황 피크아웃 우려 및 외국인 대규모 매도세"
+        "outlook": "메모리 업사이클 재개와 증권가 목표가 괴리 해소 전까지는 변동성 장세가 이어질 것입니다.",
+        "risk": "메모리 가격 회복 지연 및 대외 매크로 불확실성"
       },
       {
         "name": "SK하이닉스",
         "ticker": "000660.KS",
         "sector": "반도체",
         "is_my_stock": true,
-        "consensus": "강력 추천",
-        "cycle_comment": "3년 사이클 41.3% 위치에 있으며 20일선(1,163,080원) 위에서 안정적인 단기 반등 패턴을 유지 중입니다.",
+        "consensus": "선제적 관심",
+        "cycle_comment": "3년 사이클 백분위수 41.3%이며 200일선 부근에서 단기 반등을 시도하는 모습입니다.",
         "track_a_masters": {
-          "score": 84,
+          "score": 70,
           "verdict": "매수",
-          "comment": "PER 2.33배와 ROE 92.5%라는 압도적 재무 지표를 보유하여 가치 대비 낙폭 과대 구간으로 판단됩니다."
+          "comment": "ROE 92.5%의 압도적인 수익성을 바탕으로 자사주 매입 효과가 기대되는 국면입니다."
         },
         "track_b_pure_ai": {
-          "score": 86,
+          "score": 75,
           "verdict": "매수",
-          "comment": "AI 반도체 수요 논란에도 불구하고 실적 성장세가 지속되고 자사주 매입 모멘텀이 하방을 지지합니다."
+          "comment": "HBM 경쟁력 우위가 유효하나 글로벌 AI 투자 우려에 따른 수급 흔들림을 주시해야 합니다."
         },
         "targets": {
-          "target_1_conservative": 1410000.0,
-          "target_2_optimistic": 1510000.0,
-          "stop_loss_review": 1150000.0
+          "target_1_conservative": 1380000,
+          "target_2_optimistic": 1550000,
+          "stop_loss_review": 1150000
         },
-        "outlook": "20일선 지지를 기반으로 매크로 진정 시 60일선(1,414,415원) 수준까지 가장 빠른 반등이 기대됩니다.",
-        "risk": "AI 버블론 재점화에 따른 글로벌 기술주 추가 조정 리스크"
+        "outlook": "AI 반도체 수요의 본질적 성장이 이어지며 조정을 거친 뒤 반등 탄력이 강화될 것입니다.",
+        "risk": "글로벌 AI 빅테크 투자 축소 우려"
       },
       {
         "name": "에스피지",
         "ticker": "058610.KQ",
         "sector": "로봇",
         "is_my_stock": true,
+        "consensus": "강력 추천",
+        "cycle_comment": "3년 사이클 백분위수 50.9%로 중단에 위치하며 20동 평균선 위에서 강한 반등세를 보입니다.",
+        "track_a_masters": {
+          "score": 85,
+          "verdict": "매수",
+          "comment": "오닐의 주도주 기준에 부합하며 기관의 연속 순매수가 유입되는 강한 모멘텀 주식입니다."
+        },
+        "track_b_pure_ai": {
+          "score": 90,
+          "verdict": "매수",
+          "comment": "로봇용 정밀 감속기 국산화 성공 및 적용 산업 확대라는 강력한 성장 동력을 보유하고 있습니다."
+        },
+        "targets": {
+          "target_1_conservative": 105000,
+          "target_2_optimistic": 120000,
+          "stop_loss_review": 80000
+        },
+        "outlook": "로봇 섹터 내 차별화된 실적과 기술력으로 추가 상승 여력이 매우 높습니다.",
+        "risk": "성장주 전반의 밸류에이션 부담 및 지수 급락"
+      },
+      {
+        "name": "제룡산업",
+        "ticker": "147830.KQ",
+        "sector": "원전·에너지",
+        "is_my_stock": true,
         "consensus": "선제적 관심",
-        "cycle_comment": "3년 사이클 50.9% 수준이며 20일선과 60일선을 상회하는 견고한 바닥 탈출 시도를 보이고 있습니다.",
+        "cycle_comment": "3년 사이클 백분위수 26.2%로 바닥권에 위치하며 20일선 회복을 시도하고 있습니다.",
         "track_a_masters": {
-          "score": 72,
+          "score": 70,
           "verdict": "매수",
-          "comment": "기관의 12일 연속 순매수 행진이 강력한 수급 모멘텀으로 작용하며 기술적 지지력을 부여합니다."
+          "comment": "ROE 22%의 안정적인 재무 지표를 바탕으로 소외된 전력 부품 가치주 매력이 있습니다."
         },
         "track_b_pure_ai": {
-          "score": 75,
+          "score": 70,
           "verdict": "매수",
-          "comment": "로봇용 정밀 감속기 독점적 기술력이 부각되고 있어 시장 변동성 이후 빠른 탄력 회복이 가능합니다."
+          "comment": "국내외 전력망 투자 확대 수혜가 기대되는 중소형 전력 인프라 종목입니다."
         },
         "targets": {
-          "target_1_conservative": 100000.0,
-          "target_2_optimistic": 115000.0,
-          "stop_loss_review": 81000.0
+          "target_1_conservative": 6500,
+          "target_2_optimistic": 7500,
+          "stop_loss_review": 5300
         },
-        "outlook": "단기 급락장에서 20일선 지지를 확인한 후 10만원선 안착을 재시도할 것으로 전망됩니다.",
-        "risk": "지수 급락에 따른 중소형 성장주 전반의 투심 악화"
+        "outlook": "전력 인프라 교체 주기 도래와 함께 점진적인 주가 우상향이 기대됩니다.",
+        "risk": "원자재 가격 변동 및 거래대금 감소"
       },
       {
-        "name": "한미반도체",
-        "ticker": "042700.KS",
-        "sector": "반도체",
-        "is_my_stock": false,
-        "consensus": "선제적 관심",
-        "cycle_comment": "3년 사이클 32.8% 수준으로 20일선(167,565원) 부근에서 단기 하방 경직성을 확보하고 있습니다.",
+        "name": "센서뷰",
+        "ticker": "321370.KQ",
+        "sector": "기타",
+        "is_my_stock": true,
+        "consensus": "가치 함정 경계",
+        "cycle_comment": "3년 사이클 백분위수 1.5%의 극단적 바닥권이며 장기 하락 추세가 지속되고 있습니다.",
         "track_a_masters": {
-          "score": 71,
-          "verdict": "매수",
-          "comment": "ROE 26.6%와 견고한 HBM 장비 독점력을 감안할 때 밸류에이션 부담이 점진적으로 완화되고 있습니다."
-        },
-        "track_b_pure_ai": {
-          "score": 74,
-          "verdict": "매수",
-          "comment": "후공정 장비 기술적 해자가 확고하여 글로벌 반도체 투자 회복 시 강한 탄력이 기대됩니다."
-        },
-        "targets": {
-          "target_1_conservative": 195000.0,
-          "target_2_optimistic": 220000.0,
-          "stop_loss_review": 155000.0
-        },
-        "outlook": "20일선 지지 기반 위에서 18만원선 매물 소화 후 우상향 반등을 도모할 전망입니다.",
-        "risk": "고PER(37.2배)에 따른 지수 급락기 밸류에이션 압박"
-      },
-      {
-        "name": "리노공업",
-        "ticker": "058470.KQ",
-        "sector": "반도체",
-        "is_my_stock": false,
-        "consensus": "선제적 관심",
-        "cycle_comment": "3년 사이클 23.5%의 저점권 위치에서 20일선(50,108원)을 상회하며 턴어라운드 흐름을 형성 중입니다.",
-        "track_a_masters": {
-          "score": 74,
-          "verdict": "매수",
-          "comment": "외국인과 기관 동시 순매수가 포착되며 ROE 18.6% 대비 저평가 매력이 부각됩니다."
-        },
-        "track_b_pure_ai": {
-          "score": 76,
-          "verdict": "매수",
-          "comment": "AI 반도체 테스트 소켓 수요 회복에 힘입어 조정 국면을 마무리하고 본격적인 반등 궤도 진입이 예상됩니다."
-        },
-        "targets": {
-          "target_1_conservative": 60000.0,
-          "target_2_optimistic": 65000.0,
-          "stop_loss_review": 48000.0
-        },
-        "outlook": "5만원선 지지력을 공고히 한 뒤 60일선(62,292원) 돌파를 타진할 것으로 분석됩니다.",
-        "risk": "글로벌 스마트폰 및 IT 전방 수요 회복 지연 리스크"
-      },
-      {
-        "name": "HD현대중공업",
-        "ticker": "329180.KS",
-        "sector": "조선",
-        "is_my_stock": false,
-        "consensus": "관망",
-        "cycle_comment": "3년 사이클 23.4%이자 52주 신저가 근접(3.0%) 국면으로 장기 하락 역배열이 심화되어 있습니다.",
-        "track_a_masters": {
-          "score": 63,
-          "verdict": "관망",
-          "comment": "PER 7.53배 및 ROE 29.2%로 펀더멘털은 우수하나 기술적 매도 압력이 여전히 높습니다."
-        },
-        "track_b_pure_ai": {
-          "score": 67,
-          "verdict": "관망",
-          "comment": "증권사들의 긍정적 목표가 유지에도 불구하고 주가 추세 반전 시그널이 아직 불명확합니다."
-        },
-        "targets": {
-          "target_1_conservative": 290000.0,
-          "target_2_optimistic": 330000.0,
-          "stop_loss_review": 235000.0
-        },
-        "outlook": "단기적으로 25만원 지지 여부를 테스트하며 저점 다지기 흐름이 이어질 전망입니다.",
-        "risk": "업종 전반의 투자심리 냉각에 따른 저가 매수세 유입 지연"
-      },
-      {
-        "name": "한화오션",
-        "ticker": "042660.KS",
-        "sector": "조선",
-        "is_my_stock": false,
-        "consensus": "선제적 관심",
-        "cycle_comment": "3년 사이클 21.3%의 깊은 바닥권에서 20일선(45,908원)을 회복하며 반등 기틀을 마련했습니다.",
-        "track_a_masters": {
-          "score": 75,
-          "verdict": "매수",
-          "comment": "ROE 30.2%, PER 8.55배의 실적 지표와 기관의 5일 연속 순매수가 유입되어 매력적입니다."
-        },
-        "track_b_pure_ai": {
-          "score": 77,
-          "verdict": "매수",
-          "comment": "상선 및 특수선 부문의 장기 수주 잔고를 감안할 때 낙폭 과대에 따른 반등 여력이 큽니다."
-        },
-        "targets": {
-          "target_1_conservative": 58000.0,
-          "target_2_optimistic": 65000.0,
-          "stop_loss_review": 44000.0
-        },
-        "outlook": "기관 수급을 동반하여 5만원선 안착 후 60일선(61,364원)을 향한 반등이 유력합니다.",
-        "risk": "환율 급변동 및 원자재가 상승에 따른 마진 압박"
-      },
-      {
-        "name": "레인보우로보틱스",
-        "ticker": "277810.KQ",
-        "sector": "로봇",
-        "is_my_stock": false,
-        "consensus": "관망",
-        "cycle_comment": "3년 사이클 52.0%에 위치하며 20일선(439,500원)을 상회 중이나 금일 -14.09% 급락으로 변동성이 극대화되었습니다.",
-        "track_a_masters": {
-          "score": 52,
+          "score": 30,
           "verdict": "주의",
-          "comment": "적자 지속 및 밸류에이션 부담이 커 지수 급락기 리스크 관리가 최우선입니다."
+          "comment": "ROE -63.6%로 자본 잠식 및 자금 조달 부담이 커 달리오의 방어적 관점에서 철저히 피해야 합니다."
         },
         "track_b_pure_ai": {
-          "score": 68,
-          "verdict": "관망",
-          "comment": "삼성전자와의 휴머노이드 협력 모멘텀은 유효하나 차익 매물이 대량 출회되어 단기 조정이 불가피합니다."
+          "score": 35,
+          "verdict": "주의",
+          "comment": "유상증자 및 자금 조달 리스크가 상존하여 기술적 반등에 그칠 가능성이 높습니다."
         },
         "targets": {
-          "target_1_conservative": 580000.0,
-          "target_2_optimistic": 650000.0,
-          "stop_loss_review": 460000.0
+          "target_1_conservative": 1500,
+          "target_2_optimistic": 1800,
+          "stop_loss_review": 1200
         },
-        "outlook": "50만원선 부근에서 매물 소화 및 변동성 축소 국면을 거친 후 재진입 기회를 모색해야 합니다.",
-        "risk": "고평가 논란에 따른 기관/외국인 동반 차익실현 지속"
+        "outlook": "펀더멘털 개선이 가시화되기 전까지는 하락 추세 속 변동성에 유의해야 합니다.",
+        "risk": "유상증자에 따른 희석 및 지속되는 영업적자"
       },
       {
-        "name": "두산로보틱스",
-        "ticker": "454910.KS",
-        "sector": "로봇",
-        "is_my_stock": false,
+        "name": "인텔리안테크",
+        "ticker": "189300.KQ",
+        "sector": "기타",
+        "is_my_stock": true,
+        "consensus": "선제적 관심",
+        "cycle_comment": "3년 사이클 백분위수 20.8%로 바닥권에 위치하며 20일선 위로 반등을 시도 중입니다.",
+        "track_a_masters": {
+          "score": 65,
+          "verdict": "관망",
+          "comment": "수출 실적 호조에도 불구하고 재무 모멘텀이 완만하여 추가 수급 유입을 확인해야 합니다."
+        },
+        "track_b_pure_ai": {
+          "score": 70,
+          "verdict": "매수",
+          "comment": "저궤도 위성 통신 안테나 시장 확대에 따라 중장기 성장성이 유효합니다."
+        },
+        "targets": {
+          "target_1_conservative": 68000,
+          "target_2_optimistic": 78000,
+          "stop_loss_review": 53000
+        },
+        "outlook": "위성통신 인프라 투자 확대와 함께 완만한 실적 턴어라운드가 예상됩니다.",
+        "risk": "우주항공 섹터 투자 심리 위축"
+      },
+      {
+        "name": "LS ELECTRIC",
+        "ticker": "010120.KS",
+        "sector": "원전·에너지",
+        "is_my_stock": true,
+        "consensus": "강력 추천",
+        "cycle_comment": "3년 사이클 백분위수 46.8%이며 20일선을 강하게 상향 돌파하며 주도주 지위를 확고히 하고 있습니다.",
+        "track_a_masters": {
+          "score": 90,
+          "verdict": "매수",
+          "comment": "ROE 19.9%와 PER 28.41배의 우수한 펀더멘털을 바탕으로 기관과 외국인의 러브콜을 받고 있습니다."
+        },
+        "track_b_pure_ai": {
+          "score": 95,
+          "verdict": "매수",
+          "comment": "미국 AIDC 향 초고속 배전 수주가 실적 성장을 견인하며 명실상부한 원전·전력 대장주입니다."
+        },
+        "targets": {
+          "target_1_conservative": 180000,
+          "target_2_optimistic": 210000,
+          "stop_loss_review": 140000
+        },
+        "outlook": "북미 전력망 호황과 맞물려 신고가 경신을 향한 강한 상승 흐름이 지속될 것입니다.",
+        "risk": "글로벌 금리 변동성 및 원자재 가격 상승"
+      },
+      {
+        "name": "오르비텍",
+        "ticker": "046120.KQ",
+        "sector": "원전·에너지",
+        "is_my_stock": true,
         "consensus": "관망",
-        "cycle_comment": "3년 사이클 위치 12.3%의 절대적 저가권이나 역배열 흐름 속에 장기 지지선 구축이 진행 중입니다.",
+        "cycle_comment": "3년 사이클 백분위수 15.7%로 바닥권에 머물러 있으나 거래량이 급증하며 반등을 시도 중입니다.",
         "track_a_masters": {
           "score": 55,
           "verdict": "관망",
-          "comment": "외국인과 기관 동시 순매수가 포착되었으나 지속적인 적자 기조로 밸류에이션 매력은 낮습니다."
+          "comment": "ROE -10.7%로 수익성 개선이 더뎌 단기 트레이딩 관점으로만 접근해야 합니다."
         },
         "track_b_pure_ai": {
-          "score": 62,
+          "score": 60,
           "verdict": "관망",
-          "comment": "협동로봇 시장 개화 기대감은 존재하나 단기적으로 20일선(52,498원) 수성 여부가 핵심입니다."
+          "comment": "항공사업부 인수 등 이슈가 있으나 원전 해체 및 관련 본업의 뚜렷한 실적 모멘텀이 필요합니다."
         },
         "targets": {
-          "target_1_conservative": 65000.0,
-          "target_2_optimistic": 72000.0,
-          "stop_loss_review": 51000.0
+          "target_1_conservative": 4200,
+          "target_2_optimistic": 4800,
+          "stop_loss_review": 3300
         },
-        "outlook": "단기 급락 이후 5만2천원선에서 지지를 확인한 뒤 점진적인 박스권 반등을 시도할 전망입니다.",
-        "risk": "수익성 개선 지연 및 지배구조 개편 관련 불확실성"
+        "outlook": "이슈에 따른 단기 변동성 장세가 나타날 수 있으나 추세적 상승에는 시간이 소요됩니다.",
+        "risk": "적자 지속 및 테마성 수급 이탈"
       },
       {
-        "name": "로보티즈",
-        "ticker": "108490.KQ",
-        "sector": "로봇",
-        "is_my_stock": false,
-        "consensus": "관망",
-        "cycle_comment": "3년 사이클 위치 64.1%의 상대적 고점권이며 200일선(266,496원) 부근에서 공방 중입니다.",
+        "name": "현대제철",
+        "ticker": "004020.KS",
+        "sector": "기타",
+        "is_my_stock": true,
+        "consensus": "가치 함정 경계",
+        "cycle_comment": "3년 사이클 백분위수 28.7%이며 200일선 아래에서 장기 하락 추세가 이어지고 있습니다.",
         "track_a_masters": {
-          "score": 57,
+          "score": 45,
           "verdict": "주의",
-          "comment": "높은 PER(191.9배)과 적자 상태로 밸류에이션 부담이 있어 보수적 관점이 필요합니다."
+          "comment": "ROE 0.3%로 자산 활용도가 극히 낮아 전형적인 가치 함정(Value Trap) 국면입니다."
         },
         "track_b_pure_ai": {
-          "score": 69,
+          "score": 50,
           "verdict": "관망",
-          "comment": "액추에이터 초과수요와 2027년 흑자전환 비전은 긍정적이나 단기 차익 실현 압력이 높습니다."
+          "comment": "CCUS 협력 등 친환경 노력에도 불구하고 중국산 철강 공세로 업황 부진이 지속되고 있습니다."
         },
         "targets": {
-          "target_1_conservative": 300000.0,
-          "target_2_optimistic": 340000.0,
-          "stop_loss_review": 245000.0
+          "target_1_conservative": 29500,
+          "target_2_optimistic": 33000,
+          "stop_loss_review": 24500
         },
-        "outlook": "20일선(259,925원) 지지 여부를 확인하며 당분간 25만~28만원선 박스권 횡보가 예상됩니다.",
-        "risk": "밸류에이션 부담에 따른 기술적 매도 공세"
+        "outlook": "전방 건설 및 제조업 수요 회복 지연으로 당분간 무거운 주가 흐름이 예상됩니다.",
+        "risk": "중국 철강 저가 공세 및 전방 수요 부진"
+      },
+      {
+        "name": "아세아시멘트",
+        "ticker": "183190.KS",
+        "sector": "기타",
+        "is_my_stock": true,
+        "consensus": "가치 함정 경계",
+        "cycle_comment": "3년 사이클 백분위수 0.6%로 바닥권 바닥을 기록하며 RSI 29.5의 극단적 과매도 구간입니다.",
+        "track_a_masters": {
+          "score": 40,
+          "verdict": "주의",
+          "comment": "PER 3.81배이나 ROE가 0.3%에 불과하여 펀더멘털 개선 시그널이 부재합니다."
+        },
+        "track_b_pure_ai": {
+          "score": 45,
+          "verdict": "주의",
+          "comment": "전쟁 여파 및 건설 경기 침체로 착공 회복 속도가 둔화되어 단기 반등 모멘텀이 약합니다."
+        },
+        "targets": {
+          "target_1_conservative": 8500,
+          "target_2_optimistic": 9500,
+          "stop_loss_review": 7300
+        },
+        "outlook": "국내 건설 착공 현장의 가시적 증가가 확인되기 전까지는 보수적 관점이 필수적입니다.",
+        "risk": "국내 건설 경기 침체 장기화"
       }
     ]
   }
