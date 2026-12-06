@@ -1,0 +1,46 @@
+name: AI Stock Analyzer Bot
+
+on:
+  schedule:
+    - cron: '0 22 * * 0-4'   # 평일 07:00 KST (장전 2시간 전)
+    - cron: '0 1 * * 1-5'    # 평일 10:00 KST (장 시작 1시간 후)
+    - cron: '0 4 * * 1-5'    # 평일 13:00 KST (장 시작 4시간 후)
+    - cron: '0 7 * * 1-5'    # 평일 16:00 KST (장 마감 30분 후)
+  workflow_dispatch:
+    inputs:
+      run_mode:
+        description: '실행 모드 (auto / pre_market / intraday_am / intraday_pm / post_market)'
+        required: false
+        default: 'auto'
+
+permissions:
+  contents: write
+
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 저장소 코드 체크아웃
+        uses: actions/checkout@v4
+
+      - name: Python 세팅
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 라이브러리 설치
+        run: pip install -r requirements.txt
+
+      - name: 주식 데이터 수집 및 투트랙 AI 분석 실행
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          RUN_MODE: ${{ github.event.inputs.run_mode || 'auto' }}
+        run: python analyzer.py
+
+      - name: 분석 결과(data.json) 자동 저장
+        run: |
+          git config --local user.email "bot@github.com"
+          git config --local user.name "Stock AI Bot"
+          git add data.json
+          git diff --quiet && git diff --staged --quiet || git commit -m "Update stock analysis"
+          git push
