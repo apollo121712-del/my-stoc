@@ -74,25 +74,25 @@
     {
       "name": "현대제철",
       "ticker": "004020.KS",
-      "sector": "기타",
+      "sector": "철강",
       "active": true
     },
     {
       "name": "아세아시멘트",
       "ticker": "183190.KS",
-      "sector": "기타",
+      "sector": "건설",
       "active": true
     },
     {
       "name": "풍산",
       "ticker": "103140.KS",
-      "sector": "기타",
+      "sector": "방산",
       "active": true
     },
     {
       "name": "아이에스동서",
       "ticker": "017808.KS",
-      "sector": "기타",
+      "sector": "건설",
       "active": true
     },
     {
