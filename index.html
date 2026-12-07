@@ -3,6 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0d1117" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="AI 주식분석" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
   <title>AI 투트랙 주식 분석기</title>
   <style>
     :root {
@@ -47,6 +54,7 @@
     .btn-primary { background: var(--accent); color: #0d1117; padding: 7px 9px; }
     .btn-green { background: var(--green); color: #0d1117; padding: 7px 9px; }
     .btn-yellow { background: rgba(210, 153, 34, 0.22); color: #f2cc60; border: 1px solid rgba(210,153,34,0.5); padding: 7px 9px; }
+    .btn-purple { background: rgba(163, 113, 247, 0.22); color: #d2a8ff; border: 1px solid rgba(163,113,247,0.5); padding: 7px 9px; }
     .btn-icon { background: var(--card-sub); color: var(--text); border: 1px solid var(--border); padding: 7px 8px; }
     .btn-danger { background: rgba(255,92,92,0.16); color: var(--up); border: 1px solid rgba(255,92,92,0.4); padding: 4px 7px; font-size: 0.7rem; }
     .btn-copy {
@@ -189,13 +197,22 @@
     }
 
     .supply-table {
-      width: 100%; border-collapse: collapse; font-size: 0.74rem; margin-top: 4px;
+      width: 100%; border-collapse: collapse; font-size: 0.73rem; margin-top: 4px;
     }
     .supply-table th, .supply-table td {
-      padding: 5px 4px; text-align: right; border-bottom: 1px solid var(--border);
+      padding: 5px 4px; text-align: right; border-bottom: 1px solid var(--border); white-space: nowrap;
     }
     .supply-table th:first-child, .supply-table td:first-child { text-align: left; color: var(--muted); }
     .supply-table th { color: var(--muted); font-weight: 600; }
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+    .fin-summary-row {
+      display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; font-size: 0.71rem;
+    }
+    .fin-chip {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 6px; padding: 3px 7px; cursor: pointer;
+    }
 
     .vp-row {
       display: grid; grid-template-columns: 92px 1fr 44px; align-items: center;
@@ -236,13 +253,13 @@
     .news-list li { margin-bottom: 4px; }
 
     .modal-bg {
-      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.78);
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8);
       z-index: 100; align-items: center; justify-content: center; padding: 12px;
     }
     .modal-bg.open { display: flex; }
     .modal {
       background: var(--card); border: 1px solid var(--border); border-radius: 14px;
-      padding: 16px; width: 100%; max-width: 470px; max-height: 88vh; overflow-y: auto;
+      padding: 16px; width: 100%; max-width: 520px; max-height: 88vh; overflow-y: auto;
     }
     .modal h3 { font-size: 1rem; margin-bottom: 8px; }
     .modal h4 { font-size: 0.84rem; margin: 14px 0 6px; color: var(--accent); }
@@ -280,11 +297,35 @@
     }
     .sched-slot small { display: block; font-size: 0.62rem; opacity: 0.8; font-weight: 500; }
 
+    .kakao-box {
+      display: flex; align-items: center; gap: 9px; margin-top: 12px;
+      padding: 10px; border-radius: 9px; cursor: pointer;
+      background: rgba(254, 229, 0, 0.1); border: 1px solid rgba(254, 229, 0, 0.35);
+      font-size: 0.8rem; color: #f2cc60;
+    }
+    .kakao-box input[type="checkbox"] { width: 18px; height: 18px; accent-color: #fee500; flex-shrink: 0; }
+
+    .report-list-item {
+      padding: 10px; background: var(--card-sub); border: 1px solid var(--border);
+      border-radius: 9px; margin-bottom: 7px; cursor: pointer;
+    }
+    .report-list-item:hover { border-color: var(--accent); }
+    .report-viewer {
+      background: #11161d; border: 1px solid var(--border); border-radius: 9px;
+      padding: 12px; font-size: 0.78rem; line-height: 1.6; max-height: 55vh; overflow-y: auto;
+      white-space: pre-wrap; word-break: break-word; color: #d0d7de;
+    }
+
     .gloss-item {
       padding: 9px 10px; background: var(--card-sub); border-radius: 8px;
       border: 1px solid var(--border); margin-bottom: 8px; font-size: 0.8rem;
     }
-    .gloss-title { font-weight: 700; color: var(--accent); margin-bottom: 3px; }
+    .gloss-title { font-weight: 700; color: var(--accent); margin-bottom: 4px; }
+    .gloss-formula {
+      font-size: 0.74rem; color: #f2cc60; background: #12171f;
+      padding: 5px 8px; border-radius: 6px; border: 1px solid #2b3340; margin: 5px 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
     .gloss-tip { font-size: 0.75rem; color: var(--green); margin-top: 4px; }
 
     .toast {
@@ -295,6 +336,14 @@
       overflow: hidden; text-overflow: ellipsis;
     }
     .empty-state { text-align: center; padding: 30px 14px; color: var(--muted); font-size: 0.86rem; }
+
+    @media print {
+      body { background: #fff; color: #000; padding: 0; }
+      header, .status-banner, .modal-actions, .btn-copy, .header-btns { display: none !important; }
+      .modal-bg { position: static; background: none; padding: 0; }
+      .modal { max-width: 100%; max-height: none; border: none; background: #fff; color: #000; }
+      .report-viewer { max-height: none; border: none; background: #fff; color: #000; }
+    }
   </style>
 </head>
 <body>
@@ -306,10 +355,12 @@
       </div>
       <div class="header-btns">
         <button class="btn-yellow" onclick="refreshPricesOnly()" title="AI 분석 없이 실시간 시세만 1초 갱신">🔄 시세만</button>
-        <button class="btn-icon" onclick="openScheduleModal()" title="자동 분석 시간 설정">⏰</button>
-        <button class="btn-icon" onclick="openGlossary()" title="지표 뜻 보기">📖</button>
+        <button class="btn-purple" onclick="openReportsModal()" title="시간대별 발행 리포트 보관함">📰 리포트</button>
+        <button class="btn-icon" onclick="openScheduleModal()" title="자동 분석 시간 & 카톡 알림 설정">⏰</button>
+        <button class="btn-icon" onclick="openGlossary()" title="지표 공식 & 뜻 보기">📖</button>
         <button class="btn-green" onclick="openWatchlistModal()">⭐ 관심</button>
         <button class="btn-primary" onclick="triggerRun()">⚡ 분석</button>
+        <button class="btn-icon" id="pwaInstallBtn" style="display:none; color:#56d364; border-color:#3fb950;" onclick="installPwaApp()" title="스마트폰 앱으로 설치">📲</button>
         <button class="btn-icon" onclick="openSettings()" title="GitHub & 시세 URL 설정">⚙️</button>
       </div>
     </header>
@@ -324,11 +375,31 @@
     </div>
   </div>
 
+  <!-- 📰 시간대별 발행 리포트 보관함 모달 -->
+  <div class="modal-bg" id="reportsModal" onclick="if(event.target===this) closeReportsModal()">
+    <div class="modal">
+      <h3 id="repModalTitle">📰 시간대별 자동 발행 리포트 보관함</h3>
+      <div id="repListArea"></div>
+      <div id="repDetailArea" style="display:none;">
+        <div style="display:flex; gap:6px; margin-bottom:8px; flex-wrap:wrap;">
+          <button class="btn-icon" onclick="backToReportList()">← 목록으로</button>
+          <button class="btn-primary" onclick="copyCurrentReport()">📋 리포트 복사</button>
+          <button class="btn-green" onclick="window.print()">🖨️ PDF 저장/인쇄</button>
+        </div>
+        <div class="report-viewer" id="repViewerBody"></div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-icon" onclick="closeReportsModal()">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ⏰ 자동 분석 시간 & 카카오톡 수신 설정 모달 -->
   <div class="modal-bg" id="schedModal">
     <div class="modal">
-      <h3>⏰ 자동 AI 분석 시간 설정 (한국 시간)</h3>
+      <h3>⏰ 자동 AI 분석 시간 & 카톡 알림 설정</h3>
       <p style="font-size:0.75rem; color:var(--muted);">
-        원하는 실행 시간대를 터치해 켜고 끈 뒤 <strong>GitHub 스케줄 저장</strong>을 누르면 <code>stock_bot.yml</code>이 즉시 업데이트됩니다.
+        원하는 실행 시간대와 카톡 알림 여부를 선택한 뒤 <strong>GitHub 스케줄 저장</strong>을 누르면 <code>stock_bot.yml</code>이 즉시 업데이트됩니다.
       </p>
 
       <h4>1. 적용 요일 선택</h4>
@@ -352,7 +423,17 @@
         <button class="btn-icon" onclick="addCustomSlot()">+ 시간 추가</button>
       </div>
 
-      <div id="schedSummaryBox" style="margin-top:12px; padding:9px; background:var(--card-sub); border-radius:8px; border:1px solid var(--border); font-size:0.76rem;">
+      <label class="kakao-box" style="margin-top:12px;">
+        <input type="checkbox" id="kakaoNotifyCheck" onchange="toggleKakaoNotify()" />
+        <div>
+          <strong>💬 업데이트 완료 시 카카오톡 리포트 알림 받기</strong>
+          <div style="font-size:0.69rem; color:var(--muted); margin-top:2px;">
+            체크 시 분석 완료 직후 내 카톡(나와의 채팅)으로 핵심 요약과 앱 바로가기 버튼을 보냅니다. (GitHub Secrets에 카카오 키 등록 필요)
+          </div>
+        </div>
+      </label>
+
+      <div id="schedSummaryBox" style="margin-top:10px; padding:9px; background:var(--card-sub); border-radius:8px; border:1px solid var(--border); font-size:0.76rem;">
         선택된 시간: 불러오는 중...
       </div>
       <p style="font-size:0.7rem; color:var(--muted); margin-top:6px;">
@@ -367,11 +448,12 @@
     </div>
   </div>
 
+  <!-- ⭐ 관심 종목 / 섹터 관리 모달 -->
   <div class="modal-bg" id="wlModal">
     <div class="modal">
       <h3>⭐ 관심 섹터 & 관심 종목 관리</h3>
       <p style="font-size:0.75rem; color:var(--muted);">
-        섹터 선택, 종목별 섹터 바로 변경, 신규 추가 후 <strong>GitHub 저장 & 즉시 분석</strong>을 누르세요. (종목 수 제한 해제됨)
+        섹터 선택, 종목별 섹터 바로 변경, 신규 추가 후 <strong>GitHub 저장 & 즉시 분석</strong>을 누르세요.
       </p>
 
       <h4>1. 관심 섹터 선택 (클릭해서 ON/OFF)</h4>
@@ -400,9 +482,10 @@
     </div>
   </div>
 
+  <!-- 📖 지표 산출 공식 & 해설 모달 -->
   <div class="modal-bg" id="glossModal" onclick="if(event.target===this) closeGlossary()">
     <div class="modal">
-      <h3 id="glossHeader">📖 주요 주식 지표 & 5단계 국면 완벽 가이드</h3>
+      <h3 id="glossHeader">📖 주요 지표 산출 공식 & 5단계 국면 가이드</h3>
       <div id="glossBody"></div>
       <div class="modal-actions">
         <button class="btn-primary" onclick="closeGlossary()">확인</button>
@@ -410,11 +493,12 @@
     </div>
   </div>
 
+  <!-- ⚙️ GitHub & 실시간 시세 설정 모달 -->
   <div class="modal-bg" id="settingsModal">
     <div class="modal">
       <h3>⚙️ GitHub & 실시간 시세 설정</h3>
       <p style="font-size:0.75rem; color:var(--muted);">
-        모든 설정은 내 스마트폰 브라우저에만 안전하게 저장됩니다.
+        모든 설정은 내 스마트폰 브라우저(앱)에만 안전하게 저장됩니다.
       </p>
       <label>GitHub 아이디 (Owner)</label>
       <input id="ghOwner" placeholder="예: apollo121712-del" />
@@ -426,7 +510,7 @@
       <input id="priceProxyUrl" placeholder="https://script.google.com/macros/s/.../exec" />
       <label>수동 실행 시 분석 모드</label>
       <select id="runModeSelect">
-        <option value="post_market">심층 투트랙 + 10년 사이클·수급·매물대</option>
+        <option value="post_market">심층 투트랙 + 10년 사이클·실적·수급·매물대</option>
         <option value="pre_market">미국장·장전 브리핑</option>
         <option value="intraday_am">빠른 장중 체크</option>
       </select>
@@ -448,8 +532,39 @@
     let livePriceStamp = null;
     let pollTimer = null;
     let pollStartTime = null;
+    let activeRunId = null;
+    let deferredPwaPrompt = null;
+    let currentReportMarkdown = '';
 
+    // ===== PWA 서비스 워커 등록 & 앱 설치 버튼 처리 =====
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPwaPrompt = e;
+      const btn = document.getElementById('pwaInstallBtn');
+      if (btn) btn.style.display = 'inline-block';
+    });
+    async function installPwaApp() {
+      if (!deferredPwaPrompt) {
+        showToast('브라우저 메뉴(⋮)에서 [앱 설치] 또는 [홈 화면에 추가]를 선택하세요.');
+        return;
+      }
+      deferredPwaPrompt.prompt();
+      const res = await deferredPwaPrompt.userChoice;
+      if (res.outcome === 'accepted') {
+        showToast('✅ 홈 화면에 앱이 설치되었습니다!');
+        document.getElementById('pwaInstallBtn').style.display = 'none';
+      }
+      deferredPwaPrompt = null;
+    }
+
+    // ===== 자동 실행 스케줄 & 카카오톡 알림 상태 =====
     let schedDaysMode = 'weekday';
+    let kakaoNotifyEnabled = false;
     let schedSlots = [
       { h: 7, m: 0, label: '장전' },
       { h: 10, m: 0, label: '장중오전' },
@@ -482,14 +597,9 @@
     function kstToUtcCron(h, m, daysMode) {
       let utcH = h - 9;
       let dayShift = 0;
-      if (utcH < 0) {
-        utcH += 24;
-        dayShift = -1;
-      }
+      if (utcH < 0) { utcH += 24; dayShift = -1; }
       let dow = '*';
-      if (daysMode === 'weekday') {
-        dow = (dayShift === -1) ? '0-4' : '1-5';
-      }
+      if (daysMode === 'weekday') dow = (dayShift === -1) ? '0-4' : '1-5';
       return `${m} ${utcH} * * ${dow}`;
     }
 
@@ -524,6 +634,11 @@
             parsed.push({ h: item.h, m: item.m, label: item.label });
             if (item.isDaily) foundDaily = true;
           }
+          if (/KAKAO_NOTIFY:\s*['"]?true['"]?/i.test(line)) {
+            kakaoNotifyEnabled = true;
+          } else if (/KAKAO_NOTIFY:\s*['"]?false['"]?/i.test(line)) {
+            kakaoNotifyEnabled = false;
+          }
         });
         if (parsed.length > 0) {
           parsed.sort((a, b) => (a.h * 60 + a.m) - (b.h * 60 + b.m));
@@ -549,19 +664,16 @@
       renderScheduleModal();
     }
     function closeScheduleModal() { document.getElementById('schedModal').classList.remove('open'); }
-
-    function setScheduleDays(mode) {
-      schedDaysMode = mode;
+    function setScheduleDays(mode) { schedDaysMode = mode; renderScheduleModal(); }
+    function toggleKakaoNotify() {
+      kakaoNotifyEnabled = document.getElementById('kakaoNotifyCheck').checked;
       renderScheduleModal();
     }
 
     function toggleSchedSlot(h, m, label) {
       const idx = schedSlots.findIndex(s => s.h === h && s.m === m);
       if (idx >= 0) {
-        if (schedSlots.length <= 1) {
-          showToast('최소 1개 이상의 실행 시간은 남겨두어야 합니다.', true);
-          return;
-        }
+        if (schedSlots.length <= 1) { showToast('최소 1개 이상의 실행 시간은 남겨두어야 합니다.', true); return; }
         schedSlots.splice(idx, 1);
       } else {
         schedSlots.push({ h, m, label: label || getAutoSlotLabel(h) });
@@ -573,10 +685,7 @@
     function addCustomSlot() {
       const h = parseInt(document.getElementById('customHourSelect').value, 10);
       const m = parseInt(document.getElementById('customMinSelect').value, 10);
-      if (schedSlots.some(s => s.h === h && s.m === m)) {
-        showToast('이미 선택된 시간입니다.', true);
-        return;
-      }
+      if (schedSlots.some(s => s.h === h && s.m === m)) { showToast('이미 선택된 시간입니다.', true); return; }
       schedSlots.push({ h, m, label: getAutoSlotLabel(h) });
       schedSlots.sort((a, b) => (a.h * 60 + a.m) - (b.h * 60 + b.m));
       renderScheduleModal();
@@ -586,13 +695,10 @@
     function renderScheduleModal() {
       document.getElementById('dayWeekdayBtn').className = 'chip ' + (schedDaysMode === 'weekday' ? 'toggle-on' : '');
       document.getElementById('dayDailyBtn').className = 'chip ' + (schedDaysMode === 'daily' ? 'toggle-on' : '');
+      document.getElementById('kakaoNotifyCheck').checked = kakaoNotifyEnabled;
 
       const merged = [...PRESET_SLOTS];
-      schedSlots.forEach(s => {
-        if (!merged.some(p => p.h === s.h && p.m === s.m)) {
-          merged.push(s);
-        }
-      });
+      schedSlots.forEach(s => { if (!merged.some(p => p.h === s.h && p.m === s.m)) merged.push(s); });
       merged.sort((a, b) => (a.h * 60 + a.m) - (b.h * 60 + b.m));
 
       document.getElementById('schedSlotsGrid').innerHTML = merged.map(slot => {
@@ -606,21 +712,18 @@
 
       const dayText = schedDaysMode === 'weekday' ? '평일(월~금)' : '매일(월~일)';
       const timesText = schedSlots.map(s => `<strong>${pad2(s.h)}:${pad2(s.m)}</strong>(${s.label})`).join(', ');
+      const kakaoText = kakaoNotifyEnabled ? '<span style="color:#f2cc60;">ON (카톡 알림 발송)</span>' : '<span style="color:var(--muted);">OFF (앱 리포트만 발행)</span>';
       document.getElementById('schedSummaryBox').innerHTML =
-        `📅 <strong>${dayText}</strong> 총 <strong>${schedSlots.length}회</strong> 자동 분석:<br>${timesText}`;
+        `📅 <strong>${dayText}</strong> 총 <strong>${schedSlots.length}회</strong> 자동 분석:<br>${timesText}<br>💬 카톡 알림: ${kakaoText}`;
     }
 
     async function saveScheduleToGitHub() {
       const owner = localStorage.getItem('ghOwner');
       const repo = localStorage.getItem('ghRepo');
       const token = localStorage.getItem('ghToken');
-      if (!owner || !repo || !token) {
-        closeScheduleModal();
-        openSettings();
-        showToast('먼저 ⚙️ GitHub 설정을 입력하세요.', true);
-        return;
-      }
+      if (!owner || !repo || !token) { closeScheduleModal(); openSettings(); showToast('먼저 ⚙️ GitHub 설정을 입력하세요.', true); return; }
 
+      const dashUrl = `https://${owner}.github.io/${repo}/`;
       const cronLines = schedSlots.map(s => {
         const cronExpr = kstToUtcCron(s.h, s.m, schedDaysMode);
         const dayLabel = schedDaysMode === 'weekday' ? '평일' : '매일';
@@ -661,43 +764,33 @@ jobs:
         env:
           GEMINI_API_KEY: \${{ secrets.GEMINI_API_KEY }}
           RUN_MODE: \${{ github.event.inputs.run_mode || 'auto' }}
+          KAKAO_NOTIFY: '${kakaoNotifyEnabled ? 'true' : 'false'}'
+          KAKAO_REST_API_KEY: \${{ secrets.KAKAO_REST_API_KEY }}
+          KAKAO_REFRESH_TOKEN: \${{ secrets.KAKAO_REFRESH_TOKEN }}
+          DASHBOARD_URL: '${dashUrl}'
         run: python analyzer.py
 
-      - name: 분석 결과(data.json) 자동 저장
+      - name: 분석 결과(data.json) 및 리포트 자동 저장
         run: |
           git config --local user.email "bot@github.com"
           git config --local user.name "Stock AI Bot"
-          git add data.json
-          git diff --quiet && git diff --staged --quiet || git commit -m "Update stock analysis"
+          git add data.json reports/
+          git diff --quiet && git diff --staged --quiet || git commit -m "Update stock analysis & report"
           git push
 `;
 
       try {
-        showToast('GitHub 자동 실행 시간 저장 중...');
+        showToast('GitHub 자동 실행 시간 & 알림 설정 저장 중...');
         const apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents/.github/workflows/stock_bot.yml`;
-        const getRes = await fetch(apiUrl, {
-          headers: { 'Authorization': `Bearer ${token}`, 'Accept': 'application/vnd.github+json' }
-        });
+        const getRes = await fetch(apiUrl, { headers: { 'Authorization': `Bearer ${token}`, 'Accept': 'application/vnd.github+json' } });
         const sha = getRes.ok ? (await getRes.json()).sha : undefined;
-
         const bytes = new TextEncoder().encode(ymlContent);
-        let bin = '';
-        bytes.forEach(b => bin += String.fromCharCode(b));
-
+        let bin = ''; bytes.forEach(b => bin += String.fromCharCode(b));
         const putRes = await fetch(apiUrl, {
           method: 'PUT',
-          headers: {
-            'Authorization': `Bearer ${token}`,
-            'Accept': 'application/vnd.github+json',
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify({
-            message: 'Update auto-analysis schedule from mobile dashboard',
-            content: btoa(bin),
-            sha
-          })
+          headers: { 'Authorization': `Bearer ${token}`, 'Accept': 'application/vnd.github+json', 'Content-Type': 'application/json' },
+          body: JSON.stringify({ message: 'Update schedule & Kakao notify from mobile app', content: btoa(bin), sha })
         });
-
         if (!putRes.ok) {
           const err = await putRes.json().catch(() => ({}));
           if (putRes.status === 404 || putRes.status === 403) {
@@ -707,12 +800,82 @@ jobs:
           }
           return;
         }
-
         closeScheduleModal();
-        showToast(`✅ 자동 분석 스케줄 저장 완료! (${schedSlots.map(slotKey).join(', ')})`);
-      } catch (e) {
-        showToast('스케줄 저장 중 네트워크 오류 발생', true);
+        showToast(`✅ 스케줄 & 카톡(${kakaoNotifyEnabled ? 'ON' : 'OFF'}) 저장 완료!`);
+        render();
+      } catch (e) { showToast('스케줄 저장 중 네트워크 오류 발생', true); }
+    }
+
+    // ===== 📰 리포트 보관함 기능 =====
+    async function fetchRepoText(path) {
+      const owner = localStorage.getItem('ghOwner');
+      const repo = localStorage.getItem('ghRepo');
+      const token = localStorage.getItem('ghToken');
+      if (owner && repo && token) {
+        try {
+          const res = await fetch(
+            `https://api.github.com/repos/${owner}/${repo}/contents/${path}?t=${Date.now()}`,
+            { headers: { 'Authorization': `Bearer ${token}`, 'Accept': 'application/vnd.github.raw+json' }, cache: 'no-store' }
+          );
+          if (res.ok) return await res.text();
+        } catch (e) {}
       }
+      const res = await fetch(`./${path}?t=${Date.now()}`, { cache: 'no-store' });
+      if (!res.ok) throw new Error('report load failed');
+      return await res.text();
+    }
+
+    async function openReportsModal() {
+      document.getElementById('reportsModal').classList.add('open');
+      document.getElementById('repDetailArea').style.display = 'none';
+      const listEl = document.getElementById('repListArea');
+      listEl.style.display = 'block';
+      listEl.innerHTML = '<div class="empty-state" style="padding:18px;">발행된 리포트 목록을 불러오는 중...</div>';
+      try {
+        const list = await fetchRepoJson('reports/index.json');
+        if (!Array.isArray(list) || !list.length) {
+          listEl.innerHTML = '<div class="empty-state">아직 발행된 리포트가 없습니다. ⚡ 분석을 1회 실행하면 자동 생성됩니다.</div>';
+          return;
+        }
+        listEl.innerHTML = list.map(r => `
+          <div class="report-list-item" onclick="openSingleReport('${r.filename}', '${(r.title || '').replace(/'/g, '')}')">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+              <strong style="font-size:0.86rem;">${r.title || r.filename}</strong>
+              <span class="badge ${badgeClass(r.market_mode)}">${r.market_mode || '-'}</span>
+            </div>
+            <div style="font-size:0.72rem; color:var(--muted); margin-top:4px;">
+              발행: ${r.created_at || '-'} · 분석 ${r.stock_count || '-'}종목
+              ${(r.top_picks && r.top_picks.length) ? `<br>🏆 TOP: <strong style="color:var(--green);">${r.top_picks.join(', ')}</strong>` : ''}
+            </div>
+          </div>`).join('');
+      } catch (e) {
+        listEl.innerHTML = '<div class="empty-state">아직 발행된 리포트가 없습니다.<br>최신 <code>analyzer.py</code> 반영 후 <strong>⚡ 분석</strong>을 실행하면 시간대별 리포트가 자동 누적됩니다.</div>';
+      }
+    }
+
+    async function openSingleReport(filename, title) {
+      document.getElementById('repModalTitle').textContent = `📰 ${title}`;
+      document.getElementById('repListArea').style.display = 'none';
+      document.getElementById('repDetailArea').style.display = 'block';
+      document.getElementById('repViewerBody').textContent = '리포트 불러오는 중...';
+      try {
+        const md = await fetchRepoText(`reports/${filename}`);
+        currentReportMarkdown = md;
+        document.getElementById('repViewerBody').textContent = md;
+      } catch (e) {
+        document.getElementById('repViewerBody').textContent = '리포트를 불러오지 못했습니다.';
+      }
+    }
+    function backToReportList() {
+      document.getElementById('repModalTitle').textContent = '📰 시간대별 자동 발행 리포트 보관함';
+      document.getElementById('repDetailArea').style.display = 'none';
+      document.getElementById('repListArea').style.display = 'block';
+    }
+    function closeReportsModal() { document.getElementById('reportsModal').classList.remove('open'); }
+    async function copyCurrentReport() {
+      if (!currentReportMarkdown) return;
+      try { await navigator.clipboard.writeText(currentReportMarkdown); showToast('리포트 전문이 복사되었습니다!'); }
+      catch { prompt('아래 리포트를 복사하세요:', currentReportMarkdown); }
     }
 
     const DEFAULT_SECTORS_EXT = {
@@ -785,26 +948,87 @@ jobs:
       return STAGE_INFO[1];
     }
 
+    // ===== 각 지표별 산출 공식 + 의미 + 실전 해석 =====
     const GLOSSARY = {
+      SCORE: {
+        title: '🎯 Track A / Track B 점수 & 의견 통일 기준표',
+        formula: '80~100점: 강력 매수 | 70~79점: 매수 | 55~69점: 관망 | 0~54점: 주의',
+        desc: '<strong>Track A (거장 기준)</strong>는 매출·영업이익 성장, ROE, PER/PBR 등 펀더멘털을, <strong>Track B (순수 AI)</strong>는 최근 수급·이평선·매물대·단기 모멘텀을 채점합니다. 점수와 의견이 100% 일치하도록 고정되어 있습니다.',
+        tip: 'Track A와 Track B가 모두 70점(매수) 이상이면 실적과 수급이 동시에 받쳐주는 최우선 후보입니다.'
+      },
+      FIN: {
+        title: '📊 매출액·영업이익·영업이익률·순이익·YoY',
+        formula: '영업이익률(%) = (영업이익 ÷ 매출액) × 100 | YoY(%) = ((올해 - 작년) ÷ |작년|) × 100',
+        desc: '기업이 본업으로 얼마나 규모 있게 벌고(매출액), 실제로 얼마를 남기는지(영업이익·영업이익률) 최근 4개년 흐름으로 보여줍니다.',
+        tip: '매출과 영업이익이 동반 성장하고 영업이익률이 개선되는 구간에서 주가 재평가(리레이팅)가 강하게 일어납니다.'
+      },
+      DEBT: {
+        title: '🛡️ 부채비율 & 배당수익률',
+        formula: '부채비율(%) = (부채총계 ÷ 자본총계) × 100 | 배당수익률(%) = (주당배당금 ÷ 현재가) × 100',
+        desc: '부채비율은 재무 건전성을, 배당수익률은 현재 주가 대비 연간 현금 배당 매력을 나타냅니다.',
+        tip: '일반 제조업 기준 부채비율 100~150% 이하는 안정적이며, 배당수익률 3~4% 이상은 하락장 방어력이 높습니다.'
+      },
+      PER: {
+        title: 'PER (주가수익비율)',
+        formula: 'PER(배) = 현재 주가 ÷ 주당순이익(EPS)  [= 시가총액 ÷ 당기순이익]',
+        desc: '현재 주가가 1년 순이익의 몇 배에 거래되고 있는지 나타냅니다.',
+        tip: '업종 평균 대비 낮으면 저평가. 단, 경기민감주 고점(피크아웃)에서는 PER이 일시적으로 낮아 보이는 함정에 주의하세요.'
+      },
+      PBR: {
+        title: 'PBR (주가순자산비율)',
+        formula: 'PBR(배) = 현재 주가 ÷ 주당순자산(BPS)  [= 시가총액 ÷ 자본총계]',
+        desc: '주가가 회사의 순자산(청산가치) 대비 몇 배인지 보여줍니다.',
+        tip: '1배 미만은 장부가치 대비 저평가(안전마진)로 보며, ROE가 함께 높으면 저평가 해소 속도가 빠릅니다.'
+      },
+      ROE: {
+        title: 'ROE (자기자본이익률)',
+        formula: 'ROE(%) = (당기순이익 ÷ 자기자본) × 100',
+        desc: '주주 돈(자기자본)을 굴려 1년에 몇 %의 순이익을 냈는지 보여주는 수익성 핵심 지표입니다.',
+        tip: '10% 이상 우량, 15% 이상 최상급으로 평가합니다.'
+      },
+      RSI: {
+        title: 'RSI (14일 상대강도지수)',
+        formula: 'RSI = 100 - [ 100 ÷ (1 + RS) ],  RS = 14일 평균 상승폭 ÷ 14일 평균 하락폭',
+        desc: '최근 14거래일간 매수 압력과 매도 압력의 상대적 강도를 0~100으로 나타냅니다.',
+        tip: '30 이하는 단기 과매도(반등 가능권), 70 이상은 단기 과열(추격 매수 주의) 구간입니다.'
+      },
+      MDD: {
+        title: '고점 대비 하락률 (MDD)',
+        formula: 'MDD(%) = ((현재가 - 10년 최고가) ÷ 10년 최고가) × 100',
+        desc: '최근 10년 최고가 대비 현재 주가가 몇 % 빠져 있는지 나타냅니다.',
+        tip: '실적이 탄탄한데 MDD가 -30% 이하라면 중장기 가격 메리트가 생겼을 수 있습니다.'
+      },
       CYCLE: {
         title: '🔄 10년 장기 파동 & 5단계 국면 가이드',
-        desc: '최근 10년(월봉 기준) 실제 주가 파동 곡선과 12개월·36개월 장기 추세선을 분석해 현재 위치를 5단계로 구분합니다.<br><br>' +
+        formula: '파동 위치(%) = ((현재가 - 10년 최저가) ÷ (10년 최고가 - 10년 최저가)) × 100',
+        desc: '최근 10년 월봉 주가 파동과 12개월·36개월 장기 추세선을 종합해 5단계로 구분합니다.<br><br>' +
               STAGE_INFO.map(st => `<strong>${st.full}</strong>: ${st.summary}<br><span style="color:#3fb950;">→ 전략: ${st.action}</span>`).join('<br><br>'),
-        tip: '차트에서 흰색 주가 곡선이 보라색(36개월 장기추세선)을 상향 돌파할 때가 장기 대세 상승의 핵심 변곡점입니다.'
+        tip: '흰색 월봉 주가가 보라색 36개월 장기추세선을 상향 돌파할 때가 장기 대세 상승의 핵심 변곡점입니다.'
       },
       CHART: {
         title: '📈 60일 주가 & 주체별·Total 수급 연동 차트',
-        desc: '상단은 최근 60거래일 주가와 20/60일선, 하단은 외국인·기관·개인 누적 수급과 메이저 Total(외인+기관)을 표시합니다.',
+        formula: '일별 추정 순매수액(억) = (주체별 순매수 수량 × 당일 종가) ÷ 1억 | 메이저 Total = 외국인 + 기관',
+        desc: '상단은 최근 60거래일 주가와 20/60일선, 하단은 외국인·기관·개인 누적 수급과 메이저 Total을 표시합니다.',
         tip: '주가와 노란 굵은선(메이저 Total)이 함께 우상향하면 강한 추세입니다.'
       },
-      PER: { title: 'PER (주가수익비율)', desc: '현재 주가가 1주당 순이익(EPS)의 몇 배인지 나타냅니다.', tip: '업종 평균 대비 낮으면 저평가. 피크아웃 구간 함정에 주의하세요.' },
-      PBR: { title: 'PBR (주가순자산비율)', desc: '주가가 회사의 1주당 순자산 대비 몇 배인지 보여줍니다.', tip: '1배 미만은 장부가치 대비 저평가(안전마진)로 봅니다.' },
-      ROE: { title: 'ROE (자기자본이익률)', desc: '자기자본을 굴려 1년에 몇 %의 순이익을 냈는지 보여주는 수익성 지표입니다.', tip: '10% 이상 우량, 15% 이상 최상급으로 평가합니다.' },
-      RSI: { title: 'RSI (14일 상대강도지수)', desc: '최근 14거래일간 상승 압력과 하락 압력의 비율을 0~100으로 표시합니다.', tip: '30 이하는 단기 과매도, 70 이상은 단기 과열 구간입니다.' },
-      MDD: { title: '고점 대비 하락률 (MDD)', desc: '최근 10년 최고가 대비 현재 주가가 몇 % 빠져 있는지 나타냅니다.', tip: '실적이 탄탄한데 MDD가 -30% 이하라면 중장기 가격 메리트가 생겼을 수 있습니다.' },
-      SUPPLY: { title: '외국인·기관·개인 수급 & 보유율', desc: '최근 5일·20일·60일간 주체별 누적 순매수 금액(억 원 추정)과 외국인 지분율을 보여줍니다.', tip: '외국인+기관 쌍끌이 매수는 강한 상승 추세 신호입니다.' },
-      VP: { title: '가격대별 매물대 (Volume Profile)', desc: '최근 1년간 어느 가격대에서 거래가 많이 몰렸는지 표시합니다. 노란 막대가 현재가 구간입니다.', tip: '현재가 아래 두꺼운 매물대는 지지선, 위쪽 두꺼운 매물대는 저항선입니다.' },
-      PATTERN: { title: '감지된 매수/매도 패턴', desc: '주가·이평선·수급·매물대·재무 수치에서 포착된 패턴입니다.', tip: '[매수] 패턴이 겹칠수록 신뢰도가 높습니다.' }
+      SUPPLY: {
+        title: '💰 외국인·기관·개인 수급 & 보유율',
+        formula: '기간 누적액(억) = Σ(일별 순매수량) × 현재가 ÷ 1억',
+        desc: '최근 5일·20일·60일간 주체별 누적 순매수 금액과 외국인 지분율을 보여줍니다.',
+        tip: '외국인+기관 쌍끌이 매수는 강한 상승 추세 신호입니다.'
+      },
+      VP: {
+        title: '🧱 가격대별 매물대 (Volume Profile)',
+        formula: '구간 비중(%) = (해당 가격대 누적 거래량 ÷ 최근 1년 총 거래량) × 100',
+        desc: '최근 1년간 어느 가격대에서 거래가 많이 몰렸는지 8구간으로 표시합니다. 노란 막대가 현재가 구간입니다.',
+        tip: '현재가 아래 두꺼운 매물대는 지지선, 위쪽 두꺼운 매물대는 저항선입니다.'
+      },
+      PATTERN: {
+        title: '🎯 감지된 매수/매도 패턴',
+        formula: '이평선 배열 + 수급 연속성(3일↑/쌍끌이) + RSI 과매도/과열 + 거래량 급증(1.8배↑) + 저PBR(0.9배↓)',
+        desc: '수집된 수치 데이터에서 자동으로 포착된 핵심 기술적·수급·가치 패턴입니다.',
+        tip: '[매수] 패턴이 여러 개 겹칠수록 신뢰도가 높습니다.'
+      }
     };
 
     function showToast(msg, isErr = false) {
@@ -818,14 +1042,19 @@ jobs:
     function openGlossary(key = null) {
       const body = document.getElementById('glossBody');
       const header = document.getElementById('glossHeader');
+      const renderOne = g => `
+        <div class="gloss-item">
+          <div class="gloss-title">${g.title}</div>
+          ${g.formula ? `<div class="gloss-formula">📐 산출식: ${g.formula}</div>` : ''}
+          <div>${g.desc}</div>
+          <div class="gloss-tip">✅ ${g.tip}</div>
+        </div>`;
       if (key && GLOSSARY[key]) {
-        const g = GLOSSARY[key];
-        header.textContent = g.title;
-        body.innerHTML = `<div class="gloss-item"><div>${g.desc}</div><div class="gloss-tip">✅ ${g.tip}</div></div>`;
+        header.textContent = GLOSSARY[key].title;
+        body.innerHTML = renderOne(GLOSSARY[key]);
       } else {
-        header.textContent = '📖 주요 주식 지표 & 5단계 국면 완벽 가이드';
-        body.innerHTML = Object.values(GLOSSARY).map(g => `
-          <div class="gloss-item"><div class="gloss-title">${g.title}</div><div>${g.desc}</div><div class="gloss-tip">✅ ${g.tip}</div></div>`).join('');
+        header.textContent = '📖 주요 지표 산출 공식 & 5단계 국면 가이드';
+        body.innerHTML = Object.values(GLOSSARY).map(renderOne).join('');
       }
       document.getElementById('glossModal').classList.add('open');
     }
@@ -835,14 +1064,18 @@ jobs:
       if (n === null || n === undefined || isNaN(n)) return '-';
       return Number(n).toLocaleString('ko-KR');
     }
-
     function fmtEok(n) {
       if (n === null || n === undefined || isNaN(n)) return '-';
       const sign = n > 0 ? '+' : '';
       const cls = n > 0 ? 'up' : (n < 0 ? 'down' : '');
       return `<span class="${cls}">${sign}${Number(n).toLocaleString('ko-KR')}억</span>`;
     }
-
+    function fmtSignedPct(n) {
+      if (n === null || n === undefined || isNaN(n)) return '-';
+      const sign = n > 0 ? '+' : '';
+      const cls = n > 0 ? 'up' : (n < 0 ? 'down' : '');
+      return `<strong class="${cls}">${sign}${n}%</strong>`;
+    }
     function pctDiff(target, curr) {
       if (!target || !curr) return '';
       const d = ((target - curr) / curr) * 100;
@@ -850,7 +1083,6 @@ jobs:
       const cls = d >= 0 ? 'up' : 'down';
       return `<div class="target-pct ${cls}">${sign}${d.toFixed(1)}%</div>`;
     }
-
     function badgeClass(text = '') {
       if (text.includes('강력') || text.includes('공격') || text.includes('확장') || text.includes('상승 우세')) return 'b-strong';
       if (text.includes('관심') || text.includes('매수') || text.includes('회복') || text.includes('바닥')) return 'b-interest';
@@ -860,9 +1092,7 @@ jobs:
     }
 
     function ensureExtendedSectors() {
-      if (!watchlistData) {
-        watchlistData = { selected_sectors: ['반도체', '조선', '로봇'], my_stocks: [], sector_catalog: {} };
-      }
+      if (!watchlistData) watchlistData = { selected_sectors: ['반도체', '조선', '로봇'], my_stocks: [], sector_catalog: {} };
       if (!watchlistData.sector_catalog) watchlistData.sector_catalog = {};
       Object.entries(DEFAULT_SECTORS_EXT).forEach(([sec, list]) => {
         if (!watchlistData.sector_catalog[sec]) watchlistData.sector_catalog[sec] = list;
@@ -1039,6 +1269,46 @@ jobs:
         </div>`;
     }
 
+    function renderFinancialPanel(m) {
+      const ft = m.financial_trend || [];
+      if (!ft.length) return '';
+      const rowsHtml = ft.map(item => {
+        const opCls = (item.op_profit || 0) < 0 ? 'down' : '';
+        const niCls = (item.net_income || 0) < 0 ? 'down' : '';
+        return `
+          <tr>
+            <td>${item.period || '-'}</td>
+            <td>${fmtNum(item.revenue)}</td>
+            <td class="${opCls}">${fmtNum(item.op_profit)}</td>
+            <td>${item.op_margin != null ? item.op_margin + '%' : '-'}</td>
+            <td class="${niCls}">${fmtNum(item.net_income)}</td>
+            <td>${item.roe != null ? item.roe + '%' : '-'}</td>
+          </tr>`;
+      }).join('');
+
+      return `
+        <div class="panel-box">
+          <div class="panel-head">
+            <span>📊 연간 실적 추이 & 재무 안정성 <span class="help-q" onclick="openGlossary('FIN')">?</span></span>
+            <span style="font-size:0.69rem;color:var(--muted);">단위: 억 원 / %</span>
+          </div>
+          <div class="table-wrap">
+            <table class="supply-table">
+              <thead>
+                <tr><th>결산기</th><th>매출액</th><th>영업이익</th><th>영익률</th><th>순이익</th><th>ROE</th></tr>
+              </thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+          </div>
+          <div class="fin-summary-row">
+            <span class="fin-chip" onclick="openGlossary('FIN')">매출 YoY ${fmtSignedPct(m.rev_yoy_pct)}</span>
+            <span class="fin-chip" onclick="openGlossary('FIN')">영익 YoY ${fmtSignedPct(m.op_yoy_pct)}</span>
+            <span class="fin-chip" onclick="openGlossary('DEBT')">부채비율 <strong>${m.debt_ratio_pct != null ? m.debt_ratio_pct + '%' : '-'}</strong> <span class="help-q">?</span></span>
+            <span class="fin-chip" onclick="openGlossary('DEBT')">배당률 <strong>${m.div_yield_pct != null ? m.div_yield_pct + '%' : '-'}</strong></span>
+          </div>
+        </div>`;
+    }
+
     async function fetchRepoJson(filename) {
       const owner = localStorage.getItem('ghOwner');
       const repo = localStorage.getItem('ghRepo');
@@ -1118,36 +1388,74 @@ jobs:
       }
     }
 
-    function startPollingRun() {
+    function startPollingRun(expectedStartMs = null) {
       const owner = localStorage.getItem('ghOwner');
       const repo = localStorage.getItem('ghRepo');
       const token = localStorage.getItem('ghToken');
       if (!owner || !repo || !token) return;
       if (pollTimer) clearInterval(pollTimer);
-      pollStartTime = Date.now();
+      pollStartTime = expectedStartMs || Date.now();
+      const prevUpdatedAt = globalData ? globalData.updated_at : null;
       const banner = document.getElementById('statusBanner');
       const text = document.getElementById('statusText');
       banner.classList.add('show');
-      text.textContent = '🔄 분할 AI 분석 요청됨... GitHub 서버 시작 대기 중';
+      text.textContent = '🔄 AI 분석 진행 중... 완료 시 자동 새로고침됩니다';
+
       pollTimer = setInterval(async () => {
         const elapsed = Math.floor((Date.now() - pollStartTime) / 1000);
         try {
           const res = await fetch(
-            `https://api.github.com/repos/${owner}/${repo}/actions/workflows/stock_bot.yml/runs?per_page=1&t=${Date.now()}`,
-            { headers: { 'Authorization': `Bearer ${token}`, 'Accept': 'application/vnd.github+json' } }
+            `https://api.github.com/repos/${owner}/${repo}/actions/workflows/stock_bot.yml/runs?per_page=3&t=${Date.now()}`,
+            { headers: { 'Authorization': `Bearer ${token}`, 'Accept': 'application/vnd.github+json' }, cache: 'no-store' }
           );
           if (!res.ok) return;
-          const run = ((await res.json()).workflow_runs || [])[0];
+          const runs = (await res.json()).workflow_runs || [];
+          const run = activeRunId ? (runs.find(r => r.id === activeRunId) || runs[0]) : runs[0];
           if (!run) return;
+
           if (run.status === 'queued' || run.status === 'in_progress') {
-            text.textContent = `🔄 분할 AI 분석 진행 중... (경과 ${elapsed}초 · 완료 시 자동 갱신)`;
-          } else if (run.status === 'completed' && elapsed >= 15) {
-            clearInterval(pollTimer); pollTimer = null; banner.classList.remove('show');
-            if (run.conclusion === 'success') { showToast('✅ 분석 완료! 최신 리포트를 즉시 불러옵니다.'); await loadAll(false); }
+            const stLabel = run.status === 'queued' ? '서버 대기 중' : 'AI 분석 실행 중';
+            text.textContent = `🔄 ${stLabel}... (${elapsed}초 경과 · 완료 시 자동 새로고침)`;
+          } else if (run.status === 'completed') {
+            clearInterval(pollTimer);
+            pollTimer = null;
+            activeRunId = null;
+            banner.classList.remove('show');
+            if (run.conclusion === 'success') {
+              setTimeout(async () => {
+                await loadAll(false);
+                if (globalData && globalData.updated_at !== prevUpdatedAt) {
+                  showToast(`✅ 분석 & 리포트 발행 완료! (${globalData.updated_at})`);
+                } else {
+                  showToast('✅ 분석 완료! 최신 리포트로 갱신했습니다.');
+                }
+              }, 2000);
+            } else {
+              showToast(`⚠️ 분석 실행 종료(${run.conclusion || '실패'}). GitHub Actions 로그를 확인하세요.`, true);
+            }
           }
-          if (elapsed > 360) { clearInterval(pollTimer); pollTimer = null; banner.classList.remove('show'); }
         } catch (e) {}
-      }, 8000);
+      }, 6000);
+    }
+
+    async function checkOngoingWorkflowOnLoad() {
+      const owner = localStorage.getItem('ghOwner');
+      const repo = localStorage.getItem('ghRepo');
+      const token = localStorage.getItem('ghToken');
+      if (!owner || !repo || !token) return;
+      try {
+        const res = await fetch(
+          `https://api.github.com/repos/${owner}/${repo}/actions/workflows/stock_bot.yml/runs?per_page=1&t=${Date.now()}`,
+          { headers: { 'Authorization': `Bearer ${token}`, 'Accept': 'application/vnd.github+json' }, cache: 'no-store' }
+        );
+        if (!res.ok) return;
+        const run = ((await res.json()).workflow_runs || [])[0];
+        if (run && (run.status === 'queued' || run.status === 'in_progress')) {
+          activeRunId = run.id;
+          const startedAt = run.run_started_at ? new Date(run.run_started_at).getTime() : Date.now();
+          startPollingRun(startedAt);
+        }
+      } catch (e) {}
     }
 
     function render() {
@@ -1173,7 +1481,7 @@ jobs:
 
       const schedShort = schedSlots.map(slotKey).join('·');
       document.getElementById('metaInfo').textContent =
-        `분석 ${d.updated_at || '-'} · 자동(${schedShort})` + (livePriceStamp ? ` · 시세 ${livePriceStamp}` : '');
+        `분석 ${d.updated_at || '-'} · 자동(${schedShort})` + (kakaoNotifyEnabled ? ' · 카톡ON' : '') + (livePriceStamp ? ` · 시세 ${livePriceStamp}` : '');
 
       const macroHtml = Object.entries(d.macro || {}).map(([k, v]) => {
         if (v.error) return '';
@@ -1287,6 +1595,7 @@ jobs:
           </div>`;
 
         const longChartHtml = renderLongCycleChart(m.chart_10y);
+        const finHtml = renderFinancialPanel(m);
 
         const yrEntries = Object.entries(m.yearly_returns || {});
         const yearHtml = yrEntries.length ? `
@@ -1382,6 +1691,7 @@ jobs:
               <span class="metric-pill" onclick="openGlossary('PER')">PER <strong>${m.per ?? '-'}</strong> <span class="help-q">?</span></span>
               <span class="metric-pill" onclick="openGlossary('PBR')">PBR <strong>${m.pbr ?? '-'}</strong> <span class="help-q">?</span></span>
               <span class="metric-pill" onclick="openGlossary('ROE')">ROE <strong>${m.roe_pct ?? '-'}%</strong> <span class="help-q">?</span></span>
+              <span class="metric-pill" onclick="openGlossary('FIN')">영익률 <strong>${m.op_margin_pct != null ? m.op_margin_pct + '%' : '-'}</strong> <span class="help-q">?</span></span>
               <span class="metric-pill" onclick="openGlossary('RSI')">RSI <strong>${m.rsi14 ?? '-'}</strong> <span class="help-q">?</span></span>
               <span class="metric-pill" onclick="openGlossary('MDD')">고점대비 <strong class="down">${m.mdd_10y_pct ?? '-'}%</strong> <span class="help-q">?</span></span>
             </div>
@@ -1404,6 +1714,7 @@ jobs:
               ${s.cycle_comment ? `<div style="font-size:0.78rem; color:#d0d7de; margin-top:6px;"><strong>🤖 AI 파동 해석:</strong> ${s.cycle_comment}</div>` : ''}
             </div>
 
+            ${finHtml}
             ${patternHtml}
             ${supplyHtml}
             ${vpHtml}
@@ -1415,12 +1726,18 @@ jobs:
             </div>
 
             <div class="track-box">
-              <div class="track-head"><span>🏛️ Track A. 거장 기준</span><span>${ta.score ?? '-'}점 · ${ta.verdict || '-'}</span></div>
+              <div class="track-head">
+                <span>🏛️ Track A. 거장 기준 <span class="help-q" onclick="openGlossary('SCORE')">?</span></span>
+                <span>${ta.score ?? '-'}점 · <span class="badge ${badgeClass(ta.verdict)}">${ta.verdict || '-'}</span></span>
+              </div>
               <div class="track-comment">${ta.comment || ''}</div>
             </div>
 
             <div class="track-box track-b">
-              <div class="track-head"><span>🧠 Track B. 순수 AI</span><span>${tb.score ?? '-'}점 · ${tb.verdict || '-'}</span></div>
+              <div class="track-head">
+                <span>🧠 Track B. 순수 AI <span class="help-q" onclick="openGlossary('SCORE')">?</span></span>
+                <span>${tb.score ?? '-'}점 · <span class="badge ${badgeClass(tb.verdict)}">${tb.verdict || '-'}</span></span>
+              </div>
               <div class="track-comment">${tb.comment || ''}</div>
             </div>
 
@@ -1520,7 +1837,7 @@ jobs:
         const putRes = await fetch(apiUrl, {
           method: 'PUT',
           headers: { 'Authorization': `Bearer ${token}`, 'Accept': 'application/vnd.github+json', 'Content-Type': 'application/json' },
-          body: JSON.stringify({ message: 'Update watchlist & sectors from mobile dashboard', content: btoa(bin), sha })
+          body: JSON.stringify({ message: 'Update watchlist & sectors from mobile app', content: btoa(bin), sha })
         });
         if (!putRes.ok) { const err = await putRes.json().catch(() => ({})); showToast(`저장 실패: ${err.message || putRes.status}`, true); return; }
         closeWatchlistModal();
@@ -1539,7 +1856,7 @@ jobs:
       const patText = (s.detected_patterns || []).map(p => `- [${p.type}] ${p.name}: ${p.detail}`).join('\n') || '- 없음';
       const text = `[Gemini Pro 최종 매수 검증 요청]
 ■ 종목: ${s.name} (${s.ticker}) | 섹터: ${s.sector || '-'} | 기준일: ${globalData.updated_at}
-■ 현재가: ${fmtNum(m.price)}원 (${m.change_pct}%, 전일종가 ${fmtNum(m.prev_close)}원) | PER ${m.per ?? '-'} / PBR ${m.pbr ?? '-'} / ROE ${m.roe_pct ?? '-'}% / RSI ${m.rsi14 ?? '-'}
+■ 현재가: ${fmtNum(m.price)}원 (${m.change_pct}%, 전일종가 ${fmtNum(m.prev_close)}원) | PER ${m.per ?? '-'} / PBR ${m.pbr ?? '-'} / ROE ${m.roe_pct ?? '-'}% / 영익률 ${m.op_margin_pct ?? '-'}% / 부채비율 ${m.debt_ratio_pct ?? '-'}% / RSI ${m.rsi14 ?? '-'}
 ■ ${m.period_years || 10}년 장기 사이클: ${s.cycle_stage || m.cycle_stage_auto || '-'} | 위치 ${m.pos_10y_pct ?? '-'}% (고점대비 ${m.mdd_10y_pct ?? '-'}%)
 ■ 수급: ${sup.summary || '-'}
 ■ 매물대: 지지(${vp.support_zone || '-'}) / 저항(${vp.resistance_zone || '-'})
@@ -1574,8 +1891,9 @@ jobs:
       const token = localStorage.getItem('ghToken');
       const mode = localStorage.getItem('runMode') || 'post_market';
       if (!owner || !repo || !token) { openSettings(); showToast('먼저 GitHub 설정을 입력하세요.', true); return; }
-      if (!skipConfirm && !confirm('전체 종목을 분할 AI 분석할까요? (약 2~3분 소요, 완료 시 자동 갱신)')) return;
+      if (!skipConfirm && !confirm('전체 종목을 분할 AI 분석하고 리포트를 발행할까요? (완료 시 자동 새로고침)')) return;
       try {
+        const startedAt = Date.now();
         const res = await fetch(
           `https://api.github.com/repos/${owner}/${repo}/actions/workflows/stock_bot.yml/dispatches`,
           {
@@ -1584,12 +1902,19 @@ jobs:
             body: JSON.stringify({ ref: 'main', inputs: { run_mode: mode } })
           }
         );
-        if (res.status === 204) { showToast('분할 분석 시작됨! 완료되면 자동으로 화면이 갱신됩니다.'); startPollingRun(); }
+        if (res.status === 204) {
+          activeRunId = null;
+          showToast('분석 시작됨! 끝나면 자동으로 새로고침됩니다.');
+          startPollingRun(startedAt);
+        }
         else { const err = await res.json().catch(() => ({})); showToast(`실행 실패: ${err.message || res.status}`, true); }
       } catch (e) { showToast('네트워크 오류가 발생했습니다.', true); }
     }
 
-    loadAll(false);
+    (async function init() {
+      await loadAll(false);
+      await checkOngoingWorkflowOnLoad();
+    })();
   </script>
 </body>
 </html>

@@ -3,6 +3,7 @@ import re
 import time
 import json
 import urllib.parse
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone, timedelta
 import requests
 import feedparser
@@ -13,6 +14,10 @@ KST = timezone(timedelta(hours=9))
 NOW_KST = datetime.now(KST)
 
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")
+KAKAO_NOTIFY = os.environ.get("KAKAO_NOTIFY", "false").strip().lower() == "true"
+KAKAO_REST_API_KEY = os.environ.get("KAKAO_REST_API_KEY", "").strip()
+KAKAO_REFRESH_TOKEN = os.environ.get("KAKAO_REFRESH_TOKEN", "").strip()
+DASHBOARD_URL = os.environ.get("DASHBOARD_URL", "https://apollo121712-del.github.io/my-stoc/").strip()
 
 MODEL_CANDIDATES_MAIN = [
     os.environ.get("GEMINI_MODEL_MAIN", "gemini-4-hydrogen"),
@@ -33,7 +38,14 @@ NAVER_HEADERS = {
     "Referer": "https://m.stock.naver.com/"
 }
 
-BATCH_SIZE = 7
+BATCH_SIZE = 8
+
+MODE_LABELS = {
+    "pre_market": "장전 브리핑",
+    "intraday_am": "장중 오전 점검",
+    "intraday_pm": "장중 오후 점검",
+    "post_market": "장마감 심층 리포트"
+}
 
 DEFAULT_NEW_SECTORS = {
     "항공우주": [
@@ -98,6 +110,19 @@ def parse_num(val):
     except Exception:
         return None
 
+def normalize_verdict(score):
+    """점수 구간과 의견을 100% 일치시킴"""
+    sc = parse_num(score)
+    if sc is None:
+        return "관망"
+    if sc >= 80:
+        return "강력 매수"
+    if sc >= 70:
+        return "매수"
+    if sc >= 55:
+        return "관망"
+    return "주의"
+
 def get_macro_data():
     symbols = {
         "KOSPI": "^KS11",
@@ -107,7 +132,7 @@ def get_macro_data():
         "USD_KRW": "KRW=X"
     }
     macro = {}
-    for label, sym in symbols.items():
+    def _fetch_one(label, sym):
         try:
             hist = yf.Ticker(sym).history(period="1y")
             if len(hist) >= 2:
@@ -117,14 +142,19 @@ def get_macro_data():
                 high_1y = float(hist["Close"].max())
                 low_1y = float(hist["Close"].min())
                 pos_1y = round(((curr - low_1y) / max(high_1y - low_1y, 1e-9)) * 100, 1)
-                macro[label] = {
+                return label, {
                     "price": round(curr, 2),
                     "prev_close": round(prev, 2),
                     "change_pct": round(chg, 2),
                     "pos_52w_pct": pos_1y
                 }
         except Exception as e:
-            macro[label] = {"error": str(e)}
+            return label, {"error": str(e)}
+        return label, {"error": "no data"}
+
+    with ThreadPoolExecutor(max_workers=5) as ex:
+        for label, res in [f.result() for f in [ex.submit(_fetch_one, k, v) for k, v in symbols.items()]]:
+            macro[label] = res
     return macro
 
 def fetch_naver_realtime_price(krx_code):
@@ -132,7 +162,7 @@ def fetch_naver_realtime_price(krx_code):
         return None
     try:
         url = f"https://m.stock.naver.com/api/stock/{krx_code}/basic"
-        resp = requests.get(url, headers=NAVER_HEADERS, timeout=10)
+        resp = requests.get(url, headers=NAVER_HEADERS, timeout=8)
         if resp.status_code != 200:
             return None
         d = resp.json()
@@ -155,6 +185,8 @@ def fetch_naver_realtime_price(krx_code):
 def fetch_naver_fundamentals(krx_code):
     result = {
         "per": None, "pbr": None, "roe_pct": None,
+        "op_margin_pct": None, "debt_ratio_pct": None, "div_yield_pct": None,
+        "rev_yoy_pct": None, "op_yoy_pct": None,
         "foreign_ratio_pct": None, "major_shareholder_pct": None,
         "financial_trend": []
     }
@@ -162,7 +194,7 @@ def fetch_naver_fundamentals(krx_code):
         return result
     try:
         url = f"https://m.stock.naver.com/api/stock/{krx_code}/integration"
-        resp = requests.get(url, headers=NAVER_HEADERS, timeout=12)
+        resp = requests.get(url, headers=NAVER_HEADERS, timeout=10)
         if resp.status_code == 200:
             data = resp.json()
             for info in data.get("totalInfos", []):
@@ -175,6 +207,8 @@ def fetch_naver_fundamentals(krx_code):
                     result["per"] = round(val, 2)
                 elif code == "pbr" or key == "PBR":
                     result["pbr"] = round(val, 2)
+                elif code == "dividendYieldRatio" or "배당수익률" in key:
+                    result["div_yield_pct"] = round(val, 2)
                 elif code == "foreignRate" or "외인소진율" in key or "외국인" in key:
                     result["foreign_ratio_pct"] = round(val, 2)
             holders = data.get("majorShareholders") or data.get("shareholders") or []
@@ -186,7 +220,7 @@ def fetch_naver_fundamentals(krx_code):
         pass
     try:
         url = f"https://m.stock.naver.com/api/stock/{krx_code}/finance/annual"
-        resp = requests.get(url, headers=NAVER_HEADERS, timeout=12)
+        resp = requests.get(url, headers=NAVER_HEADERS, timeout=10)
         if resp.status_code == 200:
             fin = resp.json().get("financeInfo", {})
             cols = fin.get("trTitleList", [])
@@ -205,19 +239,52 @@ def fetch_naver_fundamentals(krx_code):
             for c_key, c_title in col_keys:
                 rev = get_row_val(["매출액", "영업수익"], c_key)
                 op = get_row_val(["영업이익"], c_key)
+                ni = get_row_val(["당기순이익"], c_key)
+                opm = get_row_val(["영업이익률"], c_key)
+                if opm is None and rev and op is not None and rev != 0:
+                    opm = round((op / rev) * 100, 1)
                 roe = get_row_val(["ROE"], c_key)
+                debt = get_row_val(["부채비율"], c_key)
+                div_y = get_row_val(["시가배당률", "배당수익률"], c_key)
                 per = get_row_val(["PER"], c_key)
                 pbr = get_row_val(["PBR"], c_key)
-                if any(v is not None for v in (rev, op, roe, per, pbr)):
-                    trend.append({"period": c_title, "revenue": rev, "op_profit": op, "roe": roe, "per": per, "pbr": pbr})
+                if any(v is not None for v in (rev, op, ni, roe, per, pbr)):
+                    trend.append({
+                        "period": c_title,
+                        "revenue": round(rev, 0) if rev is not None else None,
+                        "op_profit": round(op, 0) if op is not None else None,
+                        "net_income": round(ni, 0) if ni is not None else None,
+                        "op_margin": round(opm, 1) if opm is not None else None,
+                        "roe": round(roe, 1) if roe is not None else None,
+                        "debt_ratio": round(debt, 1) if debt is not None else None,
+                        "div_yield": round(div_y, 2) if div_y is not None else None,
+                        "per": round(per, 2) if per is not None else None,
+                        "pbr": round(pbr, 2) if pbr is not None else None
+                    })
             result["financial_trend"] = trend
+
+            # 최신 유효값 채우기
             for item in reversed(trend):
                 if result["roe_pct"] is None and item.get("roe") is not None:
-                    result["roe_pct"] = round(item["roe"], 1)
+                    result["roe_pct"] = item["roe"]
+                if result["op_margin_pct"] is None and item.get("op_margin") is not None:
+                    result["op_margin_pct"] = item["op_margin"]
+                if result["debt_ratio_pct"] is None and item.get("debt_ratio") is not None:
+                    result["debt_ratio_pct"] = item["debt_ratio"]
+                if result["div_yield_pct"] is None and item.get("div_yield") is not None:
+                    result["div_yield_pct"] = item["div_yield"]
                 if result["pbr"] is None and item.get("pbr") is not None:
-                    result["pbr"] = round(item["pbr"], 2)
+                    result["pbr"] = item["pbr"]
                 if result["per"] is None and item.get("per") is not None:
-                    result["per"] = round(item["per"], 2)
+                    result["per"] = item["per"]
+
+            # 최근 2개 유효 연도 기준 YoY 증감률 계산
+            revs = [x["revenue"] for x in trend if x.get("revenue") is not None]
+            if len(revs) >= 2 and revs[-2] > 0:
+                result["rev_yoy_pct"] = round(((revs[-1] - revs[-2]) / abs(revs[-2])) * 100, 1)
+            ops = [x["op_profit"] for x in trend if x.get("op_profit") is not None]
+            if len(ops) >= 2 and ops[-2] != 0:
+                result["op_yoy_pct"] = round(((ops[-1] - ops[-2]) / abs(ops[-2])) * 100, 1)
     except Exception:
         pass
     return result
@@ -235,7 +302,7 @@ def fetch_naver_investor_trend(krx_code, curr_price):
         return empty
     try:
         url = f"https://m.stock.naver.com/api/stock/{krx_code}/trend?pageSize=60&page=1"
-        resp = requests.get(url, headers=NAVER_HEADERS, timeout=12)
+        resp = requests.get(url, headers=NAVER_HEADERS, timeout=10)
         if resp.status_code != 200:
             return empty
         rows = resp.json()
@@ -355,15 +422,16 @@ def build_chart_series(hist_df, daily_supply_map, days=60):
     }
 
 def build_long_cycle_series(hist_df, curr_price):
-    """최근 10년(최대 120개월) 월봉 주가 파동 + 12개월/36개월 장기 추세선 + 주요 고점/저점 변곡점"""
     close = hist_df["Close"].dropna()
     if len(close) < 10:
         return None
-    monthly = close.resample("ME").last().dropna() if hasattr(pd.Series.resample, "__call__") else close.resample("M").last().dropna()
+    try:
+        monthly = close.resample("ME").last().dropna()
+    except Exception:
+        monthly = close.resample("M").last().dropna()
     if len(monthly) < 4:
         return None
 
-    # 마지막 월봉 종가를 최신 현재가로 동기화
     monthly = monthly.copy()
     monthly.iloc[-1] = float(curr_price)
 
@@ -378,7 +446,6 @@ def build_long_cycle_series(hist_df, curr_price):
     max_idx = int(pd.Series(closes).idxmax())
     min_idx = int(pd.Series(closes).idxmin())
 
-    # 36개월선 대비 이격률 및 최근 6개월 기울기(파동 방향)
     last_ma36 = ma36s[-1]
     ma36_diff_pct = round(((closes[-1] - last_ma36) / max(last_ma36, 1e-9)) * 100, 1) if last_ma36 else None
     slope_6m_pct = None
@@ -386,16 +453,10 @@ def build_long_cycle_series(hist_df, curr_price):
         slope_6m_pct = round(((closes[-1] - closes[-7]) / closes[-7]) * 100, 1)
 
     return {
-        "dates": dates,
-        "close": closes,
-        "ma12": ma12s,
-        "ma36": ma36s,
-        "max_idx": max_idx,
-        "min_idx": min_idx,
-        "max_date": dates[max_idx],
-        "min_date": dates[min_idx],
-        "ma36_diff_pct": ma36_diff_pct,
-        "slope_6m_pct": slope_6m_pct
+        "dates": dates, "close": closes, "ma12": ma12s, "ma36": ma36s,
+        "max_idx": max_idx, "min_idx": min_idx,
+        "max_date": dates[max_idx], "min_date": dates[min_idx],
+        "ma36_diff_pct": ma36_diff_pct, "slope_6m_pct": slope_6m_pct
     }
 
 def calc_volume_profile(hist_df, curr_price, bins=8):
@@ -568,29 +629,31 @@ def collect_stock_metrics(item):
         chart_60d = build_chart_series(hist, daily_supply_map, days=60)
         chart_10y = build_long_cycle_series(hist, curr)
 
-        info = {}
-        try:
-            info = t.info or {}
-        except Exception:
-            pass
-
         per = naver_fin["per"]
-        if per is None:
-            yf_per = info.get("trailingPE") or info.get("forwardPE")
-            per = round(yf_per, 2) if isinstance(yf_per, (int, float)) else None
         pbr = naver_fin["pbr"]
-        if pbr is None:
-            yf_pbr = info.get("priceToBook")
-            if isinstance(yf_pbr, (int, float)) and yf_pbr > 0:
-                pbr = round(yf_pbr, 2)
-            else:
-                bv = info.get("bookValue")
-                if isinstance(bv, (int, float)) and bv > 0:
-                    pbr = round(curr / bv, 2)
         roe_pct = naver_fin["roe_pct"]
-        if roe_pct is None:
-            yf_roe = info.get("returnOnEquity")
-            roe_pct = round(yf_roe * 100, 1) if isinstance(yf_roe, (int, float)) else None
+
+        # 속도 최적화: 네이버에서 핵심 지표가 모두 수집된 경우 느린 t.info 호출 생략
+        if per is None or pbr is None or roe_pct is None:
+            info = {}
+            try:
+                info = t.info or {}
+            except Exception:
+                pass
+            if per is None:
+                yf_per = info.get("trailingPE") or info.get("forwardPE")
+                per = round(yf_per, 2) if isinstance(yf_per, (int, float)) else None
+            if pbr is None:
+                yf_pbr = info.get("priceToBook")
+                if isinstance(yf_pbr, (int, float)) and yf_pbr > 0:
+                    pbr = round(yf_pbr, 2)
+                else:
+                    bv = info.get("bookValue")
+                    if isinstance(bv, (int, float)) and bv > 0:
+                        pbr = round(curr / bv, 2)
+            if roe_pct is None:
+                yf_roe = info.get("returnOnEquity")
+                roe_pct = round(yf_roe * 100, 1) if isinstance(yf_roe, (int, float)) else None
 
         metrics = {
             "name": item["name"], "ticker": ticker, "sector": item.get("sector", ""),
@@ -605,6 +668,11 @@ def collect_stock_metrics(item):
             "high_10y": round(high_10y, 0), "low_10y": round(low_10y, 0),
             "yearly_returns": yearly_returns, "rsi14": rsi, "vol_ratio": vol_ratio,
             "per": per, "pbr": pbr, "roe_pct": roe_pct,
+            "op_margin_pct": naver_fin.get("op_margin_pct"),
+            "debt_ratio_pct": naver_fin.get("debt_ratio_pct"),
+            "div_yield_pct": naver_fin.get("div_yield_pct"),
+            "rev_yoy_pct": naver_fin.get("rev_yoy_pct"),
+            "op_yoy_pct": naver_fin.get("op_yoy_pct"),
             "foreign_ratio_pct": supply_full.get("foreign_ratio_pct") or naver_fin.get("foreign_ratio_pct"),
             "major_shareholder_pct": naver_fin.get("major_shareholder_pct"),
             "financial_trend": naver_fin.get("financial_trend", []),
@@ -635,7 +703,7 @@ def safe_parse_json(raw_text):
 def discover_available_models():
     try:
         url = f"https://generativelanguage.googleapis.com/v1beta/models?key={GEMINI_API_KEY}"
-        resp = requests.get(url, timeout=30)
+        resp = requests.get(url, timeout=20)
         if resp.status_code != 200:
             return []
         usable = []
@@ -666,12 +734,12 @@ def call_gemini(prompt, candidate_models):
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={GEMINI_API_KEY}"
         for attempt in range(1, 3):
             try:
-                resp = requests.post(url, json=payload, timeout=180)
+                resp = requests.post(url, json=payload, timeout=120)
             except Exception as e:
                 last_error = str(e)
                 break
             if resp.status_code == 429:
-                time.sleep(8)
+                time.sleep(5)
                 continue
             if resp.status_code != 200:
                 last_error = f"HTTP {resp.status_code}: {resp.text[:300]}"
@@ -706,6 +774,9 @@ def compact_metrics_for_prompt(metrics_list):
             "ma200": m["ma200"], "w_ma120": m["w_ma120"], "trend": m["trend"],
             "cycle_stage_auto": m["cycle_stage_auto"], "rsi14": m["rsi14"], "vol_ratio": m["vol_ratio"],
             "per": m["per"], "pbr": m["pbr"], "roe_pct": m["roe_pct"],
+            "op_margin_pct": m.get("op_margin_pct"), "debt_ratio_pct": m.get("debt_ratio_pct"),
+            "div_yield_pct": m.get("div_yield_pct"), "rev_yoy_pct": m.get("rev_yoy_pct"),
+            "op_yoy_pct": m.get("op_yoy_pct"),
             "foreign_ratio_pct": m["foreign_ratio_pct"], "financial_trend": m["financial_trend"],
             "supply_summary": sup.get("summary"), "foreign_5d_eok": sup.get("foreign_5d_eok"),
             "inst_5d_eok": sup.get("inst_5d_eok"), "foreign_20d_eok": sup.get("foreign_20d_eok"),
@@ -727,6 +798,11 @@ def build_batch_stock_prompt(mode, macro, batch_compact):
 3. risk_article_url은 반드시 해당 종목의 news 배열에 실제 존재하는 link만 그대로 복사하세요. 없으면 "".
 4. is_my_stock은 각 종목 데이터에 전달된 is_my_stock(true/false) 값을 그대로 유지하세요.
 5. cycle_comment는 10년(전체) 파동 궤적(고점/저점 시점, 36개월 장기추세선 대비 위치, 최근 6개월 파동 방향)과 현재 국면에서의 구체적 매매 전략을 2문장으로 작성하세요.
+6. [필수 점수·의견 통일 기준표] Track A(거장 기준: 실적·매출·영업이익·ROE·밸류에이션)와 Track B(순수 AI: 수급·차트·모멘텀·매물대) 모두 아래 점수 구간에 따라 verdict를 정확히 일치시키세요:
+   - 80~100점: '강력 매수'
+   - 70~79점: '매수'
+   - 55~69점: '관망'
+   - 0~54점: '주의'
 
 [실행 시점]: {NOW_KST.strftime('%Y-%m-%d %H:%M KST')} / 모드: {mode}
 [거시 참고]: {json.dumps(macro, ensure_ascii=False)}
@@ -746,8 +822,8 @@ def build_batch_stock_prompt(mode, macro, batch_compact):
         {{"type": "매수 / 주의 / 관망 중 택1", "name": "구체적 패턴명", "detail": "수치적 근거 1문장"}}
       ],
       "supply_forecast": {{"direction": "상승 우세 / 횡보·탐색 / 하락 압력 중 택1", "comment": "수급 기반 방향 예측 1~2문장"}},
-      "track_a_masters": {{"score": 0, "verdict": "매수 / 관망 / 주의", "comment": "거장 관점 요약 1~2문장"}},
-      "track_b_pure_ai": {{"score": 0, "verdict": "매수 / 관망 / 주의", "comment": "순수 AI 종합 의견 1~2문장"}},
+      "track_a_masters": {{"score": 0, "verdict": "강력 매수 / 매수 / 관망 / 주의", "comment": "거장 관점(매출·영업이익·ROE·PER/PBR) 요약 1~2문장"}},
+      "track_b_pure_ai": {{"score": 0, "verdict": "강력 매수 / 매수 / 관망 / 주의", "comment": "순수 AI 종합 의견(수급·차트·모멘텀) 1~2문장"}},
       "targets": {{"target_1_conservative": 0, "target_2_optimistic": 0, "stop_loss_review": 0}},
       "outlook": "향후 1~3개월 주가 흐름 시나리오 1~2문장",
       "risk": "핵심 리스크 1문장",
@@ -792,6 +868,188 @@ def build_summary_prompt(mode, macro, selected_sectors, stock_summaries):
 }}
 """
 
+def publish_report(output):
+    """시간대별 마크다운 리포트 발행 및 reports/index.json 갱신"""
+    os.makedirs("reports", exist_ok=True)
+    mode = output.get("mode", "post_market")
+    mode_label = MODE_LABELS.get(mode, mode)
+    ts_file = NOW_KST.strftime("%Y-%m-%d_%H%M")
+    filename = f"{ts_file}_{mode}.md"
+    filepath = os.path.join("reports", filename)
+
+    a = output.get("analysis", {})
+    ms = a.get("market_summary", {})
+    raw = output.get("raw_metrics", {})
+    macro = output.get("macro", {})
+    top_picks = a.get("top_picks", [])
+    stocks = a.get("stock_analyses", [])
+    sectors = a.get("sector_analyses", [])
+
+    def fmt_n(v):
+        if v is None:
+            return "-"
+        try:
+            return f"{int(round(float(v))):,}"
+        except Exception:
+            return str(v)
+
+    lines = [
+        f"# 📊 AI 투트랙 주식 리포트 — {mode_label}",
+        f"- **발행 시각:** {output.get('updated_at', '-')}",
+        f"- **시장 모드:** {ms.get('market_mode', '-')}",
+        "",
+        "## 1. 거시 지표 & 시황 브리핑",
+        "| 지표 | 현재가 | 등락률 |",
+        "| :--- | ---: | ---: |"
+    ]
+    for k, v in macro.items():
+        if isinstance(v, dict) and not v.get("error"):
+            chg = v.get("change_pct", 0)
+            sign = "+" if chg > 0 else ""
+            lines.append(f"| {k} | {v.get('price', '-'):,} | {sign}{chg}% |")
+    lines += [
+        "",
+        f"**코스피 전망:** {ms.get('kospi_outlook', '-')}",
+        f"**장기 사이클 진단:** {ms.get('cycle_diagnosis', '-')}",
+        "",
+        "## 2. 전체 통합 추천 TOP",
+    ]
+    for idx, p in enumerate(top_picks, 1):
+        curr = (raw.get(p.get("ticker", ""), {}) or {}).get("price") or p.get("current_price")
+        lines.append(f"{idx}. **{p.get('name')}** ({p.get('ticker')}) · `{p.get('consensus')}` | 현재가 {fmt_n(curr)}원 → 1차 {fmt_n(p.get('target_1'))}원 / 손절 {fmt_n(p.get('stop_loss'))}원")
+        lines.append(f"   - {p.get('reason', '')}")
+
+    lines += [
+        "",
+        "## 3. 전 종목 요약표",
+        "| 종목명 | 구분 | 현재가 | 등락률 | 5단계 국면 | Track A(거장) | Track B(AI) | 1차 목표 | 손절가 |",
+        "| :--- | :---: | ---: | ---: | :--- | :---: | :---: | ---: | ---: |"
+    ]
+    for s in stocks:
+        m = raw.get(s.get("ticker", ""), {})
+        ta = s.get("track_a_masters", {})
+        tb = s.get("track_b_pure_ai", {})
+        tg = s.get("targets", {})
+        chg = m.get("change_pct")
+        chg_str = f"{'+' if chg and chg > 0 else ''}{chg}%" if chg is not None else "-"
+        mine_str = "⭐관심" if s.get("is_my_stock") else s.get("sector", "-")
+        lines.append(
+            f"| {s.get('name')} | {mine_str} | {fmt_n(m.get('price'))}원 | {chg_str} | {s.get('cycle_stage', '-')} | "
+            f"{ta.get('score', '-')}({ta.get('verdict', '-')}) | {tb.get('score', '-')}({tb.get('verdict', '-')}) | "
+            f"{fmt_n(tg.get('target_1_conservative'))}원 | {fmt_n(tg.get('stop_loss_review'))}원 |"
+        )
+
+    if sectors:
+        lines += ["", "## 4. 관심 섹터별 요약"]
+        for sec in sectors:
+            lines.append(f"- **{sec.get('sector')} ({sec.get('cycle_stage', '-')})**: {sec.get('outlook', '')} *(모멘텀: {sec.get('key_catalyst', '-')})*")
+
+    lines += ["", "## 5. 종목별 주요 실적·수급·리스크"]
+    for s in stocks:
+        m = raw.get(s.get("ticker", ""), {})
+        sup = m.get("supply", {})
+        ft = m.get("financial_trend", [])
+        latest_f = ft[-1] if ft else {}
+        rev_s = f"{fmt_n(latest_f.get('revenue'))}억" if latest_f.get("revenue") is not None else "-"
+        op_s = f"{fmt_n(latest_f.get('op_profit'))}억" if latest_f.get("op_profit") is not None else "-"
+        opm_s = f"{m.get('op_margin_pct')}%" if m.get("op_margin_pct") is not None else "-"
+        lines.append(f"### {s.get('name')} ({s.get('ticker')}) — {s.get('consensus')}")
+        lines.append(f"- **실적({latest_f.get('period', '최근')}):** 매출 {rev_s} / 영업이익 {op_s} (영업이익률 {opm_s}) · ROE {m.get('roe_pct', '-')}% · 부채비율 {m.get('debt_ratio_pct', '-')}%")
+        lines.append(f"- **수급:** {sup.get('summary', '-')}")
+        lines.append(f"- **전망:** {s.get('outlook', '-')}")
+        risk_url = s.get("risk_article_url", "")
+        risk_line = f"- **리스크:** {s.get('risk', '-')}"
+        if risk_url:
+            risk_line += f" ([관련 기사]({risk_url}))"
+        lines.append(risk_line)
+        lines.append("")
+
+    md_content = "\n".join(lines)
+    with open(filepath, "w", encoding="utf-8") as f:
+        f.write(md_content)
+
+    # reports/index.json 업데이트 (최신 30건 유지)
+    idx_path = os.path.join("reports", "index.json")
+    history = []
+    if os.path.exists(idx_path):
+        try:
+            with open(idx_path, "r", encoding="utf-8") as f:
+                history = json.load(f)
+        except Exception:
+            history = []
+
+    entry = {
+        "id": f"{ts_file}_{mode}",
+        "filename": filename,
+        "created_at": output.get("updated_at", ""),
+        "mode": mode,
+        "mode_label": mode_label,
+        "title": f"[{NOW_KST.strftime('%m/%d %H:%M')}] {mode_label}",
+        "market_mode": ms.get("market_mode", "-"),
+        "top_picks": [p.get("name") for p in top_picks[:3] if p.get("name")],
+        "stock_count": len(stocks)
+    }
+    history = [h for h in history if h.get("filename") != filename]
+    history.insert(0, entry)
+    history = history[:30]
+    with open(idx_path, "w", encoding="utf-8") as f:
+        json.dump(history, f, ensure_ascii=False, indent=2)
+
+    return entry
+
+def send_kakao_notification(output, report_entry):
+    """카카오톡 '나에게 보내기' 알림 발송 (KAKAO_NOTIFY=true 일 때만 실행)"""
+    if not KAKAO_NOTIFY:
+        print("[Kakao] 알림 꺼짐(KAKAO_NOTIFY != true). 건너뜁니다.")
+        return
+    if not KAKAO_REST_API_KEY or not KAKAO_REFRESH_TOKEN:
+        print("[Kakao] KAKAO_REST_API_KEY 또는 KAKAO_REFRESH_TOKEN 미설정. 건너뜁니다.")
+        return
+    try:
+        token_resp = requests.post(
+            "https://kauth.kakao.com/oauth/token",
+            data={
+                "grant_type": "refresh_token",
+                "client_id": KAKAO_REST_API_KEY,
+                "refresh_token": KAKAO_REFRESH_TOKEN
+            },
+            timeout=15
+        )
+        if token_resp.status_code != 200:
+            print(f"[Kakao] 토큰 갱신 실패: {token_resp.text[:200]}")
+            return
+        access_token = token_resp.json().get("access_token")
+        if not access_token:
+            return
+
+        ms = output.get("analysis", {}).get("market_summary", {})
+        kospi = output.get("macro", {}).get("KOSPI", {})
+        kospi_str = f"{kospi.get('price', '-')} ({kospi.get('change_pct', 0):+}%)" if not kospi.get("error") else "-"
+        picks_str = ", ".join(report_entry.get("top_picks", [])) or "없음"
+
+        msg_text = (
+            f"📊 {report_entry['title']}\n"
+            f"• 시장 모드: {ms.get('market_mode', '-')}\n"
+            f"• KOSPI: {kospi_str}\n"
+            f"• AI 추천 TOP: {picks_str}\n"
+            f"• 분석 종목: {report_entry.get('stock_count', 0)}개 완료"
+        )
+        template_obj = {
+            "object_type": "text",
+            "text": msg_text[:200],
+            "link": {"web_url": DASHBOARD_URL, "mobile_web_url": DASHBOARD_URL},
+            "button_title": "전체 리포트 보기"
+        }
+        send_resp = requests.post(
+            "https://kapi.kakao.com/v2/api/talk/memo/default/send",
+            headers={"Authorization": f"Bearer {access_token}"},
+            data={"template_object": json.dumps(template_obj, ensure_ascii=False)},
+            timeout=15
+        )
+        print(f"[Kakao] 발송 결과: HTTP {send_resp.status_code}")
+    except Exception as e:
+        print(f"[Kakao] 알림 발송 중 예외(무시하고 계속 진행): {e}")
+
 def main():
     mode = detect_mode()
     candidates = MODEL_CANDIDATES_MAIN if mode in ("pre_market", "post_market") else MODEL_CANDIDATES_LITE
@@ -821,7 +1079,17 @@ def main():
 
     target_list = list(target_map.values())
     macro = get_macro_data()
-    all_metrics = [m for m in (collect_stock_metrics(s) for s in target_list) if m]
+
+    # 속도 최적화: 종목별 데이터 병렬 수집 (최대 5스레드)
+    metrics_by_tk = {}
+    with ThreadPoolExecutor(max_workers=5) as ex:
+        fut_map = {ex.submit(collect_stock_metrics, s): s["ticker"] for s in target_list}
+        for fut in as_completed(fut_map):
+            res_m = fut.result()
+            if res_m:
+                metrics_by_tk[res_m["ticker"]] = res_m
+
+    all_metrics = [metrics_by_tk[s["ticker"]] for s in target_list if s["ticker"] in metrics_by_tk]
 
     all_stock_analyses = []
     used_model = ""
@@ -832,13 +1100,20 @@ def main():
         used_model = model_name
         all_stock_analyses.extend(res.get("stock_analyses", []))
         if b_idx < total_batches - 1:
-            time.sleep(3)
+            time.sleep(1.5)
 
+    # is_my_stock 강제 동기화 + Track A/B 점수-의견 기준표 강제 일치
     raw_by_tk = {m["ticker"]: m for m in all_metrics}
     for sa in all_stock_analyses:
         tk = sa.get("ticker", "")
         if tk in raw_by_tk:
             sa["is_my_stock"] = bool(raw_by_tk[tk].get("is_my_stock", False))
+        ta = sa.get("track_a_masters")
+        if isinstance(ta, dict) and ta.get("score") is not None:
+            ta["verdict"] = normalize_verdict(ta["score"])
+        tb = sa.get("track_b_pure_ai")
+        if isinstance(tb, dict) and tb.get("score") is not None:
+            tb["verdict"] = normalize_verdict(tb["score"])
 
     summaries_for_step2 = []
     for sa in all_stock_analyses:
@@ -853,12 +1128,13 @@ def main():
             "targets": sa.get("targets"), "outlook": sa.get("outlook")
         })
 
-    time.sleep(3)
+    time.sleep(1.5)
     summary_res, used_model = call_gemini(build_summary_prompt(mode, macro, selected_sectors, summaries_for_step2), candidates)
 
     output = {
         "updated_at": NOW_KST.strftime("%Y-%m-%d %H:%M KST"),
-        "mode": mode, "model_used": used_model, "selected_sectors": selected_sectors,
+        "mode": mode, "mode_label": MODE_LABELS.get(mode, mode),
+        "model_used": used_model, "selected_sectors": selected_sectors,
         "macro": macro, "raw_metrics": raw_by_tk,
         "analysis": {
             "market_summary": summary_res.get("market_summary", {}),
@@ -869,6 +1145,9 @@ def main():
     }
     with open("data.json", "w", encoding="utf-8") as f:
         json.dump(output, f, ensure_ascii=False, indent=2)
+
+    report_entry = publish_report(output)
+    send_kakao_notification(output, report_entry)
 
 if __name__ == "__main__":
     main()

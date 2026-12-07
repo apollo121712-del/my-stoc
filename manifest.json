@@ -1,0 +1,19 @@
+{
+  "name": "AI 투트랙 주식 분석기",
+  "short_name": "AI 주식분석",
+  "description": "10년 파동·실적·수급·매물대 투트랙 AI 주식 분석 대시보드",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0d1117",
+  "theme_color": "#0d1117",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
