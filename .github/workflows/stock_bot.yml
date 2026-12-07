@@ -2,10 +2,10 @@ name: AI Stock Analyzer Bot
 
 on:
   schedule:
-    - cron: '0 22 * * 0-4'   # 평일 07:00 KST (장전 2시간 전)
-    - cron: '0 1 * * 1-5'    # 평일 10:00 KST (장 시작 1시간 후)
-    - cron: '0 4 * * 1-5'    # 평일 13:00 KST (장 시작 4시간 후)
-    - cron: '0 7 * * 1-5'    # 평일 16:00 KST (장 마감 30분 후)
+    - cron: '0 22 * * 0-4'  # 평일 07:00 KST (장전)
+    - cron: '0 1 * * 1-5'  # 평일 10:00 KST (장중오전)
+    - cron: '0 4 * * 1-5'  # 평일 13:00 KST (장중오후)
+    - cron: '0 7 * * 1-5'  # 평일 16:00 KST (장마감)
   workflow_dispatch:
     inputs:
       run_mode:
