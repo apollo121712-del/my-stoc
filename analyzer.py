@@ -1,5 +1,6 @@
 import os
 import re
+import time
 import json
 import urllib.parse
 from datetime import datetime, timezone, timedelta
@@ -31,6 +32,41 @@ MODEL_CANDIDATES_LITE = [
 NAVER_HEADERS = {
     "User-Agent": "Mozilla/5.0 (Linux; Android 13; SM-S918N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36",
     "Referer": "https://m.stock.naver.com/"
+}
+
+BATCH_SIZE = 7  # 분할 분석 배치 크기 (종목 수 제한 해제)
+
+DEFAULT_NEW_SECTORS = {
+    "항공우주": [
+        {"name": "한국항공우주", "ticker": "047810.KS"},
+        {"name": "한화에어로스페이스", "ticker": "012450.KS"},
+        {"name": "인텔리안테크", "ticker": "189300.KQ"}
+    ],
+    "건설": [
+        {"name": "현대건설", "ticker": "000720.KS"},
+        {"name": "GS건설", "ticker": "006360.KS"},
+        {"name": "아이에스동서", "ticker": "010780.KS"}
+    ],
+    "철강": [
+        {"name": "POSCO홀딩스", "ticker": "005490.KS"},
+        {"name": "현대제철", "ticker": "004020.KS"},
+        {"name": "세아베스틸지주", "ticker": "001430.KS"}
+    ],
+    "석유화학": [
+        {"name": "LG화학", "ticker": "051910.KS"},
+        {"name": "롯데케미칼", "ticker": "011170.KS"},
+        {"name": "금호석유", "ticker": "011780.KS"}
+    ],
+    "통신": [
+        {"name": "SK텔레콤", "ticker": "017670.KS"},
+        {"name": "KT", "ticker": "030200.KS"},
+        {"name": "LG유플러스", "ticker": "032640.KS"}
+    ],
+    "금융": [
+        {"name": "KB금융", "ticker": "105560.KS"},
+        {"name": "신한지주", "ticker": "055550.KS"},
+        {"name": "메리츠금융지주", "ticker": "138040.KS"}
+    ]
 }
 
 def detect_mode():
@@ -86,6 +122,7 @@ def get_macro_data():
                 pos_1y = round(((curr - low_1y) / max(high_1y - low_1y, 1e-9)) * 100, 1)
                 macro[label] = {
                     "price": round(curr, 2),
+                    "prev_close": round(prev, 2),
                     "change_pct": round(chg, 2),
                     "pos_52w_pct": pos_1y
                 }
@@ -93,7 +130,35 @@ def get_macro_data():
             macro[label] = {"error": str(e)}
     return macro
 
-# ===== 3. 네이버 증권 데이터 수집 (PBR/PER/ROE, 4년 재무, 외국인 보유율, 투자자 수급) =====
+# ===== 3. 네이버 증권 실시간 시세 · 재무 · 수급 수집 =====
+def fetch_naver_realtime_price(krx_code):
+    """네이버 모바일 증권 basic API에서 실시간 현재가, 전일 종가, 등락률, 장 상태 수집"""
+    if not krx_code:
+        return None
+    try:
+        url = f"https://m.stock.naver.com/api/stock/{krx_code}/basic"
+        resp = requests.get(url, headers=NAVER_HEADERS, timeout=10)
+        if resp.status_code != 200:
+            return None
+        d = resp.json()
+        curr = parse_num(d.get("closePrice"))
+        diff = parse_num(d.get("compareToPreviousClosePrice"))
+        ratio = parse_num(d.get("fluctuationsRatio"))
+        if curr is None:
+            return None
+        prev_close = round(curr - diff, 0) if diff is not None else None
+        market_status = d.get("marketStatus", "")  # OPEN, CLOSE 등
+        traded_at = d.get("localTradedAt", "")
+        return {
+            "price": round(curr, 0),
+            "prev_close": prev_close,
+            "change_pct": round(ratio, 2) if ratio is not None else None,
+            "market_status": market_status,
+            "traded_at": traded_at
+        }
+    except Exception:
+        return None
+
 def fetch_naver_fundamentals(krx_code):
     """네이버 모바일 증권 API에서 PER, PBR, ROE, 외국인 보유율, 최근 4년 재무 추이 수집"""
     result = {
@@ -107,7 +172,6 @@ def fetch_naver_fundamentals(krx_code):
     if not krx_code:
         return result
 
-    # 3-1. integration API (PER, PBR, 외국인 소진율, 주요주주 등)
     try:
         url = f"https://m.stock.naver.com/api/stock/{krx_code}/integration"
         resp = requests.get(url, headers=NAVER_HEADERS, timeout=12)
@@ -126,7 +190,6 @@ def fetch_naver_fundamentals(krx_code):
                 elif code == "foreignRate" or "외인소진율" in key or "외국인" in key:
                     result["foreign_ratio_pct"] = round(val, 2)
 
-            # 주요 주주 비중 합산 (있는 경우)
             holders = data.get("majorShareholders") or data.get("shareholders") or []
             if isinstance(holders, list) and holders:
                 top_pct = parse_num(holders[0].get("shareRatio") or holders[0].get("ratio"))
@@ -135,7 +198,6 @@ def fetch_naver_fundamentals(krx_code):
     except Exception:
         pass
 
-    # 3-2. annual finance API (최근 4년 매출, 영업이익, ROE, PER, PBR 추이)
     try:
         url = f"https://m.stock.naver.com/api/stock/{krx_code}/finance/annual"
         resp = requests.get(url, headers=NAVER_HEADERS, timeout=12)
@@ -144,12 +206,10 @@ def fetch_naver_fundamentals(krx_code):
             cols = fin.get("trTitleList", [])
             rows = fin.get("rowList", [])
 
-            # 최근 4개 연도 키 추출 (추정치 포함)
             col_keys = [(c.get("key"), c.get("title", "")) for c in cols[-4:]]
             row_map = {}
             for r in rows:
-                title = r.get("title", "")
-                row_map[title] = r.get("columns", {})
+                row_map[r.get("title", "")] = r.get("columns", {})
 
             def get_row_val(title_keywords, col_key):
                 for t, cols_dict in row_map.items():
@@ -176,7 +236,6 @@ def fetch_naver_fundamentals(krx_code):
                     })
             result["financial_trend"] = trend
 
-            # 최신 유효 ROE / PBR / PER 보완
             for item in reversed(trend):
                 if result["roe_pct"] is None and item.get("roe") is not None:
                     result["roe_pct"] = round(item["roe"], 1)
@@ -190,15 +249,16 @@ def fetch_naver_fundamentals(krx_code):
     return result
 
 def fetch_naver_investor_trend(krx_code, curr_price):
-    """네이버 모바일 증권 투자자별 매매동향 (최근 5/20/60일 외국인·기관·개인 수급)"""
+    """네이버 모바일 증권 투자자별 매매동향 (최근 5/20/60일 수급 + 일별 시계열 차트용 데이터)"""
     empty = {
-        "foreign_5d": None, "inst_5d": None, "indiv_5d": None,
-        "foreign_20d": None, "inst_20d": None, "indiv_20d": None,
-        "foreign_60d": None, "inst_60d": None, "indiv_60d": None,
+        "foreign_5d_eok": None, "inst_5d_eok": None, "indiv_5d_eok": None,
+        "foreign_20d_eok": None, "inst_20d_eok": None, "indiv_20d_eok": None,
+        "foreign_60d_eok": None, "inst_60d_eok": None, "indiv_60d_eok": None,
         "foreign_streak": 0, "inst_streak": 0,
         "foreign_ratio_pct": None,
         "leader_20d": "정보 없음",
-        "summary": "수급 데이터 없음"
+        "summary": "수급 데이터 없음",
+        "daily_map": {}
     }
     if not krx_code:
         return empty
@@ -213,6 +273,7 @@ def fetch_naver_investor_trend(krx_code, curr_price):
             return empty
 
         f_list, i_list, p_list = [], [], []
+        daily_map = {}
         latest_frgn_ratio = None
 
         for idx, r in enumerate(rows[:60]):
@@ -221,6 +282,25 @@ def fetch_naver_investor_trend(krx_code, curr_price):
             p_vol = parse_num(r.get("individualPureBuyQuant"))
             if p_vol is None:
                 p_vol = -(f_vol + i_vol)
+            day_price = parse_num(r.get("closePrice")) or curr_price or 0.0
+            raw_dt = str(r.get("bizdate", "")).strip()
+            if len(raw_dt) == 8 and raw_dt.isdigit():
+                dt_key = f"{raw_dt[:4]}-{raw_dt[4:6]}-{raw_dt[6:8]}"
+            else:
+                dt_key = raw_dt
+
+            f_eok = round((f_vol * day_price) / 1e8, 2) if day_price else 0.0
+            i_eok = round((i_vol * day_price) / 1e8, 2) if day_price else 0.0
+            p_eok = round((p_vol * day_price) / 1e8, 2) if day_price else 0.0
+
+            if dt_key:
+                daily_map[dt_key] = {
+                    "f": f_eok,
+                    "i": i_eok,
+                    "p": p_eok,
+                    "m": round(f_eok + i_eok, 2)  # 메이저 Total (외국인 + 기관)
+                }
+
             f_list.append(f_vol)
             i_list.append(i_vol)
             p_list.append(p_vol)
@@ -239,7 +319,6 @@ def fetch_naver_investor_trend(krx_code, curr_price):
                     break
             return cnt * sign
 
-        # 억 원 단위 추정치 (순매수 주수 * 현재가 / 1억)
         def to_eok(shares):
             if not curr_price:
                 return 0.0
@@ -252,7 +331,6 @@ def fetch_naver_investor_trend(krx_code, curr_price):
         f_streak = calc_streak(f_list)
         i_streak = calc_streak(i_list)
 
-        # 20일 수급 주도권 판별
         if f20 > 0 and i20 > 0:
             leader = "외국인+기관 쌍끌이 매수"
         elif f20 < 0 and i20 < 0 and p20 > 0:
@@ -266,7 +344,6 @@ def fetch_naver_investor_trend(krx_code, curr_price):
         else:
             leader = "혼조세"
 
-        # 20일 주체별 수급 비중 (순매수/순매도 절대값 합 대비)
         tot20 = abs(f20) + abs(i20) + abs(p20) or 1.0
         share_pct = {
             "foreign": round((abs(f20) / tot20) * 100, 0),
@@ -288,12 +365,13 @@ def fetch_naver_investor_trend(krx_code, curr_price):
             "foreign_ratio_pct": round(latest_frgn_ratio, 2) if latest_frgn_ratio is not None else None,
             "activity_share_20d": share_pct,
             "leader_20d": leader,
-            "summary": summary
+            "summary": summary,
+            "daily_map": daily_map
         }
     except Exception:
         return empty
 
-# ===== 4. 기술적 지표 · 매물대 · 10년 장기 사이클 · 패턴 사전 감지 =====
+# ===== 4. 기술적 지표 · 매물대 · 60일 주가/수급 연동 차트 · 10년 사이클 =====
 def calc_rsi(series, period=14):
     delta = series.diff()
     gain = delta.clip(lower=0).rolling(window=period).mean()
@@ -301,6 +379,53 @@ def calc_rsi(series, period=14):
     rs = gain / loss.replace(0, 1e-9)
     val = (100 - (100 / (1 + rs))).iloc[-1]
     return round(float(val), 1) if pd.notna(val) else 50.0
+
+def build_chart_series(hist_df, daily_supply_map, days=60):
+    """최근 60거래일 주가 + 20/60일선 + 주체별(외인/기관/개인) 및 메이저 Total 누적 수급 시계열"""
+    df = hist_df.copy()
+    df["ma20"] = df["Close"].rolling(20).mean()
+    df["ma60"] = df["Close"].rolling(60).mean()
+    sub = df.tail(days)
+
+    dates, closes, ma20s, ma60s, turnovers = [], [], [], [], []
+    cum_f, cum_i, cum_p, cum_m = [], [], [], []
+    sf, si, sp, sm = 0.0, 0.0, 0.0, 0.0
+    has_supply_points = False
+
+    for dt_idx, row in sub.iterrows():
+        dt_str = dt_idx.strftime("%Y-%m-%d")
+        c = round(float(row["Close"]), 0)
+        v = float(row["Volume"]) if pd.notna(row["Volume"]) else 0.0
+        dates.append(dt_idx.strftime("%m/%d"))
+        closes.append(c)
+        ma20s.append(round(float(row["ma20"]), 0) if pd.notna(row["ma20"]) else None)
+        ma60s.append(round(float(row["ma60"]), 0) if pd.notna(row["ma60"]) else None)
+        turnovers.append(round((c * v) / 1e8, 1))  # 거래대금 (억 원)
+
+        sup = daily_supply_map.get(dt_str)
+        if sup:
+            has_supply_points = True
+            sf += sup["f"]
+            si += sup["i"]
+            sp += sup["p"]
+            sm += sup["m"]
+        cum_f.append(round(sf, 1))
+        cum_i.append(round(si, 1))
+        cum_p.append(round(sp, 1))
+        cum_m.append(round(sm, 1))
+
+    return {
+        "dates": dates,
+        "close": closes,
+        "ma20": ma20s,
+        "ma60": ma60s,
+        "turnover_eok": turnovers,
+        "has_supply": has_supply_points,
+        "cum_foreign": cum_f,
+        "cum_inst": cum_i,
+        "cum_indiv": cum_p,
+        "cum_major": cum_m  # 외인 + 기관 합산 (메이저 Total)
+    }
 
 def calc_volume_profile(hist_df, curr_price, bins=8):
     """최근 1년(최대 250거래일) 가격대별 거래량 매물대 계산"""
@@ -319,8 +444,7 @@ def calc_volume_profile(hist_df, curr_price, bins=8):
     for _, row in df.iterrows():
         c = float(row["Close"])
         v = float(row["Volume"]) if pd.notna(row["Volume"]) else 0.0
-        idx = int((c - p_min) / step)
-        idx = max(0, min(bins - 1, idx))
+        idx = max(0, min(bins - 1, int((c - p_min) / step)))
         vol_buckets[idx] += v
 
     total_vol = sum(vol_buckets) or 1.0
@@ -344,7 +468,6 @@ def calc_volume_profile(hist_df, curr_price, bins=8):
             "is_current": (i == curr_bin_idx)
         })
 
-    # POC (최대 매물대), 핵심 지지 매물대(현재가 아래 최대), 핵심 저항 매물대(현재가 위 최대)
     poc_bin = max(profile_bins, key=lambda b: b["pct"])
     below_bins = [b for idx, b in enumerate(profile_bins) if idx < curr_bin_idx]
     above_bins = [b for idx, b in enumerate(profile_bins) if idx > curr_bin_idx]
@@ -360,7 +483,6 @@ def calc_volume_profile(hist_df, curr_price, bins=8):
     }
 
 def classify_long_cycle(curr, ma20, ma60, ma200, w_ma120, pos_10y, mdd_10y):
-    """10년 주가 위치 + 주봉 장기 이평선 기준 5단계 사이클 국면 자동 분류"""
     if pos_10y >= 75 and curr >= ma60:
         return "④ 성숙·고점 경계기"
     if pos_10y <= 28:
@@ -378,7 +500,6 @@ def classify_long_cycle(curr, ma20, ma60, ma200, w_ma120, pos_10y, mdd_10y):
     return "② 회복·초기 상승기" if curr > ma20 else "⑤ 하락·조정기"
 
 def pre_detect_signals(m):
-    """객관적 수치 기반 사전 패턴 감지 (AI 패턴 판별의 팩트 근거)"""
     signals = []
     sup = m.get("supply", {})
     f20 = sup.get("foreign_20d_eok") or 0
@@ -419,7 +540,6 @@ def pre_detect_signals(m):
     return signals[:5]
 
 def get_news_with_links(query, limit=3):
-    """Google News RSS에서 제목 + 실제 원문 링크 수집"""
     try:
         q = urllib.parse.quote(f"{query} 주가")
         url = f"https://news.google.com/rss/search?q={q}&hl=ko&gl=KR&ceid=KR:ko"
@@ -435,7 +555,7 @@ def get_news_with_links(query, limit=3):
         return []
 
 def collect_stock_metrics(item):
-    """종목별 10년 장기 사이클 + 매물대 + 네이버 재무/PBR + 투자자 수급 + 뉴스 링크 수집"""
+    """종목별 실시간 주가 + 전일 종가 + 10년 장기 사이클 + 60일 주가/수급 차트 + 매물대 + 재무/뉴스 수집"""
     ticker = item["ticker"]
     krx_code = ticker.split(".")[0] if (".KS" in ticker or ".KQ" in ticker) and ticker.split(".")[0].isdigit() else None
 
@@ -451,34 +571,44 @@ def collect_stock_metrics(item):
         curr = float(close.iloc[-1])
         prev = float(close.iloc[-2])
         chg_pct = round(((curr - prev) / prev) * 100, 2)
+        market_status = "CLOSE"
+        price_updated_at = NOW_KST.strftime("%H:%M")
+
+        # 네이버 증권 실시간 시세 우선 적용 (장중 지연 해결 + 전일 종가 분리 표기)
+        rt = fetch_naver_realtime_price(krx_code)
+        if rt and rt.get("price"):
+            curr = float(rt["price"])
+            if rt.get("prev_close"):
+                prev = float(rt["prev_close"])
+            if rt.get("change_pct") is not None:
+                chg_pct = rt["change_pct"]
+            else:
+                chg_pct = round(((curr - prev) / max(prev, 1e-9)) * 100, 2)
+            market_status = rt.get("market_status", "CLOSE")
 
         ma20 = round(float(close.tail(20).mean()), 0)
         ma60 = round(float(close.tail(60).mean()), 0)
         ma200 = round(float(close.tail(200).mean()), 0) if len(close) >= 200 else ma60
 
-        # 주봉 장기 이평선 (60주, 120주, 200주)
         weekly = close.resample("W").last().dropna()
         w_ma60 = round(float(weekly.tail(60).mean()), 0) if len(weekly) >= 60 else None
         w_ma120 = round(float(weekly.tail(120).mean()), 0) if len(weekly) >= 120 else None
         w_ma200 = round(float(weekly.tail(200).mean()), 0) if len(weekly) >= 200 else None
 
-        # 기간(년) 계산
         span_days = (hist.index[-1] - hist.index[0]).days
         period_years = round(max(span_days / 365.25, 0.1), 1)
 
-        # 52주 및 10년(전체) 사이클 위치
         c1y = close.tail(250)
         low_52w, high_52w = float(c1y.min()), float(c1y.max())
         pos_52w = round(((curr - low_52w) / max(high_52w - low_52w, 1e-9)) * 100, 1)
 
-        low_10y, high_10y = float(close.min()), float(close.max())
+        low_10y, high_10y = min(float(close.min()), curr), max(float(close.max()), curr)
         pos_10y = round(((curr - low_10y) / max(high_10y - low_10y, 1e-9)) * 100, 1)
         mdd_10y = round(((curr - high_10y) / max(high_10y, 1e-9)) * 100, 1)
 
         ret_1y = round(((curr - float(c1y.iloc[0])) / max(float(c1y.iloc[0]), 1e-9)) * 100, 1)
         ret_10y = round(((curr - float(close.iloc[0])) / max(float(close.iloc[0]), 1e-9)) * 100, 1)
 
-        # 연도별 등락률 (최근 5개년)
         yearly_returns = {}
         try:
             by_year = close.groupby(close.index.year)
@@ -507,14 +637,13 @@ def collect_stock_metrics(item):
         vol_avg = float(hist["Volume"].tail(20).mean()) or 1
         vol_ratio = round(float(hist["Volume"].iloc[-1]) / vol_avg, 2)
 
-        # 매물대 계산
         volume_profile = calc_volume_profile(hist, curr, bins=8)
-
-        # 네이버 증권 재무 + 수급 수집 (야후 누락 보완)
         naver_fin = fetch_naver_fundamentals(krx_code)
-        supply = fetch_naver_investor_trend(krx_code, curr)
+        supply_full = fetch_naver_investor_trend(krx_code, curr)
+        daily_supply_map = supply_full.pop("daily_map", {})
 
-        # 야후 파이낸스 보조 조회
+        chart_60d = build_chart_series(hist, daily_supply_map, days=60)
+
         info = {}
         try:
             info = t.info or {}
@@ -541,7 +670,7 @@ def collect_stock_metrics(item):
             yf_roe = info.get("returnOnEquity")
             roe_pct = round(yf_roe * 100, 1) if isinstance(yf_roe, (int, float)) else None
 
-        foreign_ratio = supply.get("foreign_ratio_pct") or naver_fin.get("foreign_ratio_pct")
+        foreign_ratio = supply_full.get("foreign_ratio_pct") or naver_fin.get("foreign_ratio_pct")
 
         metrics = {
             "name": item["name"],
@@ -549,7 +678,10 @@ def collect_stock_metrics(item):
             "sector": item.get("sector", ""),
             "is_my_stock": item.get("is_my_stock", False),
             "price": round(curr, 0),
+            "prev_close": round(prev, 0),
             "change_pct": chg_pct,
+            "market_status": market_status,
+            "price_updated_at": price_updated_at,
             "ma20": ma20,
             "ma60": ma60,
             "ma200": ma200,
@@ -575,8 +707,9 @@ def collect_stock_metrics(item):
             "foreign_ratio_pct": foreign_ratio,
             "major_shareholder_pct": naver_fin.get("major_shareholder_pct"),
             "financial_trend": naver_fin.get("financial_trend", []),
-            "supply": supply,
+            "supply": supply_full,
             "volume_profile": volume_profile,
+            "chart_60d": chart_60d,
             "news": get_news_with_links(item["name"], limit=3)
         }
         metrics["pre_signals"] = pre_detect_signals(metrics)
@@ -654,6 +787,11 @@ def call_gemini(prompt, candidate_models):
                 last_error = str(e)
                 break
 
+            if resp.status_code == 429:
+                print(f"[안내] {model_name} 속도 제한(429) - 8초 대기 후 재시도")
+                time.sleep(8)
+                continue
+
             if resp.status_code != 200:
                 print(f"[안내] {model_name} 실패 (HTTP {resp.status_code}): {resp.text[:200]}")
                 last_error = f"HTTP {resp.status_code}: {resp.text[:300]}"
@@ -680,10 +818,10 @@ def call_gemini(prompt, candidate_models):
 
     raise RuntimeError(f"모든 Gemini 모델 호출 실패 (시도: {tried}) / 마지막 오류: {last_error}")
 
-def compact_metrics_for_prompt(all_metrics):
-    """AI 프롬프트 토큰 절약을 위해 매물대 상세 배열은 제외하고 핵심 수치만 압축 전달"""
+def compact_metrics_for_prompt(metrics_list):
+    """AI 프롬프트용 핵심 지표만 압축 전달 (차트·매물대 원본 배열 제외)"""
     compact = []
-    for m in all_metrics:
+    for m in metrics_list:
         vp = m.get("volume_profile", {})
         sup = m.get("supply", {})
         compact.append({
@@ -692,6 +830,7 @@ def compact_metrics_for_prompt(all_metrics):
             "sector": m["sector"],
             "is_my_stock": m["is_my_stock"],
             "price": m["price"],
+            "prev_close": m["prev_close"],
             "change_pct": m["change_pct"],
             "period_years": m["period_years"],
             "pos_10y_pct": m["pos_10y_pct"],
@@ -728,30 +867,90 @@ def compact_metrics_for_prompt(all_metrics):
         })
     return compact
 
-def build_prompt(mode, macro, selected_sectors, compact_metrics):
+# ===== 6. 2단계 분할 분석 프롬프트 (1단계: 개별 종목 배치 심층 분석 / 2단계: 전체 통합 브리핑·섹터·TOP) =====
+def build_batch_stock_prompt(mode, macro, batch_compact):
+    return f"""
+당신은 한국 주식(코스피/코스닥) 스윙·중장기 투자 전문 AI 애널리스트입니다.
+아래 제공된 실제 시세·10년 장기 사이클·네이버 재무/PBR·외국인/기관/개인 수급·매물대·뉴스 데이터만 사실 근거로 삼아, 전달된 모든 종목({len(batch_compact)}개)을 빠짐없이 심층 분석하세요.
+
+[작성 규칙]
+1. 문법 오류가 없는 완벽한 JSON 객체 하나만 출력하세요.
+2. 문자열 값 안에 쌍따옴표(") 금지, 작은따옴표(')만 사용하세요.
+3. risk_article_url은 반드시 해당 종목의 news 배열에 실제 존재하는 link만 그대로 복사하세요. 없으면 "".
+4. 전달된 {len(batch_compact)}개 종목을 단 하나도 누락하지 마세요.
+
+[실행 시점]: {NOW_KST.strftime('%Y-%m-%d %H:%M KST')} / 모드: {mode}
+[거시 참고]: {json.dumps(macro, ensure_ascii=False)}
+[분석 대상 종목 데이터]: {json.dumps(batch_compact, ensure_ascii=False)}
+
+아래 JSON 스키마를 정확히 지켜 한국어로 응답하세요:
+{{
+  "stock_analyses": [
+    {{
+      "name": "종목명",
+      "ticker": "티커",
+      "sector": "섹터명",
+      "is_my_stock": true,
+      "consensus": "강력 추천 / 선제적 관심 / 관망 / 가치 함정 경계",
+      "cycle_stage": "① 침체·바닥기 / ② 회복·초기 상승기 / ③ 본격 확장기 / ④ 성숙·고점 경계기 / ⑤ 하락·조정기 중 택1",
+      "cycle_comment": "10년(전체) 주가 위치와 주봉 이평선 기준 현재 사이클 국면 해석 1~2문장",
+      "detected_patterns": [
+        {{
+          "type": "매수 / 주의 / 관망 중 택1",
+          "name": "구체적 패턴명 (예: 외국인+기관 쌍끌이, 이중바닥, 피크아웃 경계, 매물대 저항)",
+          "detail": "수치적 근거 1문장"
+        }}
+      ],
+      "supply_forecast": {{
+        "direction": "상승 우세 / 횡보·탐색 / 하락 압력 중 택1",
+        "comment": "외국인·기관·개인 매수/매도 강도와 외국인 보유율 기반 향후 주가 방향 예측 1~2문장"
+      }},
+      "track_a_masters": {{
+        "score": 0,
+        "verdict": "매수 / 관망 / 주의",
+        "comment": "버핏(PBR/ROE)·린치(실적)·오닐(추세/수급)·달리오(거시) 관점 요약 1~2문장"
+      }},
+      "track_b_pure_ai": {{
+        "score": 0,
+        "verdict": "매수 / 관망 / 주의",
+        "comment": "산업 사이클·매물대 지지/저항·수주 모멘텀 종합 의견 1~2문장"
+      }},
+      "targets": {{
+        "target_1_conservative": 0,
+        "target_2_optimistic": 0,
+        "stop_loss_review": 0
+      }},
+      "outlook": "향후 1~3개월 주가 흐름 시나리오 1~2문장",
+      "risk": "가장 주의해야 할 핵심 리스크 1문장",
+      "risk_article_title": "리스크 관련 실제 뉴스 제목 (없으면 빈 문자열)",
+      "risk_article_url": "반드시 제공된 news 목록 중 실제 link 그대로 복사 (없으면 빈 문자열)"
+    }}
+  ]
+}}
+"""
+
+def build_summary_prompt(mode, macro, selected_sectors, stock_summaries):
     mode_desc = {
-        "pre_market": "장 시작 2시간 전 (미국장 마감·환율·야간 뉴스 중심 코스피 예상 흐름 분석)",
-        "intraday_am": "장 시작 1시간 후 (시초가 흐름 및 변동 종목 빠른 점검)",
-        "intraday_pm": "장 시작 4시간 후 (오후장 추세 유지 여부 및 수급 점검)",
-        "post_market": "장 마감 30분 후 (확정 종가, 10년 장기 사이클, 수급, 매물대 기반 심층 분석 및 추천)"
+        "pre_market": "장 시작 전 (미국장 마감·환율·야간 뉴스 중심 코스피 예상 흐름)",
+        "intraday_am": "장중 오전 (시초가 흐름 및 수급 점검)",
+        "intraday_pm": "장중 오후 (오후장 추세 유지 여부 및 수급 점검)",
+        "post_market": "장 마감 후 (확정 종가, 10년 장기 사이클, 수급, 매물대 기반 심층 종합)"
     }.get(mode, "수시 점검")
 
     return f"""
-당신은 한국 주식(코스피/코스닥) 스윙·중장기 투자 전문 AI 애널리스트입니다.
-반드시 아래 제공된 실제 시세·10년 장기 사이클·네이버 재무/PBR·외국인/기관/개인 수급·매물대·뉴스 데이터만 사실 근거로 삼고, 없는 뉴스나 링크를 절대 지어내지 마세요.
-단, 산업별 사이클(반도체·조선·로봇·원전 등), 차트/수급 패턴, 역사적 시장 패턴 해석에는 학습된 지식을 적극 활용하세요.
+당신은 한국 주식(코스피/코스닥) 포트폴리오 수석 애널리스트입니다.
+1단계에서 개별 분석이 완료된 전체 종목({len(stock_summaries)}개)의 점수와 지표를 종합 비교하여,
+① 코스피 거시 브리핑, ② 사용자가 선택한 관심 섹터별 분석 & 추천, ③ 전체 통합 최우선 TOP 4 종목을 선정하세요.
 
-[작성 규칙 - 매우 중요]
-1. 반드시 문법 오류가 없는 완벽한 JSON 객체 하나만 출력하세요.
-2. 문자열 값 안에는 쌍따옴표(")를 쓰지 말고 작은따옴표(')만 사용하세요.
-3. 마지막 항목 뒤에 쉼표(,)를 붙이지 마세요.
-4. 각 설명은 핵심만 담아 1~2문장으로 간결하고 밀도 있게 작성하세요.
-5. risk_article_url은 반드시 해당 종목의 news 배열 안에 실제로 존재하는 link만 그대로 복사해 넣으세요. 관련 기사가 없으면 빈 문자열("")로 두세요.
+[작성 규칙]
+1. 문법 오류가 없는 완벽한 JSON 객체 하나만 출력하세요.
+2. 문자열 값 안에 쌍따옴표(") 금지, 작은따옴표(')만 사용하세요.
+3. selected_sectors에 포함된 모든 섹터를 sector_analyses에 빠짐없이 작성하세요.
 
 [실행 시점]: {NOW_KST.strftime('%Y-%m-%d %H:%M KST')} / 모드: {mode_desc}
 [거시·시장 데이터]: {json.dumps(macro, ensure_ascii=False)}
 [사용자 선택 관심 섹터]: {json.dumps(selected_sectors, ensure_ascii=False)}
-[수집된 종목별 10년 사이클·재무·수급·매물대·뉴스 데이터]: {json.dumps(compact_metrics, ensure_ascii=False)}
+[1단계 전체 종목 분석 요약]: {json.dumps(stock_summaries, ensure_ascii=False)}
 
 아래 JSON 스키마를 정확히 지켜 한국어로 응답하세요:
 {{
@@ -776,7 +975,7 @@ def build_prompt(mode, macro, selected_sectors, compact_metrics):
           "target_2": 0,
           "stop_loss": 0,
           "consensus": "강력 추천 / 선제적 관심 / 관망 중 택1",
-          "pattern_tag": "감지된 핵심 패턴 1개 (예: 외인·기관 쌍끌이 + 매물대 돌파)",
+          "pattern_tag": "감지된 핵심 패턴 1개",
           "reason": "이 섹터에서 이 종목을 추천하는 핵심 이유 1~2문장"
         }}
       ]
@@ -795,47 +994,6 @@ def build_prompt(mode, macro, selected_sectors, compact_metrics):
       "stop_loss": 0,
       "reason": "전체 종목 중 최우선 추천 사유 1~2문장"
     }}
-  ],
-  "stock_analyses": [
-    {{
-      "name": "종목명",
-      "ticker": "티커",
-      "sector": "섹터명",
-      "is_my_stock": true,
-      "consensus": "강력 추천 / 선제적 관심 / 관망 / 가치 함정 경계",
-      "cycle_stage": "① 침체·바닥기 / ② 회복·초기 상승기 / ③ 본격 확장기 / ④ 성숙·고점 경계기 / ⑤ 하락·조정기 중 택1",
-      "cycle_comment": "10년(전체) 주가 위치와 주봉 이평선 기준 현재 사이클 국면(예: 성숙기/회복기) 해석 1~2문장",
-      "detected_patterns": [
-        {{
-          "type": "매수 / 주의 / 관망 중 택1",
-          "name": "감지된 구체적 패턴명 (예: 외국인+기관 쌍끌이, 이중바닥, 피크아웃 경계, 매물대 저항)",
-          "detail": "해당 패턴이 감지된 수치적 근거 1문장"
-        }}
-      ],
-      "supply_forecast": {{
-        "direction": "상승 우세 / 횡보·탐색 / 하락 압력 중 택1",
-        "comment": "외국인·기관·개인 최근 매수/매도 강도와 외국인 보유율 기반 향후 주가 방향 예측 1~2문장"
-      }},
-      "track_a_masters": {{
-        "score": 0,
-        "verdict": "매수 / 관망 / 주의",
-        "comment": "버핏(PBR/ROE/안전마진)·린치(실적추이)·오닐(추세/수급)·달리오(거시) 관점 요약 1~2문장"
-      }},
-      "track_b_pure_ai": {{
-        "score": 0,
-        "verdict": "매수 / 관망 / 주의",
-        "comment": "산업 사이클·매물대 지지/저항·수주 모멘텀 종합 의견 1~2문장"
-      }},
-      "targets": {{
-        "target_1_conservative": 0,
-        "target_2_optimistic": 0,
-        "stop_loss_review": 0
-      }},
-      "outlook": "향후 1~3개월 주가 흐름 시나리오 1~2문장",
-      "risk": "가장 주의해야 할 핵심 리스크 1문장",
-      "risk_article_title": "리스크 관련 실제 뉴스 제목 (없으면 빈 문자열)",
-      "risk_article_url": "반드시 제공된 news 목록 중 실제 link 그대로 복사 (없으면 빈 문자열)"
-    }}
   ]
 }}
 """
@@ -850,12 +1008,16 @@ def main():
 
     selected_sectors = wl.get("selected_sectors", [])
     sector_catalog = wl.get("sector_catalog", {})
+    # 신규 섹터 기본 카탈로그 자동 보완
+    for sec_name, default_list in DEFAULT_NEW_SECTORS.items():
+        if sec_name not in sector_catalog:
+            sector_catalog[sec_name] = default_list
+
     my_stocks_raw = [s for s in wl.get("my_stocks", []) if s.get("active", True)]
 
     target_map = {}
     for s in my_stocks_raw:
         ticker = s["ticker"].strip().upper()
-        # 6자리 숫자만 입력된 경우 코스닥/코스피 보정 시도 방지 안내 (그대로 두되 공백 제거)
         target_map[ticker] = {
             "name": s["name"],
             "ticker": ticker,
@@ -867,7 +1029,8 @@ def main():
         for s in sector_catalog.get(sec, []):
             tk = s["ticker"].strip().upper()
             if tk in target_map:
-                target_map[tk]["sector"] = sec
+                if not target_map[tk].get("sector") or target_map[tk]["sector"] == "기타":
+                    target_map[tk]["sector"] = sec
             else:
                 target_map[tk] = {
                     "name": s["name"],
@@ -876,17 +1039,65 @@ def main():
                     "is_my_stock": False
                 }
 
-    # 응답 길이 안정화를 위해 최대 14개 종목으로 제한
-    target_list = list(target_map.values())[:14]
-    print(f"분석 대상 종목 수: {len(target_list)}개 / 관심 섹터: {selected_sectors}")
+    # 종목 수 제한 해제 (전체 분석)
+    target_list = list(target_map.values())
+    print(f"분석 대상 전체 종목 수: {len(target_list)}개 / 관심 섹터: {selected_sectors}")
 
     macro = get_macro_data()
     all_metrics = [m for m in (collect_stock_metrics(s) for s in target_list) if m]
     print(f"실제 데이터 수집 완료: {len(all_metrics)}개 종목")
 
-    compact = compact_metrics_for_prompt(all_metrics)
-    prompt = build_prompt(mode, macro, selected_sectors, compact)
-    ai_result, used_model = call_gemini(prompt, candidates)
+    # 1단계: BATCH_SIZE(7개)씩 분할하여 모든 종목 심층 분석
+    all_stock_analyses = []
+    used_model = ""
+    total_batches = (len(all_metrics) + BATCH_SIZE - 1) // BATCH_SIZE
+
+    for b_idx in range(total_batches):
+        batch = all_metrics[b_idx * BATCH_SIZE : (b_idx + 1) * BATCH_SIZE]
+        print(f"=== [1단계 배치 {b_idx + 1}/{total_batches}] {len(batch)}개 종목 분석 시작 ===")
+        compact_batch = compact_metrics_for_prompt(batch)
+        prompt = build_batch_stock_prompt(mode, macro, compact_batch)
+        res, model_name = call_gemini(prompt, candidates)
+        used_model = model_name
+        all_stock_analyses.extend(res.get("stock_analyses", []))
+        if b_idx < total_batches - 1:
+            time.sleep(3)
+
+    # 2단계: 전체 종목 결과를 종합해 거시 브리핑, 섹터별 분석, 전체 TOP Picks 생성
+    print(f"=== [2단계 통합 종합] 전체 {len(all_stock_analyses)}개 종목 비교 및 TOP 선정 ===")
+    raw_by_tk = {m["ticker"]: m for m in all_metrics}
+    summaries_for_step2 = []
+    for sa in all_stock_analyses:
+        tk = sa.get("ticker", "")
+        rm = raw_by_tk.get(tk, {})
+        pats = [p.get("name", "") for p in sa.get("detected_patterns", [])[:2]]
+        summaries_for_step2.append({
+            "name": sa.get("name"),
+            "ticker": tk,
+            "sector": sa.get("sector") or rm.get("sector"),
+            "is_my_stock": sa.get("is_my_stock", rm.get("is_my_stock", False)),
+            "price": rm.get("price"),
+            "change_pct": rm.get("change_pct"),
+            "consensus": sa.get("consensus"),
+            "cycle_stage": sa.get("cycle_stage"),
+            "track_a_score": sa.get("track_a_masters", {}).get("score"),
+            "track_b_score": sa.get("track_b_pure_ai", {}).get("score"),
+            "supply_dir": sa.get("supply_forecast", {}).get("direction"),
+            "targets": sa.get("targets"),
+            "patterns": pats,
+            "outlook": sa.get("outlook")
+        })
+
+    time.sleep(3)
+    summary_prompt = build_summary_prompt(mode, macro, selected_sectors, summaries_for_step2)
+    summary_res, used_model = call_gemini(summary_prompt, candidates)
+
+    ai_result = {
+        "market_summary": summary_res.get("market_summary", {}),
+        "sector_analyses": summary_res.get("sector_analyses", []),
+        "top_picks": summary_res.get("top_picks", []),
+        "stock_analyses": all_stock_analyses
+    }
 
     output = {
         "updated_at": NOW_KST.strftime("%Y-%m-%d %H:%M KST"),
@@ -900,7 +1111,7 @@ def main():
 
     with open("data.json", "w", encoding="utf-8") as f:
         json.dump(output, f, ensure_ascii=False, indent=2)
-    print(f"data.json 저장 완료! (사용 모델: {used_model})")
+    print(f"data.json 저장 완료! (총 {len(all_stock_analyses)}개 종목, 사용 모델: {used_model})")
 
 if __name__ == "__main__":
     main()
