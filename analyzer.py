@@ -38,7 +38,7 @@ NAVER_HEADERS = {
     "Referer": "https://m.stock.naver.com/"
 }
 
-BATCH_SIZE = 8
+BATCH_SIZE = 5
 
 MODE_LABELS = {
     "pre_market": "장전 브리핑",
@@ -668,14 +668,62 @@ def get_news_with_links(query, limit=3):
     except Exception:
         return []
 
+def fetch_naver_daily_history(krx_code, count=2500):
+    """yfinance 실패/지연 시 네이버 증권 일봉 차트 XML로 10년치 시세 복원"""
+    if not krx_code:
+        return pd.DataFrame()
+    try:
+        url = f"https://fchart.stock.naver.com/sise.nhn?symbol={krx_code}&timeframe=day&count={count}&requestType=0"
+        resp = requests.get(url, headers=NAVER_HEADERS, timeout=12)
+        if resp.status_code != 200:
+            return pd.DataFrame()
+        rows = []
+        for m in re.finditer(r'<item data="([^"]+)"', resp.text):
+            parts = m.group(1).split("|")
+            if len(parts) < 6:
+                continue
+            dt_s, o_s, h_s, l_s, c_s, v_s = parts[:6]
+            c_val = parse_num(c_s)
+            if c_val is None or c_val <= 0:
+                continue
+            dt_obj = pd.to_datetime(dt_s, format="%Y%m%d", errors="coerce")
+            if pd.isna(dt_obj):
+                continue
+            rows.append({
+                "Date": dt_obj,
+                "Open": parse_num(o_s) or c_val,
+                "High": parse_num(h_s) or c_val,
+                "Low": parse_num(l_s) or c_val,
+                "Close": c_val,
+                "Volume": parse_num(v_s) or 0.0
+            })
+        if not rows:
+            return pd.DataFrame()
+        df = pd.DataFrame(rows).set_index("Date").sort_index()
+        return df
+    except Exception:
+        return pd.DataFrame()
+
 def collect_stock_metrics(item):
     ticker = item["ticker"]
     krx_code = ticker.split(".")[0] if (".KS" in ticker or ".KQ" in ticker) and ticker.split(".")[0].isdigit() else None
     try:
         t = yf.Ticker(ticker)
-        hist = t.history(period="10y")
-        if len(hist) < 5:
-            hist = t.history(period="max")
+        hist = pd.DataFrame()
+        for attempt in range(2):
+            try:
+                hist = t.history(period="10y")
+                if len(hist) < 5:
+                    hist = t.history(period="max")
+                if len(hist) >= 5:
+                    break
+            except Exception:
+                pass
+            time.sleep(0.6 * (attempt + 1))
+
+        if len(hist) < 5 and krx_code:
+            hist = fetch_naver_daily_history(krx_code, count=2500)
+
         if len(hist) < 5:
             return None
         close = hist["Close"]
@@ -1216,14 +1264,96 @@ def main():
 
     all_stock_analyses = []
     used_model = ""
+    by_tk_metric = {m["ticker"].strip().upper(): m for m in all_metrics}
+    by_name_metric = {m["name"].strip(): m for m in all_metrics}
+
+    def _normalize_sa_ticker(sa):
+        tk = str(sa.get("ticker", "")).strip().upper()
+        if tk in by_tk_metric:
+            sa["ticker"] = tk
+            return tk
+        if tk.isdigit() and len(tk) == 6:
+            for sfx in (".KS", ".KQ"):
+                if (tk + sfx) in by_tk_metric:
+                    sa["ticker"] = tk + sfx
+                    return tk + sfx
+        nm = str(sa.get("name", "")).strip()
+        if nm in by_name_metric:
+            matched_tk = by_name_metric[nm]["ticker"]
+            sa["ticker"] = matched_tk
+            return matched_tk
+        return tk
+
     total_batches = (len(all_metrics) + BATCH_SIZE - 1) // BATCH_SIZE
     for b_idx in range(total_batches):
         batch = all_metrics[b_idx * BATCH_SIZE : (b_idx + 1) * BATCH_SIZE]
         res, model_name = call_gemini(build_batch_stock_prompt(mode, macro, compact_metrics_for_prompt(batch)), candidates)
         used_model = model_name
-        all_stock_analyses.extend(res.get("stock_analyses", []))
+        batch_out = res.get("stock_analyses", []) or []
+        seen_in_batch = set()
+        for sa in batch_out:
+            norm_tk = _normalize_sa_ticker(sa)
+            if norm_tk:
+                seen_in_batch.add(norm_tk)
+        all_stock_analyses.extend(batch_out)
+
+        # 배치 내 누락된 종목이 있으면 1회 자동 재호출
+        missing_in_batch = [m for m in batch if m["ticker"] not in seen_in_batch]
+        if missing_in_batch:
+            try:
+                time.sleep(1.0)
+                retry_res, _ = call_gemini(build_batch_stock_prompt(mode, macro, compact_metrics_for_prompt(missing_in_batch)), candidates)
+                for sa in (retry_res.get("stock_analyses", []) or []):
+                    _normalize_sa_ticker(sa)
+                    all_stock_analyses.append(sa)
+            except Exception:
+                pass
+
         if b_idx < total_batches - 1:
-            time.sleep(1.5)
+            time.sleep(1.2)
+
+    # 최종 중복 제거 및 그래도 빠진 종목이 있으면 정량 데이터 기반 폴백 카드 생성
+    dedup_analyses = []
+    final_seen = set()
+    for sa in all_stock_analyses:
+        tk = _normalize_sa_ticker(sa)
+        if tk and tk not in final_seen:
+            final_seen.add(tk)
+            dedup_analyses.append(sa)
+
+    for m in all_metrics:
+        tk = m["ticker"]
+        if tk not in final_seen:
+            curr_p = m.get("price") or 0
+            dedup_analyses.append({
+                "name": m["name"],
+                "ticker": tk,
+                "sector": m.get("sector", "기타"),
+                "is_my_stock": bool(m.get("is_my_stock", False)),
+                "is_structural_decline": (m.get("decline_risk_score") or 0) >= 65,
+                "consensus": "관망",
+                "cycle_stage": m.get("cycle_stage_auto", "② 회복·초기 상승기"),
+                "cycle_comment": f"최근 {m.get('period_years', 10)}년 파동 위치 {m.get('pos_10y_pct', '-')}% 구간이며 {m.get('trend', '추세 탐색')} 흐름입니다. 분할 접근 및 주요 이평선 지지 여부를 확인하세요.",
+                "detected_patterns": [{"type": "관망", "name": "정량 지표 요약", "detail": ", ".join(m.get("pre_signals") or ["특이 신호 없음"])}],
+                "supply_forecast": {"direction": "횡보·탐색", "comment": (m.get("supply") or {}).get("summary", "수급 추이 관찰 필요")},
+                "track_a_masters": {"score": 60, "verdict": "관망", "comment": f"PER {m.get('per') or '-'}배, PBR {m.get('pbr') or '-'}배, ROE {m.get('roe_pct') or '-'}% 수준의 기본 재무 지표입니다."},
+                "track_b_pure_ai": {"score": 60, "verdict": "관망", "comment": f"RSI {m.get('rsi14') or '-'} 및 최근 수급·거래량 비율({m.get('vol_ratio') or '-'}배) 기준 중립 구간입니다."},
+                "targets": {
+                    "target_1_conservative": round(curr_p * 1.12, 0) if curr_p else 0,
+                    "target_2_optimistic": round(curr_p * 1.25, 0) if curr_p else 0,
+                    "stop_loss_review": round(curr_p * 0.92, 0) if curr_p else 0
+                },
+                "outlook": "단기 수급 방향성과 지지 매물대 안착 여부에 따라 추세 전환이 결정될 전망입니다.",
+                "risk": "시장 전반의 변동성 확대 및 수급 이탈 가능성에 유의하세요.",
+                "risk_article_title": "",
+                "risk_article_url": ""
+            })
+            final_seen.add(tk)
+
+    # 원래 target_list 순서대로 정렬 유지
+    order_map = {m["ticker"]: idx for idx, m in enumerate(all_metrics)}
+    dedup_analyses.sort(key=lambda x: order_map.get(x.get("ticker", ""), 9999))
+    all_stock_analyses = dedup_analyses
 
     raw_by_tk = {m["ticker"]: m for m in all_metrics}
     declining_tickers = set()
