@@ -1457,10 +1457,15 @@ jobs:
             updatedCnt++;
           }
         });
+        if (!globalData.macro) globalData.macro = {};
         Object.entries(data.macro || {}).forEach(([k, m]) => {
-          if (globalData.macro && globalData.macro[k] && m.price) {
+          if (m && m.price) {
+            if (!globalData.macro[k]) globalData.macro[k] = {};
+            delete globalData.macro[k].error;
             globalData.macro[k].price = m.price;
-            globalData.macro[k].change_pct = m.change_pct;
+            if (m.change_pct !== null && m.change_pct !== undefined) {
+              globalData.macro[k].change_pct = m.change_pct;
+            }
           }
         });
         livePriceStamp = new Date().toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
@@ -1567,7 +1572,6 @@ jobs:
       const sectorList = a.sector_analyses || [];
       const allStocks = a.stock_analyses || [];
 
-      // 상단 메인 시트 탭 상태 업데이트
       document.getElementById('sheetTabOverview').className = 'sheet-tab ' + (currentSheet === 'overview' ? 'active' : '');
       document.getElementById('sheetTabStocks').className = 'sheet-tab ' + (currentSheet === 'stocks' ? 'active' : '');
       document.getElementById('sheetTabStocks').textContent = `🔍 종목별 심층분석 (${allStocks.length})`;
@@ -1592,11 +1596,18 @@ jobs:
 
       // ===== 시트 1: 시황 · 섹터 · 추천 TOP =====
       if (currentSheet === 'overview') {
-        const macroHtml = Object.entries(d.macro || {}).map(([k, v]) => {
-          if (v.error) return '';
-          const cls = v.change_pct >= 0 ? 'up' : 'down';
-          const sign = v.change_pct > 0 ? '+' : '';
-          return `<div class="macro-item"><div class="macro-name">${k}</div><div class="macro-val">${fmtNum(v.price)}</div><div class="macro-chg ${cls}">${sign}${v.change_pct}%</div></div>`;
+        const macroOrder = ['KOSPI', 'S&P500', 'NASDAQ', 'SOX_반도체', 'USD_KRW'];
+        const macroObj = d.macro || {};
+        const macroKeys = [
+          ...macroOrder.filter(k => k in macroObj),
+          ...Object.keys(macroObj).filter(k => !macroOrder.includes(k))
+        ];
+        const macroHtml = macroKeys.map(k => {
+          const v = macroObj[k];
+          if (!v || v.error || v.price === undefined || v.price === null) return '';
+          const cls = (v.change_pct || 0) >= 0 ? 'up' : 'down';
+          const sign = (v.change_pct || 0) > 0 ? '+' : '';
+          return `<div class="macro-item"><div class="macro-name">${k}</div><div class="macro-val">${fmtNum(v.price)}</div><div class="macro-chg ${cls}">${sign}${v.change_pct ?? 0}%</div></div>`;
         }).join('');
 
         let sectorSectionHtml = '';

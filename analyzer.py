@@ -123,6 +123,41 @@ def normalize_verdict(score):
         return "관망"
     return "주의"
 
+def fetch_naver_index_basic(index_code="KOSPI"):
+    """네이버 증권 지수 API로 KOSPI 등 국내 지수 실시간/마감 종가 우선 조회"""
+    for _ in range(2):
+        try:
+            url = f"https://m.stock.naver.com/api/index/{index_code}/basic"
+            resp = requests.get(url, headers=NAVER_HEADERS, timeout=8)
+            if resp.status_code != 200:
+                time.sleep(0.5)
+                continue
+            d = resp.json()
+            curr = parse_num(d.get("closePrice"))
+            diff = parse_num(d.get("compareToPreviousClosePrice"))
+            ratio = parse_num(d.get("fluctuationsRatio"))
+            if curr is None:
+                time.sleep(0.5)
+                continue
+            cmp_code = str((d.get("compareToPreviousPrice") or {}).get("code", ""))
+            if cmp_code in ("4", "5"):
+                if diff is not None and diff > 0:
+                    diff = -diff
+                if ratio is not None and ratio > 0:
+                    ratio = -ratio
+            prev_close = round(curr - diff, 2) if diff is not None else None
+            if ratio is None and prev_close:
+                ratio = round(((curr - prev_close) / max(prev_close, 1e-9)) * 100, 2)
+            return {
+                "price": round(curr, 2),
+                "prev_close": prev_close,
+                "change_pct": round(ratio, 2) if ratio is not None else 0.0,
+                "source": "naver"
+            }
+        except Exception:
+            time.sleep(0.5)
+    return None
+
 def get_macro_data():
     symbols = {
         "KOSPI": "^KS11",
@@ -131,31 +166,49 @@ def get_macro_data():
         "SOX_반도체": "^SOX",
         "USD_KRW": "KRW=X"
     }
-    macro = {}
-    def _fetch_one(label, sym):
-        try:
-            hist = yf.Ticker(sym).history(period="1y")
-            if len(hist) >= 2:
-                curr = float(hist["Close"].iloc[-1])
-                prev = float(hist["Close"].iloc[-2])
-                chg = ((curr - prev) / prev) * 100
-                high_1y = float(hist["Close"].max())
-                low_1y = float(hist["Close"].min())
-                pos_1y = round(((curr - low_1y) / max(high_1y - low_1y, 1e-9)) * 100, 1)
-                return label, {
-                    "price": round(curr, 2),
-                    "prev_close": round(prev, 2),
-                    "change_pct": round(chg, 2),
-                    "pos_52w_pct": pos_1y
-                }
-        except Exception as e:
-            return label, {"error": str(e)}
-        return label, {"error": "no data"}
 
+    def _fetch_yf_one(sym):
+        last_err = "no data"
+        for _ in range(2):
+            try:
+                hist = yf.Ticker(sym).history(period="1y")
+                if len(hist) >= 2:
+                    curr = float(hist["Close"].iloc[-1])
+                    prev = float(hist["Close"].iloc[-2])
+                    chg = ((curr - prev) / prev) * 100
+                    high_1y = float(hist["Close"].max())
+                    low_1y = float(hist["Close"].min())
+                    pos_1y = round(((curr - low_1y) / max(high_1y - low_1y, 1e-9)) * 100, 1)
+                    return {
+                        "price": round(curr, 2),
+                        "prev_close": round(prev, 2),
+                        "change_pct": round(chg, 2),
+                        "pos_52w_pct": pos_1y
+                    }
+            except Exception as e:
+                last_err = str(e)
+            time.sleep(0.8)
+        return {"error": last_err}
+
+    def _fetch_one(label, sym):
+        if label == "KOSPI":
+            nv = fetch_naver_index_basic("KOSPI")
+            yf_res = _fetch_yf_one(sym)
+            if nv:
+                if isinstance(yf_res, dict) and yf_res.get("pos_52w_pct") is not None:
+                    nv["pos_52w_pct"] = yf_res["pos_52w_pct"]
+                return label, nv
+            return label, yf_res
+        return label, _fetch_yf_one(sym)
+
+    results = {}
     with ThreadPoolExecutor(max_workers=5) as ex:
-        for label, res in [f.result() for f in [ex.submit(_fetch_one, k, v) for k, v in symbols.items()]]:
-            macro[label] = res
-    return macro
+        futs = [ex.submit(_fetch_one, k, v) for k, v in symbols.items()]
+        for f in futs:
+            label, res = f.result()
+            results[label] = res
+
+    return {k: results[k] for k in symbols.keys() if k in results}
 
 def fetch_naver_realtime_price(krx_code):
     if not krx_code:
@@ -171,6 +224,12 @@ def fetch_naver_realtime_price(krx_code):
         ratio = parse_num(d.get("fluctuationsRatio"))
         if curr is None:
             return None
+        cmp_code = str((d.get("compareToPreviousPrice") or {}).get("code", ""))
+        if cmp_code in ("4", "5"):
+            if diff is not None and diff > 0:
+                diff = -diff
+            if ratio is not None and ratio > 0:
+                ratio = -ratio
         prev_close = round(curr - diff, 0) if diff is not None else None
         return {
             "price": round(curr, 0),
@@ -263,7 +322,6 @@ def fetch_naver_fundamentals(krx_code):
                     })
             result["financial_trend"] = trend
 
-            # 최신 유효값 채우기
             for item in reversed(trend):
                 if result["roe_pct"] is None and item.get("roe") is not None:
                     result["roe_pct"] = item["roe"]
@@ -278,7 +336,6 @@ def fetch_naver_fundamentals(krx_code):
                 if result["per"] is None and item.get("per") is not None:
                     result["per"] = item["per"]
 
-            # 최근 2개 유효 연도 기준 YoY 증감률 계산
             revs = [x["revenue"] for x in trend if x.get("revenue") is not None]
             if len(revs) >= 2 and revs[-2] > 0:
                 result["rev_yoy_pct"] = round(((revs[-1] - revs[-2]) / abs(revs[-2])) * 100, 1)
@@ -633,7 +690,6 @@ def collect_stock_metrics(item):
         pbr = naver_fin["pbr"]
         roe_pct = naver_fin["roe_pct"]
 
-        # 속도 최적화: 네이버에서 핵심 지표가 모두 수집된 경우 느린 t.info 호출 생략
         if per is None or pbr is None or roe_pct is None:
             info = {}
             try:
@@ -968,7 +1024,6 @@ def publish_report(output):
     with open(filepath, "w", encoding="utf-8") as f:
         f.write(md_content)
 
-    # reports/index.json 업데이트 (최신 30건 유지)
     idx_path = os.path.join("reports", "index.json")
     history = []
     if os.path.exists(idx_path):
@@ -1080,7 +1135,6 @@ def main():
     target_list = list(target_map.values())
     macro = get_macro_data()
 
-    # 속도 최적화: 종목별 데이터 병렬 수집 (최대 5스레드)
     metrics_by_tk = {}
     with ThreadPoolExecutor(max_workers=5) as ex:
         fut_map = {ex.submit(collect_stock_metrics, s): s["ticker"] for s in target_list}
@@ -1102,7 +1156,6 @@ def main():
         if b_idx < total_batches - 1:
             time.sleep(1.5)
 
-    # is_my_stock 강제 동기화 + Track A/B 점수-의견 기준표 강제 일치
     raw_by_tk = {m["ticker"]: m for m in all_metrics}
     for sa in all_stock_analyses:
         tk = sa.get("ticker", "")
