@@ -1,5 +1,20 @@
 [
   {
+    "id": "2026-12-09_0743_pre_market",
+    "filename": "2026-12-09_0743_pre_market.md",
+    "created_at": "2026-12-09 07:43 KST",
+    "mode": "pre_market",
+    "mode_label": "장전 브리핑",
+    "title": "[12/09 07:43] 장전 브리핑",
+    "market_mode": "공격",
+    "top_picks": [
+      "SK하이닉스",
+      "LS ELECTRIC",
+      "삼성중공업"
+    ],
+    "stock_count": 50
+  },
+  {
     "id": "2026-12-09_0701_pre_market",
     "filename": "2026-12-09_0701_pre_market.md",
     "created_at": "2026-12-09 07:01 KST",
