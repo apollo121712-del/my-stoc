@@ -552,7 +552,63 @@ def calc_volume_profile(hist_df, curr_price, bins=8):
         "resistance_zone": f"{int(res_bin['low']):,}~{int(res_bin['high']):,}원 ({res_bin['pct']}%)" if res_bin else "상단 저항 매물대 없음(신고가 구간)"
     }
 
-def classify_long_cycle(curr, ma20, ma60, ma200, w_ma120, pos_10y, mdd_10y):
+def assess_structural_decline(naver_fin, supply_full, curr, ma200, pos_10y):
+    """⑤ 하락·조정기 이후 ① 침체·바닥기 전환 vs ⑥ 사양·구조적 쇠퇴기 1차 정량 심사"""
+    pts = 0
+    reasons = []
+    trend = naver_fin.get("financial_trend") or []
+    # 추정치(E) 제외한 확정 결산 우선, 부족하면 전체 사용
+    actuals = [x for x in trend if "(E)" not in str(x.get("period", ""))]
+    seq = actuals if len(actuals) >= 2 else trend
+
+    revs = [x["revenue"] for x in seq if x.get("revenue") is not None]
+    ops = [x["op_profit"] for x in seq if x.get("op_profit") is not None]
+    opms = [x["op_margin"] for x in seq if x.get("op_margin") is not None]
+
+    if len(revs) >= 3 and revs[-1] < revs[-2] < revs[-3]:
+        pts += 30
+        reasons.append("매출 2년 연속 역성장")
+    elif len(revs) >= 3 and revs[-3] > 0 and ((revs[-1] - revs[-3]) / abs(revs[-3])) <= -0.15:
+        pts += 25
+        reasons.append("3개년 매출 15% 이상 축소")
+    elif (naver_fin.get("rev_yoy_pct") is not None) and naver_fin["rev_yoy_pct"] <= -10.0:
+        pts += 15
+        reasons.append(f"최근 매출 급감({naver_fin['rev_yoy_pct']}%)")
+
+    if len(ops) >= 2 and ops[-1] < 0 and ops[-2] < 0:
+        pts += 25
+        reasons.append("연속 영업적자 고착")
+    elif len(opms) >= 3 and opms[-1] < opms[-2] < opms[-3]:
+        pts += 20
+        reasons.append("영업이익률 추세적 하락")
+    elif (naver_fin.get("op_margin_pct") is not None) and naver_fin["op_margin_pct"] <= 2.0:
+        pts += 10
+        reasons.append(f"저마진 고착({naver_fin['op_margin_pct']}%)")
+
+    roe = naver_fin.get("roe_pct")
+    if roe is not None:
+        if roe < 0:
+            pts += 15
+            reasons.append(f"ROE 마이너스({roe}%)")
+        elif roe < 5.0:
+            pts += 10
+            reasons.append(f"ROE 5% 미만 저수익({roe}%)")
+
+    debt = naver_fin.get("debt_ratio_pct")
+    if debt is not None and debt >= 200:
+        pts += 10
+        reasons.append(f"부채비율 과다({debt}%)")
+
+    f60 = (supply_full or {}).get("foreign_60d_eok")
+    if pos_10y <= 35 and curr < ma200 and (f60 is not None and f60 < 0):
+        pts += 15
+        reasons.append("10년 하단 장기 역배열·외인 이탈")
+
+    return min(100, pts), reasons
+
+def classify_long_cycle(curr, ma20, ma60, ma200, w_ma120, pos_10y, mdd_10y, decline_risk_score=0):
+    if decline_risk_score >= 65 and pos_10y <= 40 and curr < ma200:
+        return "⑥ 사양·구조적 쇠퇴기"
     if pos_10y >= 75 and curr >= ma60:
         return "④ 성숙·고점 경계기"
     if pos_10y <= 28:
@@ -567,6 +623,8 @@ def classify_long_cycle(curr, ma20, ma60, ma200, w_ma120, pos_10y, mdd_10y):
 
 def pre_detect_signals(m):
     signals = []
+    if (m.get("decline_risk_score") or 0) >= 60:
+        signals.append(f"[주의] 구조적 실적·매출 역성장 위험({m['decline_risk_score']}점 · 가치함정 경계)")
     sup = m.get("supply", {})
     f20, i20, p20 = sup.get("foreign_20d_eok") or 0, sup.get("inst_20d_eok") or 0, sup.get("indiv_20d_eok") or 0
     if f20 > 0 and i20 > 0:
@@ -675,13 +733,14 @@ def collect_stock_metrics(item):
         else:
             trend = "횡보/혼조"
 
-        cycle_stage_auto = classify_long_cycle(curr, ma20, ma60, ma200, w_ma120, pos_10y, mdd_10y)
         rsi = calc_rsi(close)
         vol_avg = float(hist["Volume"].tail(20).mean()) or 1
         vol_ratio = round(float(hist["Volume"].iloc[-1]) / vol_avg, 2)
         volume_profile = calc_volume_profile(hist, curr, bins=8)
         naver_fin = fetch_naver_fundamentals(krx_code)
         supply_full = fetch_naver_investor_trend(krx_code, curr)
+        decline_risk_score, decline_reasons = assess_structural_decline(naver_fin, supply_full, curr, ma200, pos_10y)
+        cycle_stage_auto = classify_long_cycle(curr, ma20, ma60, ma200, w_ma120, pos_10y, mdd_10y, decline_risk_score)
         daily_supply_map = supply_full.pop("daily_map", {})
         chart_60d = build_chart_series(hist, daily_supply_map, days=60)
         chart_10y = build_long_cycle_series(hist, curr)
@@ -719,6 +778,7 @@ def collect_stock_metrics(item):
             "ma20": ma20, "ma60": ma60, "ma200": ma200,
             "w_ma60": w_ma60, "w_ma120": w_ma120, "w_ma200": w_ma200,
             "trend": trend, "period_years": period_years, "cycle_stage_auto": cycle_stage_auto,
+            "decline_risk_score": decline_risk_score, "decline_reasons": decline_reasons,
             "pos_52w_pct": pos_52w, "pos_10y_pct": pos_10y, "mdd_10y_pct": mdd_10y,
             "ret_1y_pct": ret_1y, "ret_10y_pct": ret_10y,
             "high_10y": round(high_10y, 0), "low_10y": round(low_10y, 0),
@@ -828,7 +888,10 @@ def compact_metrics_for_prompt(metrics_list):
             "ma36_diff_pct": c10.get("ma36_diff_pct"), "slope_6m_pct": c10.get("slope_6m_pct"),
             "yearly_returns": m["yearly_returns"], "ma20": m["ma20"], "ma60": m["ma60"],
             "ma200": m["ma200"], "w_ma120": m["w_ma120"], "trend": m["trend"],
-            "cycle_stage_auto": m["cycle_stage_auto"], "rsi14": m["rsi14"], "vol_ratio": m["vol_ratio"],
+            "cycle_stage_auto": m["cycle_stage_auto"],
+            "decline_risk_score": m.get("decline_risk_score", 0),
+            "decline_reasons": m.get("decline_reasons", []),
+            "rsi14": m["rsi14"], "vol_ratio": m["vol_ratio"],
             "per": m["per"], "pbr": m["pbr"], "roe_pct": m["roe_pct"],
             "op_margin_pct": m.get("op_margin_pct"), "debt_ratio_pct": m.get("debt_ratio_pct"),
             "div_yield_pct": m.get("div_yield_pct"), "rev_yoy_pct": m.get("rev_yoy_pct"),
@@ -859,6 +922,10 @@ def build_batch_stock_prompt(mode, macro, batch_compact):
    - 70~79점: '매수'
    - 55~69점: '관망'
    - 0~54점: '주의'
+7. [⑤단계 이후 분기 심사: ① 침체·바닥기 vs ⑥ 사양·구조적 쇠퇴기]
+   - 주가가 장기 하락(⑤단계) 후 10년 하단에 도달했더라도 무조건 ①단계로 분류하지 마세요.
+   - 철강·석유화학·건설·해운 등 경기민감(시클리컬) 업종처럼 업황 사이클상 일시적으로 실적이 악화된 경우는 '① 침체·바닥기'로 분류합니다.
+   - 반면 기술 대체·시장 소멸·수요의 비되돌림 축소와 다년간 매출·수익성 역성장(decline_risk_score 참고)이 겹친 산업/기업은 반드시 '⑥ 사양·구조적 쇠퇴기' 및 is_structural_decline: true로 판정하고, Track A/B 점수를 모두 54점 이하('주의'), consensus를 '가치 함정 경계'로 제한하세요.
 
 [실행 시점]: {NOW_KST.strftime('%Y-%m-%d %H:%M KST')} / 모드: {mode}
 [거시 참고]: {json.dumps(macro, ensure_ascii=False)}
@@ -871,8 +938,9 @@ def build_batch_stock_prompt(mode, macro, batch_compact):
       "ticker": "티커",
       "sector": "섹터명",
       "is_my_stock": false,
+      "is_structural_decline": false,
       "consensus": "강력 추천 / 선제적 관심 / 관망 / 가치 함정 경계",
-      "cycle_stage": "① 침체·바닥기 / ② 회복·초기 상승기 / ③ 본격 확장기 / ④ 성숙·고점 경계기 / ⑤ 하락·조정기 중 택1",
+      "cycle_stage": "① 침체·바닥기 / ② 회복·초기 상승기 / ③ 본격 확장기 / ④ 성숙·고점 경계기 / ⑤ 하락·조정기 / ⑥ 사양·구조적 쇠퇴기 중 택1",
       "cycle_comment": "10년 파동 흐름(고점·저점 시점, 36개월 추세선 위치, 최근 6개월 파동 기울기)과 실전 대응 전략 2문장",
       "detected_patterns": [
         {{"type": "매수 / 주의 / 관망 중 택1", "name": "구체적 패턴명", "detail": "수치적 근거 1문장"}}
@@ -894,6 +962,7 @@ def build_summary_prompt(mode, macro, selected_sectors, stock_summaries):
     return f"""
 당신은 한국 주식 포트폴리오 수석 애널리스트입니다.
 1단계 분석 결과({len(stock_summaries)}개)를 종합하여 거시 브리핑, 선택 섹터별 분석·추천, 전체 통합 TOP 4 종목을 선정하세요.
+단, cycle_stage가 '⑥ 사양·구조적 쇠퇴기'이거나 is_structural_decline이 true인 종목은 추천 종목(recommended_stocks, top_picks)에서 절대 제외하세요.
 문자열 안에 쌍따옴표(") 금지, 작은따옴표(')만 사용하세요.
 
 [거시 데이터]: {json.dumps(macro, ensure_ascii=False)}
@@ -910,7 +979,7 @@ def build_summary_prompt(mode, macro, selected_sectors, stock_summaries):
   "sector_analyses": [
     {{
       "sector": "섹터명",
-      "cycle_stage": "① 침체·바닥기 / ② 회복·초기 상승기 / ③ 본격 확장기 / ④ 성숙·고점 경계기 / ⑤ 하락·조정기 중 택1",
+      "cycle_stage": "① 침체·바닥기 / ② 회복·초기 상승기 / ③ 본격 확장기 / ④ 성숙·고점 경계기 / ⑤ 하락·조정기 / ⑥ 사양·구조적 쇠퇴기 중 택1",
       "outlook": "섹터 업황 분석 (2문장)",
       "key_catalyst": "핵심 모멘텀 1문장",
       "recommended_stocks": [
@@ -1157,16 +1226,37 @@ def main():
             time.sleep(1.5)
 
     raw_by_tk = {m["ticker"]: m for m in all_metrics}
+    declining_tickers = set()
     for sa in all_stock_analyses:
         tk = sa.get("ticker", "")
+        rm = raw_by_tk.get(tk, {})
         if tk in raw_by_tk:
-            sa["is_my_stock"] = bool(raw_by_tk[tk].get("is_my_stock", False))
+            sa["is_my_stock"] = bool(rm.get("is_my_stock", False))
+        stage_txt = str(sa.get("cycle_stage", ""))
+        is_decl = bool(sa.get("is_structural_decline")) or ("⑥" in stage_txt) or ("사양" in stage_txt) or ("쇠퇴" in stage_txt)
+        if (rm.get("decline_risk_score") or 0) >= 75 and (rm.get("pos_10y_pct") or 50) <= 35:
+            is_decl = True
         ta = sa.get("track_a_masters")
-        if isinstance(ta, dict) and ta.get("score") is not None:
-            ta["verdict"] = normalize_verdict(ta["score"])
         tb = sa.get("track_b_pure_ai")
-        if isinstance(tb, dict) and tb.get("score") is not None:
-            tb["verdict"] = normalize_verdict(tb["score"])
+        if is_decl:
+            declining_tickers.add(tk)
+            sa["is_structural_decline"] = True
+            sa["cycle_stage"] = "⑥ 사양·구조적 쇠퇴기"
+            sa["consensus"] = "가치 함정 경계"
+            if isinstance(ta, dict):
+                sc_a = parse_num(ta.get("score"))
+                ta["score"] = int(min(sc_a if sc_a is not None else 45, 54))
+                ta["verdict"] = "주의"
+            if isinstance(tb, dict):
+                sc_b = parse_num(tb.get("score"))
+                tb["score"] = int(min(sc_b if sc_b is not None else 45, 54))
+                tb["verdict"] = "주의"
+        else:
+            sa["is_structural_decline"] = False
+            if isinstance(ta, dict) and ta.get("score") is not None:
+                ta["verdict"] = normalize_verdict(ta["score"])
+            if isinstance(tb, dict) and tb.get("score") is not None:
+                tb["verdict"] = normalize_verdict(tb["score"])
 
     summaries_for_step2 = []
     for sa in all_stock_analyses:
@@ -1176,6 +1266,7 @@ def main():
             "name": sa.get("name"), "ticker": tk, "sector": sa.get("sector") or rm.get("sector"),
             "is_my_stock": sa.get("is_my_stock", False), "price": rm.get("price"), "change_pct": rm.get("change_pct"),
             "consensus": sa.get("consensus"), "cycle_stage": sa.get("cycle_stage"),
+            "is_structural_decline": sa.get("is_structural_decline", False),
             "track_a_score": sa.get("track_a_masters", {}).get("score"),
             "track_b_score": sa.get("track_b_pure_ai", {}).get("score"),
             "targets": sa.get("targets"), "outlook": sa.get("outlook")
@@ -1191,8 +1282,14 @@ def main():
         "macro": macro, "raw_metrics": raw_by_tk,
         "analysis": {
             "market_summary": summary_res.get("market_summary", {}),
-            "sector_analyses": summary_res.get("sector_analyses", []),
-            "top_picks": summary_res.get("top_picks", []),
+            "sector_analyses": [
+                {
+                    **sec,
+                    "recommended_stocks": [r for r in (sec.get("recommended_stocks") or []) if r.get("ticker") not in declining_tickers]
+                }
+                for sec in (summary_res.get("sector_analyses") or [])
+            ],
+            "top_picks": [p for p in (summary_res.get("top_picks") or []) if p.get("ticker") not in declining_tickers],
             "stock_analyses": all_stock_analyses
         }
     }

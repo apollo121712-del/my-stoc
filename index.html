@@ -221,11 +221,11 @@
     .svg-chart { width: 100%; height: auto; display: block; background: #12171f; border-radius: 7px; border: 1px solid #262d38; }
 
     .stage-steps {
-      display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin: 7px 0 8px;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin: 7px 0 8px;
     }
     .stage-step {
-      padding: 5px 2px; text-align: center; border-radius: 6px;
-      font-size: 0.66rem; font-weight: 600; line-height: 1.25;
+      padding: 6px 4px; text-align: center; border-radius: 6px;
+      font-size: 0.68rem; font-weight: 600; line-height: 1.25;
       background: #141922; border: 1px solid #2a313c; color: var(--muted);
     }
     .stage-step.active-1 { background: rgba(77,171,247,0.22); border-color: #4dabf7; color: #74c0fc; font-weight: 700; }
@@ -233,13 +233,18 @@
     .stage-step.active-3 { background: rgba(255,92,92,0.22); border-color: #ff5c5c; color: #ff8787; font-weight: 700; }
     .stage-step.active-4 { background: rgba(210,153,34,0.24); border-color: #d29922; color: #f2cc60; font-weight: 700; }
     .stage-step.active-5 { background: rgba(163,113,247,0.22); border-color: #a371f7; color: #d2a8ff; font-weight: 700; }
+    .stage-step.active-6 { background: rgba(248,81,73,0.25); border-color: #f85149; color: #ffa198; font-weight: 700; }
 
     .stage-guide-card {
       background: #131820; border: 1px solid #2b3340; border-radius: 7px;
       padding: 8px 9px; margin-bottom: 7px; font-size: 0.75rem;
     }
+    .stage-guide-card.decline-alert {
+      background: rgba(248, 81, 73, 0.12); border-color: #f85149;
+    }
     .stage-guide-title { font-weight: 700; margin-bottom: 2px; }
     .stage-guide-action { color: var(--green); font-size: 0.73rem; margin-top: 3px; }
+    .stage-guide-action.decline-alert { color: #ff7b72; font-weight: 700; }
 
     .year-strip { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; font-size: 0.7rem; }
     .year-pill { background: var(--card); padding: 2px 6px; border-radius: 5px; border: 1px solid var(--border); }
@@ -544,7 +549,7 @@
   <!-- 📖 지표 산출 공식 & 해설 모달 -->
   <div class="modal-bg" id="glossModal" onclick="if(event.target===this) closeGlossary()">
     <div class="modal">
-      <h3 id="glossHeader">📖 주요 지표 산출 공식 & 5단계 국면 가이드</h3>
+      <h3 id="glossHeader">📖 주요 지표 산출 공식 & 6단계 국면 가이드</h3>
       <div id="glossBody"></div>
       <div class="modal-actions">
         <button class="btn-primary" onclick="closeGlossary()">확인</button>
@@ -1035,12 +1040,18 @@ jobs:
       },
       {
         num: 5, short: '⑤ 하락·조정', full: '⑤ 하락·조정기', cls: 'active-5',
-        summary: '고점 대비 조정이 깊어지며 60일·200일선 아래로 밀려 역배열이 진행되는 약세 구간입니다.',
-        action: '하락 추세가 멈추고 바닥 다지기(①단계) 신호가 나오기 전까지 관망하며 현금을 지키는 구간입니다.'
+        summary: '고점 대비 조정이 깊어지며 60일·200일선 아래로 밀려 역배열이 진행되는 약세 구간입니다. 바닥 다지기(①)로 복귀할지, 구조적 쇠퇴(⑥)로 빠질지 검증이 필요합니다.',
+        action: '하락 추세가 멈추고 매출 방어·바닥 다지기(①단계) 신호가 확인되기 전까지 관망하며 현금을 지킵니다.'
+      },
+      {
+        num: 6, short: '⛔ ⑥ 사양·쇠퇴', full: '⑥ 사양·구조적 쇠퇴기', cls: 'active-6',
+        summary: '대체재 등장·시장 축소 등 산업 구조 변화와 다년간 매출·수익성 역성장이 겹쳐 순환 회복이 제한되는 가치 함정 구간입니다.',
+        action: '주가가 10년 최저점 부근이더라도 저가 분할 매수 및 물타기를 금지하고, 반등 시 비중 축소·관망을 원칙으로 합니다.'
       }
     ];
 
     function getStageMeta(stageStr = '') {
+      if (stageStr.includes('⑥') || stageStr.includes('사양') || stageStr.includes('쇠퇴')) return STAGE_INFO[5];
       if (stageStr.includes('①') || stageStr.includes('침체') || stageStr.includes('바닥')) return STAGE_INFO[0];
       if (stageStr.includes('②') || stageStr.includes('회복') || stageStr.includes('초기')) return STAGE_INFO[1];
       if (stageStr.includes('③') || stageStr.includes('확장')) return STAGE_INFO[2];
@@ -1099,11 +1110,11 @@ jobs:
         tip: '실적이 탄탄한데 MDD가 -30% 이하라면 중장기 가격 메리트가 생겼을 수 있습니다.'
       },
       CYCLE: {
-        title: '🔄 10년 장기 파동 & 5단계 국면 가이드',
-        formula: '파동 위치(%) = ((현재가 - 10년 최저가) ÷ (10년 최고가 - 10년 최저가)) × 100',
-        desc: '최근 10년 월봉 주가 파동과 12개월·36개월 장기 추세선을 종합해 5단계로 구분합니다.<br><br>' +
-              STAGE_INFO.map(st => `<strong>${st.full}</strong>: ${st.summary}<br><span style="color:#3fb950;">→ 전략: ${st.action}</span>`).join('<br><br>'),
-        tip: '흰색 월봉 주가가 보라색 36개월 장기추세선을 상향 돌파할 때가 장기 대세 상승의 핵심 변곡점입니다.'
+        title: '🔄 10년 장기 파동 & 6단계 국면(사양산업 차단) 가이드',
+        formula: '파동 위치(%) = ((현재가 - 10년 최저가) ÷ (10년 최고가 - 10년 최저가)) × 100 + 구조적 쇠퇴 필터',
+        desc: '최근 10년 월봉 주가 파동, 36개월 장기추세선, 그리고 <strong>다년간 매출·수익성 추이 및 산업 해자</strong>를 교차 검증해 6단계로 구분합니다. ⑤ 하락기 이후 매출·체력이 유지되는 시클리컬 업종은 ① 침체·바닥기로 전환되지만, 구조적 수요가 사라지는 사양산업은 ⑥ 사양·구조적 쇠퇴기로 분류되어 매수를 차단합니다.<br><br>' +
+              STAGE_INFO.map(st => `<strong>${st.full}</strong>: ${st.summary}<br><span style="color:${st.num===6?'#ff7b72':'#3fb950'};">→ 전략: ${st.action}</span>`).join('<br><br>'),
+        tip: '⑤단계 이후 ① 침체·바닥기로 전환되는 종목만 분할 매수를 검토하고, ⛔ ⑥ 사양·구조적 쇠퇴기 종목은 저가 매수를 피하세요.'
       },
       CHART: {
         title: '📈 60일 주가 & 주체별·Total 수급 연동 차트',
@@ -1153,7 +1164,7 @@ jobs:
         header.textContent = GLOSSARY[key].title;
         body.innerHTML = renderOne(GLOSSARY[key]);
       } else {
-        header.textContent = '📖 주요 지표 산출 공식 & 5단계 국면 가이드';
+        header.textContent = '📖 주요 지표 산출 공식 & 6단계 국면 가이드';
         body.innerHTML = Object.values(GLOSSARY).map(renderOne).join('');
       }
       document.getElementById('glossModal').classList.add('open');
@@ -1187,7 +1198,7 @@ jobs:
       if (text.includes('강력') || text.includes('공격') || text.includes('확장') || text.includes('상승 우세')) return 'b-strong';
       if (text.includes('관심') || text.includes('매수') || text.includes('회복') || text.includes('바닥')) return 'b-interest';
       if (text.includes('관망') || text.includes('중립') || text.includes('조정') || text.includes('횡보')) return 'b-hold';
-      if (text.includes('함정') || text.includes('주의') || text.includes('방어') || text.includes('성숙') || text.includes('과열') || text.includes('하락')) return 'b-warn';
+      if (text.includes('함정') || text.includes('주의') || text.includes('방어') || text.includes('성숙') || text.includes('과열') || text.includes('하락') || text.includes('사양') || text.includes('쇠퇴')) return 'b-warn';
       return 'b-neutral';
     }
 
@@ -1740,6 +1751,11 @@ jobs:
         const stageMeta = getStageMeta(cycleStage);
         const cardId = 'stock-card-' + String(s.ticker || '').replace(/[^a-zA-Z0-9_-]/g, '_');
 
+        const isDeclineStage = (stageMeta.num === 6) || (s.is_structural_decline === true);
+        const declineReasons = m.decline_reasons || [];
+        const declineTagHtml = (isDeclineStage && declineReasons.length)
+          ? `<div style="margin-top:4px; font-size:0.7rem; color:#ffa198;">⚠️ 감지 근거: ${declineReasons.join(' · ')}</div>`
+          : '';
         const stageStepsHtml = `
           <div class="stage-steps">
             ${STAGE_INFO.map(st => `
@@ -1747,10 +1763,11 @@ jobs:
                 ${st.short}
               </div>`).join('')}
           </div>
-          <div class="stage-guide-card">
+          <div class="stage-guide-card ${isDeclineStage ? 'decline-alert' : ''}">
             <div class="stage-guide-title">📍 현재 국면 [${stageMeta.full}] 해설</div>
             <div style="color:#c9d1d9;">${stageMeta.summary}</div>
-            <div class="stage-guide-action">🧭 실전 전략: ${stageMeta.action}</div>
+            ${declineTagHtml}
+            <div class="stage-guide-action ${isDeclineStage ? 'decline-alert' : ''}">🧭 실전 전략: ${stageMeta.action}</div>
           </div>`;
 
         const longChartHtml = renderLongCycleChart(m.chart_10y);
@@ -1859,7 +1876,7 @@ jobs:
 
             <div class="panel-box">
               <div class="panel-head">
-                <span>🔄 ${periodLabel} 장기 사이클 파동 & 5단계 국면 <span class="help-q" onclick="openGlossary('CYCLE')">?</span></span>
+                <span>🔄 ${periodLabel} 장기 사이클 파동 & 6단계 국면 <span class="help-q" onclick="openGlossary('CYCLE')">?</span></span>
                 <span style="font-size:0.71rem;color:var(--muted);">파동 위치 ${posLong}% · ${m.trend || '-'}</span>
               </div>
               ${stageStepsHtml}
