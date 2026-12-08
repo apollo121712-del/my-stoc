@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08 20:58 KST",
+  "updated_at": "2026-12-08 22:01 KST",
   "mode": "post_market",
   "mode_label": "장마감 심층 리포트",
   "model_used": "gemini-3-flash-preview",
@@ -46,10 +46,10 @@
       "pos_52w_pct": 28.9
     },
     "USD_KRW": {
-      "price": 1320.19,
+      "price": 1319.27,
       "prev_close": 1315.91,
-      "change_pct": 0.33,
-      "pos_52w_pct": 1.8
+      "change_pct": 0.26,
+      "pos_52w_pct": 1.4
     }
   },
   "raw_metrics": {
@@ -62,7 +62,7 @@
       "prev_close": 268000.0,
       "change_pct": 0.75,
       "market_status": "CLOSE",
-      "price_updated_at": "20:58",
+      "price_updated_at": "22:01",
       "ma20": 266768.0,
       "ma60": 302532.0,
       "ma200": 442434.0,
@@ -928,7 +928,7 @@
         "close": [
           104300.0,
           99657.0,
-          106800.0,
+          106801.0,
           112516.0,
           102871.0,
           116445.0,
@@ -951,7 +951,7 @@
           78699.0,
           79068.0,
           89812.0,
-          98149.0,
+          98148.0,
           95875.0,
           90569.0,
           104970.0,
@@ -1329,7 +1329,7 @@
       "prev_close": 15320.0,
       "change_pct": 3.98,
       "market_status": "CLOSE",
-      "price_updated_at": "20:58",
+      "price_updated_at": "22:01",
       "ma20": 15606.0,
       "ma60": 17591.0,
       "ma200": 23508.0,
@@ -2592,7 +2592,7 @@
       "prev_close": 26100.0,
       "change_pct": 4.6,
       "market_status": "CLOSE",
-      "price_updated_at": "20:58",
+      "price_updated_at": "22:01",
       "ma20": 24838.0,
       "ma60": 34768.0,
       "ma200": 48214.0,
@@ -3831,20 +3831,7 @@
         "ma36_diff_pct": -14.0,
         "slope_6m_pct": -46.5
       },
-      "news": [
-        {
-          "title": "한화그룹 주가 끌어올린 방산과 조선…한화솔루션 태양광도 반등할까 - 핀포인트뉴스",
-          "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5uZGVSeDlKOER0S2ZDVGNjZ25jWlBkX3hqU1JEcnVIcGlINlI3S3N0aXpuaFhjU0U3QjFwQ2lkMk1DQUUwcHRYTjlOdURGaG9TWmVtdFZBRjJxdUFxOU5vS3U0MkZHd2JKdHNWcnMtczZOYW_SAXdBVV95cUxPTG5ubDJxNmw2RVZTQlpHVDFpcWlQWV9qVzFSZl9aaER2UVV3eEVsWVVqdFlPZkpNMlZHTDBITHFySjU0VVl0R2ZKQ25qZmZvM1IzMXk5bFVqd1JtTHRLd0h6NzZmUTdrU25odW1nckJxdjdfZjVwcw?oc=5"
-        },
-        {
-          "title": "[장중수급포착] 한화엔진, 기관 7일 연속 순매수행진... 주가 +5.72% - 뉴스핌",
-          "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBNbWRJQklPSUlZVVlEY1M0a1BwWEZrZXFOejBYX0wzR0hIbmpOTnJWcXpnT00xSzB4UzB1TzVWNkp6dEViSnd6UFgtX1BBdnJ6em9LT25pWDhPdHJU?oc=5"
-        },
-        {
-          "title": "목표가 낮춰도 주가의 두 배…괴리율 벌어진 선박엔진株 - 서울경제",
-          "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBWMkU0TUZ4RW9qVWtMSTVGWlJVMVpxYnhPb0hBQU9MQ0ZsSkwyLXh3NGF6RThMWlhaaGdTMnZHYlVaTTBZRXY0UnNuQ1hUMzdjdVHSAVNBVV95cUxOMnZQX3B5Y2RDcEp1eXRxemNRWVJVX0x2UlYtRVdqbzA0YU9LLTViajg0RmszYUwxc0xoMUFKbTc3Q05IbFFGaWdpaktId1BoOG1FNA?oc=5"
-        }
-      ],
+      "news": [],
       "pre_signals": [
         "[주의] 외국인 10일 연속 순매도"
       ]
@@ -3858,7 +3845,7 @@
       "prev_close": 185500.0,
       "change_pct": 0.38,
       "market_status": "CLOSE",
-      "price_updated_at": "20:58",
+      "price_updated_at": "22:01",
       "ma20": 190625.0,
       "ma60": 222668.0,
       "ma200": 239619.0,
@@ -5100,8 +5087,8 @@
           "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1jUUFmWW04ajQtUDF2RkFFY1ZjLWdLVXVaWV9SVEVrcWlyTm53bEc0LVB2VHZhdWV4LXJfSWd4QzNzWU5LbzdRZ181c3hGS29nZWxnM19PV0F3TlU?oc=5"
         },
         {
-          "title": "번스타인, 삼성전자·SK하이닉스 목표가 대폭 하향 - Chosunbiz",
-          "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxObHZQZXZGMFBQZ014VWU2bWNReVdjX3pKc2lXbi04VnFDaHNLaWhHX2Nxbi1icjZTaEwxdWx2Y25ZVWFQX2t2QUV6bWFabC00MWpJbHQtNjZfZE9wUDMzczBwWDBxSGstR29DdjRMenEtTVlLQXpESWlIZGhXRkN0MWptSkJFUnhu0gGcAUFVX3lxTE1JWmd1S3VlbUJJbFF3VEhvUzdrWTI3Qmg4WmUwYlRIM0owbFBzY3AwWkxjbjhnd0c1YjNFcDAwYmMxRlZMTExNeDJMQm0zbzdLVmxpdDBYYnUyd1dYbllYQXFXTHllNDl5ci1YdERtQjdSNGVJTGlya2U3QWdVQUE3WmFXTEp1NXU4TVFtN0hHcU9tSUtWdG5LcFRnZw?oc=5"
+          "title": "'삼성전자 목표주가 44만→23만원'…메모리값 정점 찍었다는 글로벌 IB - 파이낸셜뉴스",
+          "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5sbF95LWJoWU1aSi1mTTBOMDZlWjlvMmFGeHpGcFZLSWUyT3FObzlQR0hQb1h2VUIyVUJZMWk4SGNzbG1BUU9PZ0RvWmpEUmJSeVd1VXFLRkFadw?oc=5"
         },
         {
           "title": "목표가 반토막에도 삼성전자 담은 초고수 [주식 초고수는 지금] - 매일경제",
@@ -5123,7 +5110,7 @@
       "prev_close": 1234000.0,
       "change_pct": 2.19,
       "market_status": "CLOSE",
-      "price_updated_at": "20:58",
+      "price_updated_at": "22:01",
       "ma20": 1173110.0,
       "ma60": 1396487.0,
       "ma200": 1520007.0,
@@ -6004,7 +5991,7 @@
           82950.0,
           76111.0,
           76644.0,
-          73713.0,
+          73714.0,
           64921.0,
           60569.0,
           61813.0,
@@ -6023,10 +6010,10 @@
           86625.0,
           86072.0,
           80917.0,
-          76683.0,
+          76682.0,
           77051.0,
           75025.0,
-          78340.0,
+          78339.0,
           76222.0,
           69134.0,
           77327.0,
@@ -6057,7 +6044,7 @@
           78581.0,
           80767.0,
           71544.0,
-          84422.0,
+          84421.0,
           85280.0,
           84810.0,
           85671.0,
@@ -6072,7 +6059,7 @@
           129886.0,
           150617.0,
           176752.0,
-          168253.0,
+          168252.0,
           182740.0,
           228715.0,
           188194.0,
@@ -6359,20 +6346,7 @@
         "ma36_diff_pct": 91.6,
         "slope_6m_pct": -51.5
       },
-      "news": [
-        {
-          "title": "번스타인, 삼성전자·SK하이닉스 목표가 대폭 하향 - Chosunbiz",
-          "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxObHZQZXZGMFBQZ014VWU2bWNReVdjX3pKc2lXbi04VnFDaHNLaWhHX2Nxbi1icjZTaEwxdWx2Y25ZVWFQX2t2QUV6bWFabC00MWpJbHQtNjZfZE9wUDMzczBwWDBxSGstR29DdjRMenEtTVlLQXpESWlIZGhXRkN0MWptSkJFUnhu0gGcAUFVX3lxTE1JWmd1S3VlbUJJbFF3VEhvUzdrWTI3Qmg4WmUwYlRIM0owbFBzY3AwWkxjbjhnd0c1YjNFcDAwYmMxRlZMTExNeDJMQm0zbzdLVmxpdDBYYnUyd1dYbllYQXFXTHllNDl5ci1YdERtQjdSNGVJTGlya2U3QWdVQUE3WmFXTEp1NXU4TVFtN0hHcU9tSUtWdG5LcFRnZw?oc=5"
-        },
-        {
-          "title": "'미국 반도체주보다 낫다'…월가가 찍은 한국 기업 정체 - 한국경제",
-          "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFAtZlJCcWZ0UVZEYXRtU3BQcEhtdkNpYlkwWVZtWEs4SHA4VnJESzZoS2xXMHB2SFJQcDlMSGlDUEwxdExvMDl6QjNJVFkxNnZjRm10MjB0VUE0dw?oc=5"
-        },
-        {
-          "title": "다시 돌아온 AI 우려…SK하이닉스 주가, 자사주 매입이 떠받칠까 - 연합인포맥스",
-          "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9JdXdOQm5mSVRwTDR6b3pjZFZiQjVENTl0cXF1bjNBeVBrdXNXcmVzMjVaUFZORU9BQU1Yamh0RW54Mmk4M0NHaHYxRXBleVBPQVpRSW01NXh2WUE5ZXRzMFZGcERyVzRNMlI0a1lVU08?oc=5"
-        }
-      ],
+      "news": [],
       "pre_signals": [
         "[주의] 외국인 4일 연속 순매도"
       ]
@@ -6386,7 +6360,7 @@
       "prev_close": 96100.0,
       "change_pct": 6.56,
       "market_status": "CLOSE",
-      "price_updated_at": "20:58",
+      "price_updated_at": "22:01",
       "ma20": 85065.0,
       "ma60": 87574.0,
       "ma200": 100547.0,
@@ -7651,7 +7625,7 @@
       "prev_close": 5910.0,
       "change_pct": 1.18,
       "market_status": "CLOSE",
-      "price_updated_at": "20:58",
+      "price_updated_at": "22:01",
       "ma20": 5568.0,
       "ma60": 6274.0,
       "ma200": 7321.0,
@@ -8875,20 +8849,7 @@
         "ma36_diff_pct": -3.6,
         "slope_6m_pct": -11.4
       },
-      "news": [
-        {
-          "title": "씽크풀 : 제룡산업(147830)밀릴때마다 물량 모아둘 기회로 보이며 이후 전망 및 대응전략. - ThinkPool",
-          "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE14a1lRQnZfbC1GdU1zX2V1R1ZjR3d3MWE0VVRQdFdHQUZBazFPaU81UjFTRGJIaE9HZk5HVk1mOTU3Sm10THN5bkNVT3hLSG9yekYtbzc3dTl5RldZ?oc=5"
-        },
-        {
-          "title": "제룡산업 2일 8.2% 상승…거래량 359만주 - 비건뉴스",
-          "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBHTS1WOC1NcGdQWkN2QWdqSl96cUYxb3d3QVBuMUpERXZxSklhVHoyei1TdmJjQ2M5dTRVQVNWQVY0VVk4dVhjaWxZT2xnMnVVaW4wMUVmaFdjdGRESk05UlBzbDhkQQ?oc=5"
-        },
-        {
-          "title": "제룡산업, 보통주 1주당 300원 현금배당 결정 - 디지털투데이",
-          "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBCVTZ1ZTVBWmtRX09BSjFqLV9sTlU1ZGtxZkZCR0hlSmJia3kzbWJCMnRpOF9SQ3VYeEQ0R3ZYNUpiem1qSl9pczVTT2pFUHBCMHp6VUt2UFJyWWJtRkM3czNrX0hlVTY3WU9uRVBLb29DSFU?oc=5"
-        }
-      ],
+      "news": [],
       "pre_signals": [
         "[매수] 외국인 4일 연속 순매수"
       ]
@@ -8902,7 +8863,7 @@
       "prev_close": 1329.0,
       "change_pct": 1.58,
       "market_status": "CLOSE",
-      "price_updated_at": "20:58",
+      "price_updated_at": "22:01",
       "ma20": 1239.0,
       "ma60": 1426.0,
       "ma200": 4631.0,
@@ -9841,7 +9802,7 @@
       "prev_close": 59800.0,
       "change_pct": 6.86,
       "market_status": "CLOSE",
-      "price_updated_at": "20:58",
+      "price_updated_at": "22:01",
       "ma20": 51170.0,
       "ma60": 56888.0,
       "ma200": 89932.0,
@@ -11106,7 +11067,7 @@
       "prev_close": 153000.0,
       "change_pct": -0.07,
       "market_status": "CLOSE",
-      "price_updated_at": "20:58",
+      "price_updated_at": "22:01",
       "ma20": 129435.0,
       "ma60": 161083.0,
       "ma200": 190928.0,
@@ -12352,8 +12313,8 @@
           "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE00WjgtRjJPaE5qcWFZcFhYb2R1QW00cTRpTVhCQ3h0QTQ3RlBLSkxMczF5RU91dGVrcndLYTN6MEkxdmdzLVc2N0pKcElYUmwxQTV0Mk14X3A4QQ?oc=5"
         },
         {
-          "title": "LS ELECTRIC 주가, 12월 7일 장중 156,000원 0.19% 상승 - 중앙이코노미뉴스",
-          "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE9JQWdMNnYtaFJEeDVLcXgwenJLNEw5U3g1M0FXWVVjUFJ3MFVLX25mbExRWDJDT0w5YmhQMmJIZWxJelZqSUc0bVJrNWRGS0k4UXBldUptWmg3elV2QkdRdmVwSExvQTZJRGJEeXdaQVNidw?oc=5"
+          "title": "[Hot 종목 체크] LS일렉트릭, 美 AIDC 단납기 배전 수주로 내년 실적 고성장할까 - 데일리인베스트",
+          "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5PU1NXMl94UV9mclZ6T1o5V3pubGUxMHlqX0JpMGxYWEl4UW5sUkpfd2htbkpZSmdFaURjb3RCNmE4Z3dXWWpoS0ExQ2tYT3VwTFNaLVhCWDJEUzdCeEg3SW5ZQ1Q4WGRVVnpB0gFvQVVfeXFMTjVHcVFxUXZRYnZMWWlhcUNFdkZNcElwZnlRYzk0UkNOc3VNMFU3MXgyWkRHb29VM2M1UVZFeHdrR0FwZlUzZ0tPT2RYU1h1Y1lYRllBeDVKb3JGTjNZcFlZVzdDTFdJRW55REs5LUpj?oc=5"
         }
       ],
       "pre_signals": [
@@ -12369,7 +12330,7 @@
       "prev_close": 3570.0,
       "change_pct": 2.94,
       "market_status": "CLOSE",
-      "price_updated_at": "20:58",
+      "price_updated_at": "22:01",
       "ma20": 3079.0,
       "ma60": 4042.0,
       "ma200": 6478.0,
@@ -13600,12 +13561,12 @@
       },
       "news": [
         {
-          "title": "오르비텍 주가, 급등세... 이유는? - 금강일보",
-          "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE02LWVDZ3VtQWo1NVNhT1hjMTgyUy1kNm5IcllUMG9mTFVEalRaYlh5MWxLakNwMFpQSmlYLVhLd0txcnFIbnQ5dXFwQ0hVRWpVU3pjWTFOTENhdWRUUXdVbzZaNlNvVldNdXc?oc=5"
-        },
-        {
           "title": "[특징주] 알멕, 오르비텍 항공사업부 인수…주가 24% 급등 - 뉴스드림",
           "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9YN0lMX3JZUUVRYnhEUjE4QzcwS3JncDJkOXR1Z3pvWThrQW9yWXQ1XzZWQXBVUktIdkF0LWkzQ1pJeU1MeUo5NkZfRDlZaFpHbFQ1amYxNEpjNTU5STdzZWxpQUthSVV3THfSAW5BVV95cUxNRV9QdHNwQ0lRU1FXRGVQcVBObWhPUXlLX1N0R3MtSWlkU0pRRnN4R0xnb3VGQlg0ejJWU0pGWTZOTFRhLUdoRzdPcGVGemVwZkZfX3E3VktKSi00eV9VcmdXNjVicFRiSnVCaURSZw?oc=5"
+        },
+        {
+          "title": "오르비텍 주가, 급등세... 이유는? - 금강일보",
+          "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE02LWVDZ3VtQWo1NVNhT1hjMTgyUy1kNm5IcllUMG9mTFVEalRaYlh5MWxLakNwMFpQSmlYLVhLd0txcnFIbnQ5dXFwQ0hVRWpVU3pjWTFOTENhdWRUUXdVbzZaNlNvVldNdXc?oc=5"
         },
         {
           "title": "[특징주] 알멕, 오르비텍 항공사업부 인수.. 16% '급등' - 글로벌이코노믹",
@@ -13626,7 +13587,7 @@
       "prev_close": 28150.0,
       "change_pct": 14.39,
       "market_status": "CLOSE",
-      "price_updated_at": "20:58",
+      "price_updated_at": "22:01",
       "ma20": 27900.0,
       "ma60": 29155.0,
       "ma200": 32648.0,
@@ -14895,7 +14856,7 @@
       "prev_close": 7980.0,
       "change_pct": 4.01,
       "market_status": "CLOSE",
-      "price_updated_at": "20:58",
+      "price_updated_at": "22:01",
       "ma20": 8300.0,
       "ma60": 9241.0,
       "ma200": 10158.0,
@@ -16162,7 +16123,7 @@
       "prev_close": 53400.0,
       "change_pct": 3.37,
       "market_status": "CLOSE",
-      "price_updated_at": "20:58",
+      "price_updated_at": "22:01",
       "ma20": 50025.0,
       "ma60": 61348.0,
       "ma200": 78536.0,
@@ -17398,20 +17359,7 @@
         "ma36_diff_pct": -26.9,
         "slope_6m_pct": -14.3
       },
-      "news": [
-        {
-          "title": "구리·방산사업 풍산 주가 '반토막' 왜 - CNews",
-          "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5PRmFkN285ZFhwem5nU0R2RU5nQ215TktLX0RZb1FvWF8zUjZ5LU1GbGpDdVFaMHVBVkZBQUs2SWo5aG9hdm5KR0FvMVlFT21QWnQzUkowOHNwZFA2Z3luUGZWdHE3WjNVWmRNYzZHQWRnbEVQb2dN?oc=5"
-        },
-        {
-          "title": "[장중수급포착] 풍산, 외국인 9일 연속 순매수행진... 주가 +3.78% - 뉴스핌",
-          "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBDQlBUMnB2UVNZdUFOS2FQekJINjhCT1dIOUFJLW01MWl6cWZlRGFmWnpkamN1Q1UxX2NfWnhRcEoySHZWZzRfMld0QlJ5TVA5cmo4MlhVUHRfVHBJ?oc=5"
-        },
-        {
-          "title": "풍산, 2Q 실적 큰 폭 개선…동가격 급등 수혜-하나 - 증권플러스",
-          "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9fY2NyRDdoOEFkNUgxLWJ3bmVtQmdEOHhMbktsM0NHQkxMOVlMTm1GY2o4V0o2MTFka2lTUlNRWFNRZDkyTklwOGRRV2pncU5pd085NjBWaw?oc=5"
-        }
-      ],
+      "news": [],
       "pre_signals": [
         "[매수] 저PBR 구간 (0.62배)"
       ]
@@ -17425,7 +17373,7 @@
       "prev_close": 31600.0,
       "change_pct": 0.47,
       "market_status": "CLOSE",
-      "price_updated_at": "20:58",
+      "price_updated_at": "22:01",
       "ma20": 30240.0,
       "ma60": 32291.0,
       "ma200": 34491.0,
@@ -18689,7 +18637,7 @@
       "prev_close": 252000.0,
       "change_pct": 3.37,
       "market_status": "CLOSE",
-      "price_updated_at": "20:58",
+      "price_updated_at": "22:01",
       "ma20": 256450.0,
       "ma60": 330167.0,
       "ma200": 485522.0,
@@ -19724,7 +19672,7 @@
       "prev_close": 48850.0,
       "change_pct": 3.79,
       "market_status": "CLOSE",
-      "price_updated_at": "20:58",
+      "price_updated_at": "22:01",
       "ma20": 46192.0,
       "ma60": 60117.0,
       "ma200": 96280.0,
@@ -20963,20 +20911,7 @@
         "ma36_diff_pct": -30.9,
         "slope_6m_pct": -49.5
       },
-      "news": [
-        {
-          "title": "한화오션 효과 희석되는데…수은에 부담 더 얹은 정부 - 딜사이트",
-          "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE0yVWM0c253bjR6X040R3ZhaC0tc1NsU0l5ZXpib0FUM2xmOFdMYldIamIyd3lkWG9EeUxJU04xN3o2eDFoNkgyTWtDY2xoekU?oc=5"
-        },
-        {
-          "title": "[장중수급포착] 한화오션, 기관 5일 연속 순매수행진... 주가 +2.14% - 뉴스핌",
-          "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1pdW5GVmIybmEyUFpTUVZ1UXZ6eUNTaERTRWRONmZKQXg3SWJyNnVuYTZlRzVxNllGMzJLS1U3RWNnQ05WR1JJLU8yYm1zV0xBendMcktEbmg3b0tf?oc=5"
-        },
-        {
-          "title": "한화그룹 주가 끌어올린 방산과 조선…한화솔루션 태양광도 반등할까 - 핀포인트뉴스",
-          "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9Mbm5sMnE2bDZFVlNCWkdUMWlxaVBZX2pXMVJmX1poRHZRVXd4RWxZVWp0WU9mSk0yVkdMMEhMcXJKNTRVWXRHZkpDbmpmZm8zUjMxeTlsVWp3Um1MdEt3SHo3NmZRN2tTbmh1bWdyQnF2N19mNXBz0gF3QVVfeXFMT0xubmwycTZsNkVWU0JaR1QxaXFpUFlfalcxUmZfWmhEdlFVd3hFbFlVanRZT2ZKTTJWR0wwSExxcko1NFVZdEdmSkNuamZmbzNSMzF5OWxVandSbUx0S3dIejc2ZlE3a1NuaHVtZ3JCcXY3X2Y1cHM?oc=5"
-        }
-      ],
+      "news": [],
       "pre_signals": [
         "[매수] 외국인+기관 20일 쌍끌이"
       ]
@@ -20990,7 +20925,7 @@
       "prev_close": 517000.0,
       "change_pct": 0.39,
       "market_status": "CLOSE",
-      "price_updated_at": "20:58",
+      "price_updated_at": "22:01",
       "ma20": 459925.0,
       "ma60": 415042.0,
       "ma200": 539100.0,
@@ -22054,7 +21989,7 @@
       "prev_close": 54900.0,
       "change_pct": 6.56,
       "market_status": "CLOSE",
-      "price_updated_at": "20:58",
+      "price_updated_at": "22:01",
       "ma20": 53198.0,
       "ma60": 59669.0,
       "ma200": 80491.0,
@@ -22971,12 +22906,12 @@
           "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE91Y3VLdFpuRmM0LVNTVVFxTmk4dERjOHk5Y19CeVl2Q29lSjVWemRhbTl6TWtNZFA5Mk9BOGx4MUh3X2NhV1plRGJJUVROTUNLT3BOUzlCSzlNa2xX?oc=5"
         },
         {
-          "title": "iM증권 '두산로보틱스 목표주가 하향, 2028년부터 분기 흑자 가능할 것' - 비즈니스포스트",
-          "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE50QzEtQkoyVndQaGJMLVVXZUpIS0JHTHp2cHlvVTducTVQR3pOTmRfeTZEVmZzenFIemZQZUFHeE1UYUxVYnhmZ0ducU5FUk1acHh2eTdBWExLemtOVnFFczJGTzltMjV4VlZkdFVqTlVlaWM?oc=5"
-        },
-        {
           "title": "DS증권, 두산로보틱스 목표가↓…'외형성장 방향성은 유효' - 연합뉴스",
           "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBvQXJlUnRjN0VtMkMyc2NTUF9wYnl4UXF2VUtzbHI3NV9hUU5ubUt5VERYWFdtbTJwckk4bjJFamJXYXZUNDRaWjNHQ2VpX2tGYlIxYmdoXzV3QVnSAWBBVV95cUxQejR2Qld6SndNU29tRk9lT0VSNThSTXI1THd2TkpscXo3WlJmMnhwS1pUMnI4clA2anZIZzJIZGJUMVU2ZjRuNFE0UGtXRlRyMVNhcHZaY0JQcndpT2VuUF8?oc=5"
+        },
+        {
+          "title": "iM증권 '두산로보틱스 목표주가 하향, 2028년부터 분기 흑자 가능할 것' - 비즈니스포스트",
+          "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE50QzEtQkoyVndQaGJMLVVXZUpIS0JHTHp2cHlvVTducTVQR3pOTmRfeTZEVmZzenFIemZQZUFHeE1UYUxVYnhmZ0ducU5FUk1acHh2eTdBWExLemtOVnFFczJGTzltMjV4VlZkdFVqTlVlaWM?oc=5"
         }
       ],
       "pre_signals": [
@@ -22993,7 +22928,7 @@
       "prev_close": 267000.0,
       "change_pct": 4.87,
       "market_status": "CLOSE",
-      "price_updated_at": "20:58",
+      "price_updated_at": "22:01",
       "ma20": 266100.0,
       "ma60": 268150.0,
       "ma200": 266456.0,
@@ -24147,7 +24082,7 @@
       "news": [
         {
           "title": "AI 소프트웨어부터 로봇까지…셀바스AI·로보티즈 주가 '기세등등' - 핀포인트뉴스",
-          "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9Ed0NieTZRMzdoZHJpTS1Kd0dFOUliZDFVVXBWRUdMckdjeGVBSV9aTG1aZEEzZ2lUOENWbF9xOVRkNVRaMDFsdUp4QWZyQUdFdUxLd2pVbXVwWks1dmpvRUpFNXFGT0twQjVuLURtWk9ITm_SAXdBVV95cUxQMkhsWi1mcUpmVXByelJweWpzbWlTZm9MZEFkbzZId3NrTUcxTE03LUZQSXlObXU4QzVraEllYVZjRC04RmxzZlZqOW5kUjMxeUhLSEV0aXlJWUYtczc3TjVoNnVjZTUzYWRXNktsWG1wemtPUWdabw?oc=5"
+          "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTFAySGxaLWZxSmZVcHJ6UnB5anNtaVNmb0xkQWRvNkh3c2tNRzFMTTctRlBJeU5tdThDNWtoSWVhVmNELThGbHNmVmo5bmRSMzF5SEtIRXRpeUlZRi1zNzdONWg2dWNlNTNhZFc2S2xYbXB6a09RZ1pv0gF3QVVfeXFMUDJIbFotZnFKZlVwcnpScHlqc21pU2ZvTGRBZG82SHdza01HMUxNNy1GUEl5Tm11OEM1a2hJZWFWY0QtOEZsc2ZWajluZFIzMXlIS0hFdGl5SVlGLXM3N041aDZ1Y2U1M2FkVzZLbFhtcHprT1FnWm8?oc=5"
         },
         {
           "title": "[리포트 브리핑]로보티즈, '액추에이터 초과수요 지속, 증설로 27년 흑자전환' 목표가 384,000원 - 미래에셋증권 - 뉴스핌",
@@ -24171,7 +24106,7 @@
       "prev_close": 49550.0,
       "change_pct": 0.2,
       "market_status": "CLOSE",
-      "price_updated_at": "20:58",
+      "price_updated_at": "22:01",
       "ma20": 45545.0,
       "ma60": 61768.0,
       "ma200": 84809.0,
@@ -25419,8 +25354,8 @@
           "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5MdEJCajh3UFlaQ1E3UFZXZ3NWTVRZUVNLZldtYm81ZFFSNXBocUxaT29JS1lJUXhrSUlkc3dtNWNVX05yYkpFQVlRQ2lyOVBsWWdLcXo4Z1lfSWxRZVlqOGdIaGotOEs5d2twZFVVY2t3Yms?oc=5"
         },
         {
-          "title": "두산에너빌리티 주가 하락 중 - 아시아뉴스통신",
-          "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5ycHRHbi1JNmxma0NFZVE4TTJCTUZPaDFKUnBRRTZIUlE0akQtTzBKamNOcXpQeEhydWhVVXpNajVWRXJ3Z1dvZDF1VjRnbldaQ2tjU21lb0ZKX2Ex?oc=5"
+          "title": "[장중수급포착] 두산에너빌리티, 외국인/기관 동시 순매수… 주가 +5.75% - 뉴스핌",
+          "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9EcDV3UnpCYjZtUzY3SVFhVEg0UjRNSTNIOFA0VHhzS2x5NE1EVmlxWVBpUU44bFBsVmJEamR0OXFRNEtpQmlVMkhUcTVWU3hPRTJleHBRRDVZRkNj?oc=5"
         }
       ],
       "pre_signals": [
@@ -25436,7 +25371,7 @@
       "prev_close": 80800.0,
       "change_pct": 1.73,
       "market_status": "CLOSE",
-      "price_updated_at": "20:58",
+      "price_updated_at": "22:01",
       "ma20": 76890.0,
       "ma60": 95342.0,
       "ma200": 123706.0,
@@ -26346,14 +26281,14 @@
           29546.0,
           27897.0,
           28080.0,
-          30782.0,
+          30783.0,
           34888.0,
           37496.0,
           37077.0,
           41036.0,
           46952.0,
           53473.0,
-          54311.0,
+          54312.0,
           50958.0,
           51703.0,
           47884.0,
@@ -26701,7 +26636,7 @@
       "prev_close": 556000.0,
       "change_pct": -2.16,
       "market_status": "CLOSE",
-      "price_updated_at": "20:58",
+      "price_updated_at": "22:01",
       "ma20": 440925.0,
       "ma60": 524648.0,
       "ma200": 820689.0,
@@ -27787,7 +27722,7 @@
           829791.0,
           845202.0,
           869464.0,
-          876470.0,
+          876469.0,
           840024.0,
           813910.0,
           795463.0
@@ -27945,7 +27880,7 @@
       "prev_close": 167500.0,
       "change_pct": 1.61,
       "market_status": "CLOSE",
-      "price_updated_at": "20:58",
+      "price_updated_at": "22:01",
       "ma20": 167785.0,
       "ma60": 201048.0,
       "ma200": 249133.0,
@@ -29208,7 +29143,7 @@
       "prev_close": 52300.0,
       "change_pct": 3.06,
       "market_status": "CLOSE",
-      "price_updated_at": "20:58",
+      "price_updated_at": "22:01",
       "ma20": 50680.0,
       "ma60": 61751.0,
       "ma200": 83337.0,
@@ -30469,7 +30404,7 @@
       "prev_close": 100000.0,
       "change_pct": 0.2,
       "market_status": "CLOSE",
-      "price_updated_at": "20:58",
+      "price_updated_at": "22:01",
       "ma20": 95075.0,
       "ma60": 105358.0,
       "ma200": 137321.0,
@@ -31709,12 +31644,12 @@
       },
       "news": [
         {
-          "title": "하나증권 '전기차 경쟁 강화방안, 내년 현대차·기아 주가에 긍정적' - 연합뉴스",
-          "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE84aTVkSkNXVXV0clVqOXZPOVZLNzlNOEFzcUtkc1hnc1RwbUMzWjV1R0l6WkxoTWl0dEVyODZ3RkZiSjhRb1BlT2paTTNTdkFaMFhaQTdGaU1oNUnSAWBBVV95cUxNS3I0TENyUTg4Y2hGb3d2c0UtbHREUFRUdUZNWURlSm5BelN2OGwyNmxTcUNUa2hqS0FXbWxZNEw2WE9hUWI2ZlJ3TEY1ZHJGWU1kaDYtQnhmT0VMdFZKeV8?oc=5"
-        },
-        {
           "title": "[증시다트] 현대차·기아 목표가 동반 상향…실적 온도차에도 ‘로봇 프리미엄’ 커졌다 - :: 위즈경제 ::",
           "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5lYWZ2b3Q1QWtBQXpXN2tyZUQ0MTlvN2p6TVBRWFd5ZmZRMXpMRU15YXVFaGk1dlZrLTVLQkdzaXQ1MEJlWEg3NHp0VnYtNUJzRnFiVA?oc=5"
+        },
+        {
+          "title": "하나증권 '전기차 경쟁 강화방안, 내년 현대차·기아 주가에 긍정적' - 연합뉴스",
+          "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE84aTVkSkNXVXV0clVqOXZPOVZLNzlNOEFzcUtkc1hnc1RwbUMzWjV1R0l6WkxoTWl0dEVyODZ3RkZiSjhRb1BlT2paTTNTdkFaMFhaQTdGaU1oNUnSAWBBVV95cUxNS3I0TENyUTg4Y2hGb3d2c0UtbHREUFRUdUZNWURlSm5BelN2OGwyNmxTcUNUa2hqS0FXbWxZNEw2WE9hUWI2ZlJ3TEY1ZHJGWU1kaDYtQnhmT0VMdFZKeV8?oc=5"
         },
         {
           "title": "형보다 낫다는데…돈 잘 버는 기아, 주가 웃지 못하는 이유 - 연합인포맥스",
@@ -31735,7 +31670,7 @@
       "prev_close": 343000.0,
       "change_pct": 0.58,
       "market_status": "CLOSE",
-      "price_updated_at": "20:58",
+      "price_updated_at": "22:01",
       "ma20": 344900.0,
       "ma60": 356508.0,
       "ma200": 448976.0,
@@ -32596,7 +32531,7 @@
           "26.12"
         ],
         "close": [
-          224790.0,
+          224789.0,
           206057.0,
           217126.0,
           204780.0,
@@ -32647,7 +32582,7 @@
           232574.0,
           289010.0,
           275812.0,
-          265799.0,
+          265798.0,
           245773.0,
           254875.0,
           266717.0,
@@ -32686,7 +32621,7 @@
           244420.0,
           219019.0,
           205600.0,
-          242023.0,
+          242024.0,
           212192.0,
           209305.0,
           209305.0,
@@ -32998,7 +32933,7 @@
       "prev_close": 709000.0,
       "change_pct": 0.85,
       "market_status": "CLOSE",
-      "price_updated_at": "20:58",
+      "price_updated_at": "22:01",
       "ma20": 659000.0,
       "ma60": 815800.0,
       "ma200": 1085650.0,
@@ -34263,7 +34198,7 @@
       "prev_close": 434500.0,
       "change_pct": -2.07,
       "market_status": "CLOSE",
-      "price_updated_at": "20:58",
+      "price_updated_at": "22:01",
       "ma20": 395650.0,
       "ma60": 510133.0,
       "ma200": 689256.0,
@@ -35501,20 +35436,7 @@
         "ma36_diff_pct": 5.0,
         "slope_6m_pct": -40.8
       },
-      "news": [
-        {
-          "title": "LIG넥스원 주가 폭등에 고민 커진 여의도…'전쟁 모멘텀, 멀티플 올려 잡아야' - 인베스트조선",
-          "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNVVhsTm80MlRnMDZKX2J2RlNLdnI2S0RhSkJxV2hlLWRoWlh4dDdmTHB3dlVNWXE3V3owNVVIT1UxRks0MUx1c2RNQXJCdnoySWFTWXYxNXRNMEc0am9fZGVRUXdILWdJUmIyRkhPVndYTlF1QXdrckFqV3ljUHFvTm1mRQ?oc=5"
-        },
-        {
-          "title": "“천당과 지옥 오갔어요”…주가 요동친 LIG넥스원 [오늘, 이 종목] - 매일경제",
-          "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE8zSEtmVTVSSUtvMVAwc19wbWlWQnRYY2NLbGxaQUp4bnYtYnJzd0JkdHV1THIzaG5URTRiaXhxX1loMkRJek1tem0wV2l6S0h1QXN4Vg?oc=5"
-        },
-        {
-          "title": "LIG넥스원, 천궁-II 수요증가 전망에 주가 '급등' - CNews",
-          "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTFB5SXhfM3FwUnZPVDFraHBnSTFfUks1WEVCUjF6SS1fTHB0c0Fwd1FfZXdFWEF2YkhKZW16RVUtT1FaOU9LWkNOU0I3eGtDS1l5Q3FvOGdjM1RnbzNuWkVhY1EyZzVPVE45bkJqUXVrd19GZEZPRzNF?oc=5"
-        }
-      ],
+      "news": [],
       "pre_signals": [
         "[매수] 외국인+기관 20일 쌍끌이",
         "[매수] 외국인 9일 연속 순매수"
@@ -35529,7 +35451,7 @@
       "prev_close": 69600.0,
       "change_pct": -0.57,
       "market_status": "CLOSE",
-      "price_updated_at": "20:58",
+      "price_updated_at": "22:01",
       "ma20": 66700.0,
       "ma60": 88150.0,
       "ma200": 157296.0,
@@ -36793,7 +36715,7 @@
       "prev_close": 1338000.0,
       "change_pct": 1.42,
       "market_status": "CLOSE",
-      "price_updated_at": "20:58",
+      "price_updated_at": "22:01",
       "ma20": 1356050.0,
       "ma60": 1374860.0,
       "ma200": 1459388.0,
@@ -38054,7 +37976,7 @@
       "prev_close": 217500.0,
       "change_pct": 0.92,
       "market_status": "CLOSE",
-      "price_updated_at": "20:58",
+      "price_updated_at": "22:01",
       "ma20": 214925.0,
       "ma60": 196712.0,
       "ma200": 190947.0,
@@ -38979,14 +38901,14 @@
           124998.0,
           128724.0,
           141968.0,
-          145693.0,
+          145694.0,
           132863.0,
           147763.0,
           157283.0,
           156869.0,
           145280.0,
           158938.0,
-          145693.0,
+          145694.0,
           138482.0,
           141243.0,
           125281.0,
@@ -39296,12 +39218,12 @@
           "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1NU2lYS0h6M3VfMGhRNkFVU3E1bUEtdHVmUEVMVHhsTGQzUlZoanhVSS1iWGVDekVsNVhYV0puSC0zZjNnVldTSEgwZnJwMmhBcHBxV2F3ZWd0QQ?oc=5"
         },
         {
-          "title": "셀트리온 주가 하락 중 - 아시아뉴스통신",
-          "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1SUFR3bnJ4TTB5X0xiU2lYVVNxeWl2d2l1Umt3VEdlcUw3Z2dhRTdfOE5rSGJvTXcwbmpaMnhrWmR2a2tZaEZaSUJhYkpicTd3OVNIZDZYc2FXanJi?oc=5"
-        },
-        {
           "title": "초고수, 셀트리온 담고 삼전닉스 팔았다 [주식 초고수는 지금] - 매일경제",
           "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFAtWVZXTDJwZjR5WlRGa01zN19qU18zdG5EV3RnMkJDaVRXSWpQWFM4YW81N21BSWlGdkdDckxZT3VUX0NnYnJPdzVJNGV2eUlPaFE?oc=5"
+        },
+        {
+          "title": "셀트리온 주가 하락 중 - 아시아뉴스통신",
+          "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1SUFR3bnJ4TTB5X0xiU2lYVVNxeWl2d2l1Umt3VEdlcUw3Z2dhRTdfOE5rSGJvTXcwbmpaMnhrWmR2a2tZaEZaSUJhYkpicTd3OVNIZDZYc2FXanJi?oc=5"
         }
       ],
       "pre_signals": [
@@ -39319,7 +39241,7 @@
       "prev_close": 180600.0,
       "change_pct": 1.16,
       "market_status": "CLOSE",
-      "price_updated_at": "20:58",
+      "price_updated_at": "22:01",
       "ma20": 178465.0,
       "ma60": 216117.0,
       "ma200": 258602.0,
@@ -40582,7 +40504,7 @@
       "prev_close": 149300.0,
       "change_pct": 3.42,
       "market_status": "CLOSE",
-      "price_updated_at": "20:58",
+      "price_updated_at": "22:01",
       "ma20": 151265.0,
       "ma60": 158580.0,
       "ma200": 158475.0,
@@ -40724,14 +40646,14 @@
           },
           {
             "low": 154683.0,
-            "high": 163939.0,
-            "mid": 159311.0,
+            "high": 163940.0,
+            "mid": 159312.0,
             "pct": 24.1,
             "rel_width": 88.0,
             "is_current": false
           },
           {
-            "low": 163939.0,
+            "low": 163940.0,
             "high": 173196.0,
             "mid": 168568.0,
             "pct": 18.3,
@@ -40757,7 +40679,7 @@
         ],
         "poc_price": 150055.0,
         "support_zone": "136,171~145,427원 (8.9%)",
-        "resistance_zone": "154,683~163,939원 (24.1%)"
+        "resistance_zone": "154,683~163,940원 (24.1%)"
       },
       "chart_60d": {
         "dates": [
@@ -41527,7 +41449,7 @@
           44740.0,
           47459.0,
           48947.0,
-          45583.0,
+          45584.0,
           46380.0,
           47885.0,
           50098.0,
@@ -41820,20 +41742,7 @@
         "ma36_diff_pct": 41.7,
         "slope_6m_pct": -1.5
       },
-      "news": [
-        {
-          "title": "주가 뛰자 ‘금융자산 10억’ 부자 54만5000명… 처음으로 인구 1% 넘었다 - 조선일보",
-          "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxORl9wQS1IV2kwcHRyek0waGlzN2RnWlJyQlRMelAyMEVNcFdHb1p6NG5TcFB4NjEwZ2dlNjN4WlpwZ0hpNWNrd0piSmx0Ry1TRWdzTXVTdFZkR3pzcV9OeVpzSHRwM3NhNzczbzJNOHlScS1SN1JGdXhTcFQzMGh5TS0tR3pvTjBOcTI0?oc=5"
-        },
-        {
-          "title": "주가 상승에 ‘금융자산 10억 이상’ 부자 54만명 돌파…역대 최다 - 경기일보",
-          "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9MeTFJdF9qa0xja0o3Um9iT3Ezdm55amxvak9aVlVYbG5JbFpubzVRYTdLZmRfVlNHM2dYQU1iTUZ1bmRjZ3VFV09vWkRDbkwxS0RvNUN0TjNxSU0?oc=5"
-        },
-        {
-          "title": "KB금융, AI·로봇·스테이블코인 등 스타트업 11곳 'KB스타터스' 추가 선정 - 뉴스핌",
-          "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5POGhXWjAwZER6UXczcHI5cnUySGkzbVhKWTc5MXU5TnRqTzhSMmdKT2I3b210YW1ITXp3aFdUaU5vLUxPM3VTbnYtODBrQ1ZJR3NHQ1BmZENVOXNx?oc=5"
-        }
-      ],
+      "news": [],
       "pre_signals": [
         "[매수] 저PBR 구간 (0.89배)"
       ]
@@ -41847,7 +41756,7 @@
       "prev_close": 88800.0,
       "change_pct": 2.93,
       "market_status": "CLOSE",
-      "price_updated_at": "20:58",
+      "price_updated_at": "22:01",
       "ma20": 86780.0,
       "ma60": 94210.0,
       "ma200": 97035.0,
@@ -43113,7 +43022,7 @@
       "prev_close": 128600.0,
       "change_pct": -0.23,
       "market_status": "CLOSE",
-      "price_updated_at": "20:58",
+      "price_updated_at": "22:01",
       "ma20": 125880.0,
       "ma60": 128105.0,
       "ma200": 119312.0,
@@ -44352,20 +44261,7 @@
         "ma36_diff_pct": 19.3,
         "slope_6m_pct": 21.5
       },
-      "news": [
-        {
-          "title": "‘공격적 구조조정 전문가’ 김용범 메리츠 부회장, 특정 인맥으로 자본시장 개혁 추진 논란 - 조선일보",
-          "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQdlpxZUQtR3huQlVzT0xnb2U1T1c1NWtEcEpfQ1BDaTlYbGF2d1NIeFE0STJLelcxUVAzRlpaRW1sbmp5NExVbzRnaUpTeDNKTGVyNFlPdjYxN0E2X084TWx5d1V2TXlVQkNxNXVCTmVSQWU5dzM1eU5VVzMyTUIxSm5rSms3bjlKcnFR?oc=5"
-        },
-        {
-          "title": "메리츠금융지주 주가 하락 중 - 아시아뉴스통신",
-          "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9GRE5YVFlmQXdnMFk4VFFZamloNHhaUjFSWVg1ZTFoU2ttOEdqVVRRU29ETVBLbU81a3ppb3R4VGNMVzJ3N3ZrVjFpT1NCdEQ2RmZDOHRlQ2xvMXAz?oc=5"
-        },
-        {
-          "title": "정부는 왜 김용범 메리츠금융지주 부회장에게 자본시장 개혁을 맡겼을까? - 한국경제",
-          "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1od2M1a0VqQjdpZHZILWVacTEtWl9rOWhVUEUyOVY3MFZTeWdHc0g2NEh5T1BlREZNWVhlREZobzREVlViaE9HUDY2c3RKeWl4ODRTd2pXUFhiZw?oc=5"
-        }
-      ],
+      "news": [],
       "pre_signals": [
         "[매수] 외국인+기관 20일 쌍끌이",
         "[매수] 외국인 8일 연속 순매수",
@@ -44381,7 +44277,7 @@
       "prev_close": 161300.0,
       "change_pct": 0.99,
       "market_status": "CLOSE",
-      "price_updated_at": "20:58",
+      "price_updated_at": "22:01",
       "ma20": 166570.0,
       "ma60": 180120.0,
       "ma200": 205449.0,
@@ -45294,7 +45190,7 @@
           333809.0,
           364951.0,
           366898.0,
-          349867.0,
+          349866.0,
           352786.0,
           406312.0,
           421884.0,
@@ -45307,7 +45203,7 @@
           306480.0,
           331817.0,
           279194.0,
-          280656.0,
+          280655.0,
           233880.0,
           252395.0,
           233880.0,
@@ -45617,20 +45513,7 @@
         "ma36_diff_pct": -20.3,
         "slope_6m_pct": -18.1
       },
-      "news": [
-        {
-          "title": "[리포트 브리핑]NAVER, 'AI 팩토리, 공급 경쟁력 확보에서 수익화 단계로' 목표가 230,000원 - 삼성증권 - 뉴스핌",
-          "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9Ib2p1U2VIQVd0ZllZWkdTdVpZSVpsZ2lWcXdpZDdpWWp2RVZGNFZ1WkhFYXI2R3B0RTB2RnZMekRGRFV0cFZGRG5uOFNFWi1DZVVLVUlRUnJaWkRj?oc=5"
-        },
-        {
-          "title": "NAVER 주가 4.36% 하락…최근 상승분 반납, 16만원선 지킬까 - CBC뉴스",
-          "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE44czNVa0l3WWprRUxjd1FYVG1ycmhzc2ZXeHRjNjFmUG5mZzBwWkpJbVNlM2VCOVBlZHlxNXBDLU5ZLUFSQ0tLb2VaT3NSaDh3bEdXM0daNDhPNFhnbVVyZEZILWZjZXpJ?oc=5"
-        },
-        {
-          "title": "[코스피 현미경 분석] NAVER, 내년 상반기 AIDC 첫 매출로 주가 탄력 받을까 - 데일리인베스트",
-          "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5MU2QxM3VvRkp4QkczNjREYWFoVjZCeUUwNGYweHZGOXlHdmVwMHNwdnlFbG11M1loWC1GcjdtQkloZFR4b1hDTkVNUGlrSTdJcEFaOENKOTVtOFJjUkpjZDlUMWdkS3F4YzB30gFvQVVfeXFMTk9yejJnZUNRbVl6NXRtdmtYSEtDcnB3bXhBMFI1SUFENkNhYUZZek4xdVR1dE1IbktyQXQ3RTUya2RtY29BWkU1OUwxSXdSS0xLdFowdGRIRnhMQXpRcnNWZmdBREhoejYxZVdtQzRz?oc=5"
-        }
-      ],
+      "news": [],
       "pre_signals": [
         "[매수] 외국인 5일 연속 순매수",
         "[주의] 이평선 장기 역배열",
@@ -45647,7 +45530,7 @@
       "prev_close": 30850.0,
       "change_pct": 0.81,
       "market_status": "CLOSE",
-      "price_updated_at": "20:58",
+      "price_updated_at": "22:01",
       "ma20": 31198.0,
       "ma60": 31795.0,
       "ma200": 39561.0,
@@ -46914,7 +46797,7 @@
       "prev_close": 262000.0,
       "change_pct": 7.06,
       "market_status": "CLOSE",
-      "price_updated_at": "20:58",
+      "price_updated_at": "22:01",
       "ma20": 219975.0,
       "ma60": 214845.0,
       "ma200": 202378.0,
@@ -47834,7 +47717,7 @@
           156479.0,
           145594.0,
           138790.0,
-          130172.0,
+          130173.0,
           144107.0,
           129374.0,
           127992.0,
@@ -47868,7 +47751,7 @@
           142455.0,
           141592.0,
           144565.0,
-          148402.0,
+          148403.0,
           137275.0,
           140728.0,
           125410.0,
@@ -48179,7 +48062,7 @@
       "prev_close": 108200.0,
       "change_pct": 1.02,
       "market_status": "CLOSE",
-      "price_updated_at": "20:58",
+      "price_updated_at": "22:01",
       "ma20": 104665.0,
       "ma60": 111910.0,
       "ma200": 145534.0,
@@ -49326,7 +49209,7 @@
           42359.0,
           41511.0,
           40689.0,
-          39846.0,
+          39845.0,
           38894.0,
           37906.0,
           36915.0,
@@ -49417,20 +49300,7 @@
         "ma36_diff_pct": 15.4,
         "slope_6m_pct": -25.3
       },
-      "news": [
-        {
-          "title": "한국항공우주 주가 하락 중 - 아시아뉴스통신",
-          "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5iNjlmNjNUTVg4eXdnWnQ2OHVEVDM4WWw1cHZZYVRLV1k3SWN2QXc2b3hyWDV1RGlTTFhfaDN4TUYzMHp6QWlFT0FIdS0tanBQRzc4R2RsTG5YUW43?oc=5"
-        },
-        {
-          "title": "한국항공우주 주가 장중 11%대 올라, 1조4천억 규모 완제기 신규 수주 성과 - 비즈니스포스트",
-          "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9YZXNSdmlTUDJ4ejBleXJvVF9yMzg3bmNGOWI0MHFWMEQ2TFZrUVUtLWM1UkR1SHktcDVlRjhqMWVMRFlOWExwWVNDbE1KLUdLQ3lOdW5fcVpGTXBYbFZISzRyX09MOEZXd3loNjF3Z2ZpUVk?oc=5"
-        },
-        {
-          "title": "[리포트 브리핑]한국항공우주, '2026년말~2027년은 수주의 소닉붐' 목표가 130,000원 - 메리츠증권 - 뉴스핌",
-          "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5CU3BVTmI1OWZtM0tTU0RGenBMS2lxZkRZaXdFZU51LXpja0NVdG03ZGxSX01RNUloTFJ0Y3lreGhNODBOTV96V2ZzbVZpZmFqbW03SkFqQUpJRkpI?oc=5"
-        }
-      ],
+      "news": [],
       "pre_signals": []
     },
     "006360.KS": {
@@ -49442,7 +49312,7 @@
       "prev_close": 32300.0,
       "change_pct": 0.62,
       "market_status": "CLOSE",
-      "price_updated_at": "20:58",
+      "price_updated_at": "22:01",
       "ma20": 29265.0,
       "ma60": 31004.0,
       "ma200": 30373.0,
@@ -50688,12 +50558,12 @@
           "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBtRjh2VWVtTi1Xdjd1dHFoQ1RoRTZ2aTFma2QyTjU0NnZwMG4tLU9GdmJPVFZsYTNMYU0xbEV0ZGFGY1VwR05odUZYa2NMRnkxXzZjLVlkMF9LT1pQ?oc=5"
         },
         {
-          "title": "GS건설, 실적 턴어라운드·데이터센터 신성장 동력...목표주가↑ - 한국증권신문",
-          "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9YSlo2ZElqQzNBd2dYbTVQQi16eVp5c3JzbWhRWjNNVlBKeklfaXlTY19COGFvZ1pXZXZLelJSNllvc3ZCb2Z6aHA5SEJjVV84dXJxMlFOQmNOTHZoNGg5ZHBGV19NRDJ0UDg2bQ?oc=5"
-        },
-        {
           "title": "'GS건설, 내년 영업익 80% 넘게 오른다'...목표주가 ↑ - 파이낸셜뉴스",
           "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9Ka2U1RGFuWk9OU180UHR4RkszZFBnaFFaM0IyQ0dSZnkxUG9FMXBUN192Qi1rMDJjSThWbG51VndhYWxKT2ZjY0N1elhsMHVtN2luaW8tMGlhdw?oc=5"
+        },
+        {
+          "title": "GS건설, 실적 턴어라운드·데이터센터 신성장 동력...목표주가↑ - 한국증권신문",
+          "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9YSlo2ZElqQzNBd2dYbTVQQi16eVp5c3JzbWhRWjNNVlBKeklfaXlTY19COGFvZ1pXZXZLelJSNllvc3ZCb2Z6aHA5SEJjVV84dXJxMlFOQmNOTHZoNGg5ZHBGV19NRDJ0UDg2bQ?oc=5"
         }
       ],
       "pre_signals": [
@@ -50709,7 +50579,7 @@
       "prev_close": 13790.0,
       "change_pct": 1.16,
       "market_status": "CLOSE",
-      "price_updated_at": "20:58",
+      "price_updated_at": "22:01",
       "ma20": 13290.0,
       "ma60": 14153.0,
       "ma200": 21370.0,
@@ -51948,20 +51818,7 @@
         "ma36_diff_pct": -33.0,
         "slope_6m_pct": -36.3
       },
-      "news": [
-        {
-          "title": "[모닝 리포트] '아이에스동서, 펜타힐즈W 분양률 점진 상승'…목표가 1만9000원 - 뉴스핌",
-          "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE51YWdaNlBTb1M1TDcxUl9VWHdSU09DYjRZekJFcE1SVjJ6OFNhenp0Z3BHLUpub1hwb2JEaUVUcE15NExSSk8waGRzNlV3NzJjRTV6RVZqUXpmcEdi?oc=5"
-        },
-        {
-          "title": "아이에스동서, 펜타힐즈W 분양률 회복세… '신규 사업으로 주가 모멘텀 기대' - 현대차증권 - 비즈트리뷴",
-          "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE42S0RWSlpNZ1FTdXpMWHRMV3piTTNnWEQydTZqX3FZODR5RjNXRlNFVm1WejZxck5tNlBFYjF4ak9DSGxoTFZWMVN3YWpDNl9SWUdTa3BEemRic0dSYnZhb0dMTEJKeElzZXFWZ3R3NEc?oc=5"
-        },
-        {
-          "title": "하나증권, 아이에스동서 목표가↓…'경산 아파트 분양률이 관건' - 연합뉴스",
-          "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBTTTZTVzVZM3BMQUtLaXRzQ2NMbWFaX01tUnotZldSYnZsN0JTRnJrS3pjUzRjYTQyRTVBZlhGVmJ3TXN0WW51bzhEb18xTHBFR2o1S0xjcUF0aEHSAWBBVV95cUxPazNBbW9TalFLX1B4bWZYN0t5enBpYjZOck5nNUZLRXdLWEFyN0p4bVNpQnFmUzZ5azdsSFVwRUVhMjZJbE5UY3l0Qm1IY2hQQ2FWR0o0Y05yWjhEUnFaQzA?oc=5"
-        }
-      ],
+      "news": [],
       "pre_signals": [
         "[주의] 외인·기관 이탈 & 개인 단독 매수",
         "[매수] 외국인 3일 연속 순매수",
@@ -51978,7 +51835,7 @@
       "prev_close": 267000.0,
       "change_pct": 8.8,
       "market_status": "CLOSE",
-      "price_updated_at": "20:58",
+      "price_updated_at": "22:01",
       "ma20": 261316.0,
       "ma60": 285066.0,
       "ma200": 336134.0,
@@ -52847,13 +52704,13 @@
           209689.0,
           192755.0,
           203204.0,
-          207904.0,
+          207905.0,
           240503.0,
           248833.0,
           230748.0,
           236935.0,
           243850.0,
-          242031.0,
+          242030.0,
           276970.0,
           263140.0,
           238001.0,
@@ -52892,7 +52749,7 @@
           221908.0,
           200288.0,
           229658.0,
-          263486.0,
+          263485.0,
           299715.0,
           292304.0,
           289815.0,
@@ -52920,7 +52777,7 @@
           342134.0,
           326707.0,
           354392.0,
-          586390.0,
+          586391.0,
           528848.0,
           490936.0,
           377608.0,
@@ -53216,20 +53073,7 @@
         "ma36_diff_pct": -7.7,
         "slope_6m_pct": -7.0
       },
-      "news": [
-        {
-          "title": "[장중수급포착] POSCO홀딩스, 외국인/기관 동시 순매수… 주가 +6.18% - 뉴스핌",
-          "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE11bVJ0clJ0WkphVVFqb21HQjQtdU1oMi1tRC13amRwMERmNVNpWm5mY2hGbHgyc1hCWEdmVXF4QVlGamtleS1qVUI3bkJNeWsxenhRT3J1RUFXTWht?oc=5"
-        },
-        {
-          "title": "트럼프 관세 폭탄에도 美 철강 수입 1위…포스코·현대제철 주가 급등 - 머니투데이",
-          "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE4wMHNDZjBWRzdWLTdPemdKZjROOWljOUNUcVZFUHNxYml6TU93WWNINDRRZzctWk83REYwUTNEQ1l4LXpPYzZodTIwb01jZUVhY3NIai1HQUNhTUE1R0pQeFdGQlhZWkRs0gFuQVVfeXFMTVpLazlsR1FHMjFPRFRtZDAtZVEzNWxBNGYzNmc0MnRuRmg1UnRwa01ydEpNZlN6aV9CRlhJeTRzS3ZTcjNBbDhlTmJqc0FDQmxrdmtBMHhJUjVheGxiOWJLLTlxRnB2aU5mWllqQ0E?oc=5"
-        },
-        {
-          "title": "[IB토마토]포스코홀딩스, 지분 팔아 2.5조 확보…연 배당수입 700억 줄 듯 - 뉴스토마토",
-          "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE03QWtZNmZ2Q0w2Y250eUtrYjRYZTM5QnpNUXBMbEJrLXRsM2tkc2tjSDZreTRCWjFURzF1ZjN6T1luVGstMzhVVWVIWVNZTkxMYjB2aTFOZW9hWlQtSHMzVA?oc=5"
-        }
-      ],
+      "news": [],
       "pre_signals": [
         "[매수] 거래량 급증 돌파",
         "[매수] 저PBR 구간 (0.39배)"
@@ -53244,7 +53088,7 @@
       "prev_close": 37650.0,
       "change_pct": 5.18,
       "market_status": "CLOSE",
-      "price_updated_at": "20:58",
+      "price_updated_at": "22:01",
       "ma20": 33350.0,
       "ma60": 36608.0,
       "ma200": 48408.0,
@@ -54511,7 +54355,7 @@
       "prev_close": 225000.0,
       "change_pct": 9.33,
       "market_status": "CLOSE",
-      "price_updated_at": "20:58",
+      "price_updated_at": "22:01",
       "ma20": 220955.0,
       "ma60": 242910.0,
       "ma200": 294466.0,
@@ -55388,7 +55232,7 @@
           363659.0,
           376276.0,
           370684.0,
-          395397.0,
+          395396.0,
           350548.0,
           352836.0,
           329497.0,
@@ -55506,7 +55350,7 @@
           251752.0,
           253254.0,
           258549.0,
-          267774.0,
+          267775.0,
           276326.0,
           284266.0,
           291933.0,
@@ -55629,7 +55473,7 @@
           251752.0,
           253254.0,
           258549.0,
-          267774.0,
+          267775.0,
           276326.0,
           284266.0,
           291933.0,
@@ -55756,12 +55600,12 @@
           "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9mcUZlbllRYlpZOGRyeWp3N2laRHJzWDh4TjdDNjViZEVqbmM2OWFKNko1TzJ5NUZfbk93Yl9RblRubDlyR3J2SjBWZzVvUHFMblBNN0U5NGw3cEI2?oc=5"
         },
         {
-          "title": "LG에너지솔루션 해킹에 공장 멈추자 LG화학 '비상' : 김동춘 실적과 자금조달에 불똥 튈까 촉각 - 허프포스트코리아",
-          "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9xbWJ6N3lfVGpaNmktcmc4ZmJ4RU5YSVg1QXpJOFhOd19tb3FOMzlFX1UyWHc1WVItbHZVdXhoeGtOckpWY0VldXNlTVlfV0R2SDJGLXZxSQ?oc=5"
-        },
-        {
           "title": "LG화학 주가 상승 중 - 아시아뉴스통신",
           "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBMUkhEdkZZc0Z6SEM2YTc5VjVRNFFtZVdmX3hhMmhvQjdGMTRiRFBsLU1Ua2x5Z0JtSkJST0lVNXFUMkhfemptZWdVME5PdTRQVWFzMjBVSnJaUnRoU0VHdWVBMjB4Q1lqNENYTzU5V1Q5U1Jq?oc=5"
+        },
+        {
+          "title": "LS증권 “LG엔솔 주가 1% 움직이면 LG화학 기업가치 2.1% ‘출렁’”…목표가 하향 - 매일경제",
+          "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE15OFJBa2xkcGhHOWhsYnFha3FXZ0x4Z1l6eDN1VE11RERmZkNrMEtGeVhwUlVpcVBKVm9kSm05a19uNDNBa0FxRlgzbXpyT2d6Z2c?oc=5"
         }
       ],
       "pre_signals": [
@@ -55778,7 +55622,7 @@
       "prev_close": 45500.0,
       "change_pct": 9.23,
       "market_status": "CLOSE",
-      "price_updated_at": "20:58",
+      "price_updated_at": "22:01",
       "ma20": 45485.0,
       "ma60": 52372.0,
       "ma200": 67616.0,
@@ -56649,7 +56493,7 @@
           281229.0,
           259596.0,
           273639.0,
-          261115.0,
+          261114.0,
           280091.0,
           303242.0,
           286922.0,
@@ -56664,7 +56508,7 @@
           272030.0,
           281020.0,
           247016.0,
-          217311.0,
+          217312.0,
           205195.0,
           213012.0,
           224507.0,
@@ -56957,7 +56801,7 @@
           192796.0,
           191502.0,
           190561.0,
-          189764.0,
+          189763.0,
           187962.0,
           186462.0,
           185984.0,
@@ -56992,7 +56836,7 @@
           122791.0,
           119425.0,
           116633.0,
-          114149.0,
+          114148.0,
           111619.0,
           109960.0,
           108286.0,
@@ -57028,8 +56872,8 @@
           "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBCRG9uQ3BONnduYnoxNEd0d2ZrSVVjRlhETEFWUGlKc3ZRSG5tbGhVeXV5ZHZldmhnYnM2ZFl1dFBsMmxkdmpxb0hsTDBqUjRHSmlVOUtJcDNEbzRIWFZjamw2b3lZdEdG?oc=5"
         },
         {
-          "title": "[리포트 브리핑]롯데케미칼, '2년간 구조조정 성과에 베팅해 보자!' 목표가 134,000원 - 유안타증권 - 뉴스핌",
-          "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBPUGxiVEsxSnF6X1R4aWFwUFlFVk95T01yMXVNeVZwVVh4TVdGNkRTTk9uLUtBQTljbVQ2bEpuNzF6ZGtyanlUbkRXeGIzaFVSS3N5TUJSMXpLaVFS?oc=5"
+          "title": "신평 3사 일제히 `경고음`…롯데케미칼 주가 반등은 언제 - 매일신문",
+          "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9pZncwT2FQbjNpbnpjMFpyME9ZTzJxSEtnMnZCSnc1blFaMDJ0U1RVNm8tdVhCYlpERWtCRzB4UnJodjlUWU1xbGFaY3MwOVd5Y2JybDJqc2dWeDk1aU1lRklR?oc=5"
         }
       ],
       "pre_signals": [
@@ -57047,7 +56891,7 @@
       "prev_close": 96000.0,
       "change_pct": 5.63,
       "market_status": "CLOSE",
-      "price_updated_at": "20:58",
+      "price_updated_at": "22:01",
       "ma20": 95050.0,
       "ma60": 107275.0,
       "ma200": 121954.0,
@@ -58311,7 +58155,7 @@
       "prev_close": 72100.0,
       "change_pct": 0.28,
       "market_status": "CLOSE",
-      "price_updated_at": "20:58",
+      "price_updated_at": "22:01",
       "ma20": 72664.0,
       "ma60": 78188.0,
       "ma200": 85612.0,
@@ -59561,7 +59405,7 @@
       "prev_close": 44900.0,
       "change_pct": 1.45,
       "market_status": "CLOSE",
-      "price_updated_at": "20:58",
+      "price_updated_at": "22:01",
       "ma20": 46668.0,
       "ma60": 48902.0,
       "ma200": 53494.0,
@@ -60797,20 +60641,7 @@
         "ma36_diff_pct": 0.3,
         "slope_6m_pct": -11.8
       },
-      "news": [
-        {
-          "title": "KT, 디지털 통신 브랜드 '냅냅' 정식 출시…월 4만9900원 - 뉴스핌",
-          "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBHX3pTeDFPVGJ2V29yRlJQNmtDV1lkWXdEa2loLXVnMlp0WU1GMjEzVjZ3amxpbmFzVFFZT0hkQVVZOFlYYnBtclR6Sk05Mk9ESUxhWkdBU3lyNmlt?oc=5"
-        },
-        {
-          "title": "KT, 엔비디아와 6G 기술 공동 개발…피지컬 AI 시대 대비 - 뉴스핌",
-          "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE15Z3NGczE1SnQ0U3pkaEtoQ0pFeDRoSEZNUU81ajczNUFfX2kzeXZmTzFJNzhpNWtQZ19ONVBuSENyS0UzWjBlcHp5THdzMExxVjYyRWVUWFhxTk1k?oc=5"
-        },
-        {
-          "title": "[증시다트] 통신주 7월 승부처는 2분기 실적…SKT·LG유플러스 ‘맑음’, KT ‘비용 변수’ - :: 위즈경제 ::",
-          "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1YNW1lOWJDTExtWFQyTTEtdjUyWmtlbWhNSEs1SVBqVHlZRUdKZG1LYlVwWnV1V21PRTgwcFBiTGNyYVF4M3lpMjFNSU9jTjdWN3pENA?oc=5"
-        }
-      ],
+      "news": [],
       "pre_signals": [
         "[주의] 이평선 장기 역배열",
         "[매수] RSI 과매도 반등권",
@@ -60826,7 +60657,7 @@
       "prev_close": 15750.0,
       "change_pct": 1.02,
       "market_status": "CLOSE",
-      "price_updated_at": "20:58",
+      "price_updated_at": "22:01",
       "ma20": 15078.0,
       "ma60": 14878.0,
       "ma200": 15069.0,
@@ -62084,210 +61915,525 @@
   },
   "analysis": {
     "market_summary": {
-      "kospi_outlook": "미국 나스닥 및 반도체 지수의 급락에도 불구하고 코스피는 2% 상승하며 차별화된 강세를 보이고 있습니다. 외국인 수급 유입과 대형주 중심의 반등을 통해 5,300선 안착을 시도하는 흐름이 예상됩니다.",
+      "kospi_outlook": "코스피는 글로벌 기술주 조정에도 불구하고 5,300선을 돌파하며 상대적 강세를 시현하고 있습니다. 환율 안정세와 국내 기업들의 밸류업 기대감이 하방 경직성을 확보하며 차별화된 흐름을 보일 것으로 전망됩니다.",
       "market_mode": "중립",
-      "cycle_diagnosis": "글로벌 기술주 조정과 국내 밸류업 모멘텀이 충돌하는 구간으로, 업종별 순환매가 빠르게 진행되는 과도기적 국면입니다.",
+      "cycle_diagnosis": "글로벌 반도체 지수 하락에 따른 변동성이 존재하나 국내 주요 섹터는 하락 조정기 끝단에서 반등을 모색하는 국면입니다.",
       "key_drivers": [
-        "미국 필라델피아 반도체 지수(-3.96%) 급락 여파",
-        "원/달러 환율 1,320원대 유지에 따른 수출주 손익 영향",
-        "기업 밸류업 프로그램 기반의 금융 및 대형주 수급 집중"
+        "미국 필라델피아 반도체 지수 급락 여파",
+        "원/달러 환율의 1,300원대 초반 안정화 여부",
+        "AI 인프라 및 전력망 확충에 따른 수주 모멘텀"
       ]
     },
     "sector_analyses": [
       {
         "sector": "원전·에너지",
         "cycle_stage": "② 회복·초기 상승기",
-        "outlook": "AI 데이터센터발 전력 수요 폭증으로 인해 초고압 변압기 및 전력 인프라 시장의 슈퍼 사이클이 지속되고 있습니다. 국내 기업들의 수주 잔고가 역대 최고 수준을 기록하며 실적 가시성이 매우 높습니다.",
-        "key_catalyst": "미국 내 노후 전력망 교체 수요와 AI 인프라 투자 확대",
+        "outlook": "AI 데이터센터 증설에 따른 전력 수요 폭증으로 초고압 변압기 및 전력 기기 시장의 슈퍼 사이클이 지속되고 있습니다. 국내 기업들의 북미 향 수주 잔고가 사상 최고치를 경신하며 실적 성장이 가시화되는 단계입니다.",
+        "key_catalyst": "미국 내 노후 전력망 교체 수요와 빅테크 기업들의 에너지 확보 경쟁",
         "recommended_stocks": [
-          {
-            "name": "HD현대일렉트릭",
-            "ticker": "267260.KS",
-            "current_price": 544000.0,
-            "target_1": 650000,
-            "target_2": 780000,
-            "stop_loss": 480000,
-            "consensus": "강력 추천",
-            "pattern_tag": "추세 추종",
-            "reason": "글로벌 전력망 교체 수요와 데이터센터 확장에 따른 실적 고성장이 주가를 견인할 전망입니다."
-          },
           {
             "name": "LS ELECTRIC",
             "ticker": "010120.KS",
             "current_price": 152900.0,
             "target_1": 180000,
             "target_2": 210000,
-            "stop_loss": 129000,
-            "consensus": "선제적 관심",
-            "pattern_tag": "박스권 돌파",
-            "reason": "60일선 돌파 시도와 함께 미국향 수출 비중 확대로 인한 이익 체력 개선이 기대됩니다."
-          }
-        ]
-      },
-      {
-        "sector": "바이오",
-        "cycle_stage": "③ 본격 확장기",
-        "outlook": "금리 인하 기대감과 함께 대형 바이오 시밀러 및 플랫폼 기업들의 상업화 성과가 가시화되고 있습니다. 특히 미국 생물보안법 수혜로 인한 CMO 물량 확대 가능성이 긍정적입니다.",
-        "key_catalyst": "SC 제형 플랫폼 수출 및 주요 바이오시밀러의 미국 시장 점유율 확대",
-        "recommended_stocks": [
-          {
-            "name": "셀트리온",
-            "ticker": "068270.KS",
-            "current_price": 219500.0,
-            "target_1": 230000,
-            "target_2": 240000,
-            "stop_loss": 188000,
+            "stop_loss": 138000,
             "consensus": "강력 매수",
-            "pattern_tag": "전고점 돌파",
-            "reason": "강한 수급을 바탕으로 전고점 돌파 및 추가 상승이 기대되는 우상향 흐름입니다."
+            "pattern_tag": "실적 우상향",
+            "reason": "북미 전력 인프라 수주 호조로 실적 추정치가 지속 상향되고 있으며 전고점 돌파 가능성이 매우 높습니다."
           },
           {
-            "name": "알테오젠",
-            "ticker": "196170.KQ",
-            "current_price": 182700.0,
-            "target_1": 216000,
-            "target_2": 255000,
-            "stop_loss": 165000,
-            "consensus": "선제적 관심",
-            "pattern_tag": "낙폭 과대 반등",
-            "reason": "SC 플랫폼 상업화 성과와 외국인 수급 유입을 바탕으로 60일선 회복을 타진할 전망입니다."
+            "name": "HD현대일렉트릭",
+            "ticker": "267260.KS",
+            "current_price": 544000.0,
+            "target_1": 650000,
+            "target_2": 750000,
+            "stop_loss": 480000,
+            "consensus": "강력 추천",
+            "pattern_tag": "주도주 랠리",
+            "reason": "전력 기기 섹터의 대장주로서 견조한 수급을 바탕으로 내년 상반기까지 우상향 추세 유지가 기대됩니다."
           }
         ]
       },
       {
-        "sector": "금융",
+        "sector": "반도체",
         "cycle_stage": "⑤ 하락·조정기",
-        "outlook": "금리 변동성에도 불구하고 밸류업 정책에 따른 자사주 매입 및 소각 등 주주환원 정책이 강력한 하방 경직성을 제공하고 있습니다. 외국인 지분율이 지속적으로 상승하는 섹터입니다.",
-        "key_catalyst": "정부의 밸류업 지수 발표 및 기업별 추가 주주환원 로드맵",
+        "outlook": "글로벌 반도체 업황 우려로 단기 조정을 겪고 있으나 HBM 등 고부가 제품 중심의 수요는 여전히 견조합니다. 저평가 구간에 진입한 대형주를 중심으로 기술적 반등 및 추세 전환 시도가 나타날 시점입니다.",
+        "key_catalyst": "HBM3E 양산 본격화 및 외국인 수급 재유입",
         "recommended_stocks": [
           {
-            "name": "KB금융",
-            "ticker": "105560.KS",
-            "current_price": 154400.0,
-            "target_1": 164000,
-            "target_2": 175000,
-            "stop_loss": 143000,
+            "name": "삼성전자",
+            "ticker": "005930.KS",
+            "current_price": 186200.0,
+            "target_1": 220000,
+            "target_2": 260000,
+            "stop_loss": 160000,
             "consensus": "강력 추천",
-            "pattern_tag": "정배열 상승",
-            "reason": "견조한 이익 체력과 외국인 매수세에 힘입어 전고점 재도전이 예상되는 대장주입니다."
+            "pattern_tag": "바닥 탈출",
+            "reason": "역사적 저평가 구간에서 수급 개선이 포착되며 20만원선 회복을 위한 강력한 모멘텀을 보유하고 있습니다."
+          },
+          {
+            "name": "리노공업",
+            "ticker": "058470.KQ",
+            "current_price": 53900.0,
+            "target_1": 63000,
+            "target_2": 72000,
+            "stop_loss": 49000,
+            "consensus": "강력 추천",
+            "pattern_tag": "추세 반전",
+            "reason": "AI 반도체 테스트 소켓 수요 회복에 따른 실적 턴어라운드가 기대되며 기관 매수세가 유입되고 있습니다."
           }
         ]
       },
       {
         "sector": "인터넷·AI",
         "cycle_stage": "③ 본격 확장기",
-        "outlook": "B2C 플랫폼의 성장 정체 우려에도 불구하고 기업용(B2B) AI 솔루션 및 클라우드 보안 시장은 가파른 성장세를 보이고 있습니다. 실적 기반의 차별화가 진행 중입니다.",
-        "key_catalyst": "기업향 AI 서비스 매출 본격화 및 클라우드 전환 수요",
+        "outlook": "기업들의 디지털 전환(DX)을 넘어 AI 전환(AX) 수요가 폭발하며 관련 솔루션 기업들의 몸값이 높아지고 있습니다. 단순 플랫폼을 넘어 보안과 클라우드가 결합된 B2B AI 시장의 성장이 두드러집니다.",
+        "key_catalyst": "엔터프라이즈 AI 보안 및 클라우드 전환 수요 급증",
         "recommended_stocks": [
           {
             "name": "삼성SDS",
             "ticker": "018260.KS",
             "current_price": 280500.0,
-            "target_1": 300000,
-            "target_2": 328000,
-            "stop_loss": 245000,
-            "consensus": "선제적 관심",
-            "pattern_tag": "신고가 경신",
-            "reason": "기관 주도 수급과 AI 보안 모멘텀을 동력으로 신고가 돌파 시도가 이어질 전망입니다."
+            "target_1": 310000,
+            "target_2": 350000,
+            "stop_loss": 250000,
+            "consensus": "강력 추천",
+            "pattern_tag": "성장 가속화",
+            "reason": "AI 보안 및 AX 전환 수요의 핵심 수혜주로 증권가 목표가 상향이 잇따르는 등 추가 상승 여력이 충분합니다."
+          }
+        ]
+      },
+      {
+        "sector": "바이오",
+        "cycle_stage": "③ 본격 확장기",
+        "outlook": "금리 인하 기대감과 신약 파이프라인 가치 재평가로 섹터 전반의 온기가 확산되고 있습니다. 특히 대형 바이오시밀러 기업들의 실적 성장이 섹터의 펀더멘털을 지지하고 있습니다.",
+        "key_catalyst": "미국 생물보안법 수혜 및 주요 파이프라인 임상 결과 발표",
+        "recommended_stocks": [
+          {
+            "name": "셀트리온",
+            "ticker": "068270.KS",
+            "current_price": 219500.0,
+            "target_1": 239000,
+            "target_2": 265000,
+            "stop_loss": 195000,
+            "consensus": "강력 추천",
+            "pattern_tag": "기관/외인 쌍끌이",
+            "reason": "합병 이후 실적 가시성이 높아졌으며 외국인과 기관의 동반 매수세가 유입되며 우상향 추세를 형성 중입니다."
           }
         ]
       }
     ],
     "top_picks": [
       {
-        "name": "HD현대일렉트릭",
-        "ticker": "267260.KS",
+        "name": "삼성전자",
+        "ticker": "005930.KS",
+        "sector": "반도체",
+        "consensus": "강력 추천",
+        "pattern_tag": "밸류에이션 매력",
+        "current_price": 186200.0,
+        "target_1": 220000,
+        "target_2": 260000,
+        "stop_loss": 160000,
+        "reason": "압도적인 트랙 A 스코어(92)를 바탕으로 한 저평가 매력과 업황 회복 시 가장 탄력적인 반등이 기대되는 종목입니다."
+      },
+      {
+        "name": "LS ELECTRIC",
+        "ticker": "010120.KS",
         "sector": "원전·에너지",
-        "consensus": "강력 추천",
-        "pattern_tag": "주도주 상승",
-        "current_price": 544000.0,
-        "target_1": 650000,
-        "target_2": 780000,
-        "stop_loss": 480000,
-        "reason": "전력 인프라 사이클의 최대 수혜주로 압도적인 트랙 레코드와 실적 성장성을 보유하고 있습니다."
-      },
-      {
-        "name": "셀트리온",
-        "ticker": "068270.KS",
-        "sector": "바이오",
         "consensus": "강력 매수",
-        "pattern_tag": "수급 집중",
-        "current_price": 219500.0,
-        "target_1": 230000,
-        "target_2": 240000,
-        "stop_loss": 188000,
-        "reason": "합병 이후 비용 절감 효과와 짐펜트라 등 신제품의 미국 매출 본격화가 기대되는 구간입니다."
-      },
-      {
-        "name": "KB금융",
-        "ticker": "105560.KS",
-        "sector": "금융",
-        "consensus": "강력 추천",
-        "pattern_tag": "밸류업 수혜",
-        "current_price": 154400.0,
-        "target_1": 164000,
-        "target_2": 175000,
-        "stop_loss": 143000,
-        "reason": "국내 금융주 중 가장 강력한 주주환원 의지를 보이며 외국인 자금의 핵심 타겟이 되고 있습니다."
+        "pattern_tag": "인프라 수혜",
+        "current_price": 152900.0,
+        "target_1": 180000,
+        "target_2": 210000,
+        "stop_loss": 138000,
+        "reason": "전력 인프라 사이클의 핵심 종목으로 트랙 A/B 스코어 모두 80점 후반대를 기록하며 펀더멘털과 수급이 완벽히 조화된 상태입니다."
       },
       {
         "name": "삼성SDS",
         "ticker": "018260.KS",
         "sector": "인터넷·AI",
-        "consensus": "선제적 관심",
-        "pattern_tag": "기관 매집",
+        "consensus": "강력 추천",
+        "pattern_tag": "AX 선도주",
         "current_price": 280500.0,
-        "target_1": 300000,
-        "target_2": 328000,
-        "stop_loss": 245000,
-        "reason": "클라우드 및 생성형 AI 서비스의 B2B 확산으로 인해 IT 서비스 부문의 재평가가 진행 중입니다."
+        "target_1": 310000,
+        "target_2": 350000,
+        "stop_loss": 250000,
+        "reason": "트랙 B 스코어 92점으로 시장 주도력이 매우 강력하며 AI 전환 수요를 실적으로 증명하고 있는 독보적인 IT 서비스 기업입니다."
+      },
+      {
+        "name": "셀트리온",
+        "ticker": "068270.KS",
+        "sector": "바이오",
+        "consensus": "강력 추천",
+        "pattern_tag": "추세 확장",
+        "current_price": 219500.0,
+        "target_1": 239000,
+        "target_2": 265000,
+        "stop_loss": 195000,
+        "reason": "본격 확장기에 진입한 섹터 내에서 가장 안정적인 수급과 실적 성장세를 보여주고 있어 상단 저항선 돌파가 유력합니다."
       }
     ],
     "stock_analyses": [
+      {
+        "name": "현대차",
+        "ticker": "005380.KS",
+        "sector": "자동차",
+        "is_my_stock": true,
+        "is_structural_decline": false,
+        "consensus": "관망",
+        "cycle_stage": "⑤ 하락·조정기",
+        "cycle_comment": "10년 파동은 2020년 3월 저점 이후 2026년 5월 고점을 찍고 현재 36개월 이평선 대비 -6.7% 하단에 위치하며 최근 6개월간 -44.6%의 급격한 하락세를 보이고 있습니다. 수익성 지표인 영업이익률이 하락 추세에 있으므로 단기 반등보다는 장기 지지선 확보 여부를 확인하며 보수적으로 접근하는 전략이 유효합니다.",
+        "detected_patterns": [
+          {
+            "type": "매수",
+            "name": "저PBR 밸류에이션",
+            "detail": "현재 PBR 0.61배로 역사적 하단 영역에 진입하여 가격 매력이 발생함"
+          }
+        ],
+        "supply_forecast": {
+          "direction": "횡보·탐색",
+          "comment": "외인과 기관의 소폭 매수세가 유입되고 있으나 개인의 매도세와 맞물려 박스권 흐름 예상"
+        },
+        "track_a_masters": {
+          "score": 62,
+          "verdict": "관망",
+          "comment": "매출은 견조하나 영업이익률과 ROE가 하락 추세에 있어 밸류에이션 매력만으로 대응하기엔 이른 시점임"
+        },
+        "track_b_pure_ai": {
+          "score": 58,
+          "verdict": "관망",
+          "comment": "6개월 파동 기울기가 매우 가파른 하락세이며 주요 이평선이 역배열 상태로 기술적 확인이 필요함"
+        },
+        "targets": {
+          "target_1_conservative": 300000,
+          "target_2_optimistic": 350000,
+          "stop_loss_review": 250000
+        },
+        "outlook": "단기적으로 26만원선의 지지력을 테스트하며 횡보할 것으로 보이며 실적 우려 해소 시 30만원 탈환 시도 예상",
+        "risk": "전기차 수요 둔화 및 내연기관 마진 축소에 따른 영업이익률의 지속적 하락 가능성",
+        "risk_article_title": "팔아도 못 팔아도 비명…주가 반토막난 현대차·기아 딜레마 - 중앙일보",
+        "risk_article_url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5qbEtIWVIxR0VqTkNIR29CSlQ4Qm1qOUJEUWVFWVV0Q1M1TnRxdGNFQTYxb0pDNEVFcXhPeElMUks5ejA4RmdiWFpDaDBtZ09tYUUtY29R?oc=5"
+      },
+      {
+        "name": "삼성중공업",
+        "ticker": "010140.KS",
+        "sector": "조선",
+        "is_my_stock": true,
+        "is_structural_decline": false,
+        "consensus": "선제적 관심",
+        "cycle_stage": "⑤ 하락·조정기",
+        "cycle_comment": "2020년 3월 최저점 이후 2026년 4월 최고점을 형성하고 현재 36개월 이평선 아래인 -7.6% 지점에서 6개월간 -31.6%의 조정을 거치며 바닥을 다지는 중입니다. 업황 개선에 따른 영업이익 급증이 예상되므로 외국인 수급 유입을 활용한 분할 매수 관점의 접근을 추천합니다.",
+        "detected_patterns": [
+          {
+            "type": "매수",
+            "name": "외국인 주도 수급",
+            "detail": "최근 20일간 외국인이 799.9억원을 순매수하며 하방 경직성을 확보함"
+          }
+        ],
+        "supply_forecast": {
+          "direction": "상승 우세",
+          "comment": "기관의 매도세를 외국인이 압도적으로 받아내며 수급 주도권이 외국인에게 이동 중"
+        },
+        "track_a_masters": {
+          "score": 78,
+          "verdict": "매수",
+          "comment": "영업이익이 전년 대비 57.9% 급증하고 ROE가 23.1%에 달하는 등 실적 턴어라운드가 강력함"
+        },
+        "track_b_pure_ai": {
+          "score": 74,
+          "verdict": "매수",
+          "comment": "바닥권에서 단기 반등을 시도 중이며 외국인 수급이 개선되고 있어 추세 전환 가능성이 높음"
+        },
+        "targets": {
+          "target_1_conservative": 18000,
+          "target_2_optimistic": 21000,
+          "stop_loss_review": 14000
+        },
+        "outlook": "외국인 매수세 지속 시 1.7만원대 저항선을 돌파하며 점진적인 우상향 기조를 이어갈 것으로 전망",
+        "risk": "265.1%에 달하는 높은 부채비율과 금리 변동에 따른 재무 부담 리스크",
+        "risk_article_title": "[리포트 브리핑]삼성중공업, '고선가 물량이 이끄는 이익 성장, FLNG·FDC 가 더해진다' 목표가 21,000원 - 리딩투자증권 - 뉴스핌",
+        "risk_article_url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFB5anhXdkR6bTVEV09fM3ZuWmd5QTU2dW5SMHRadVViN25SSkFJbEtzaXJ0c2V3YUpjclNfaWtFdGdVSXAyZzBON3pOalExWEx0N2xYM0JwOXNQWkEy?oc=5"
+      },
+      {
+        "name": "한화엔진",
+        "ticker": "082740.KS",
+        "sector": "조선",
+        "is_my_stock": true,
+        "is_structural_decline": false,
+        "consensus": "선제적 관심",
+        "cycle_stage": "⑤ 하락·조정기",
+        "cycle_comment": "2020년 3월 저점 대비 2026년 4월 고점까지 큰 폭으로 상승한 후 현재 36개월 이평선 대비 -14.0% 수준까지 과매도되었으며 최근 6개월 파동은 -46.5%의 가파른 하락 기울기를 기록 중입니다. 기관의 순매수가 유입되고 있으나 외국인의 지속적인 이탈이 리스크이므로 20일 이평선 안착 확인 후 비중을 확대하는 전략이 필요합니다.",
+        "detected_patterns": [
+          {
+            "type": "주의",
+            "name": "외국인 연속 매도",
+            "detail": "외국인이 10일 연속 순매도하며 수급상의 단기 압박 요인으로 작용함"
+          }
+        ],
+        "supply_forecast": {
+          "direction": "횡보·탐색",
+          "comment": "기관의 방어적 매수와 외국인의 공격적 매도가 충돌하며 단기 방향성 탐색 국면"
+        },
+        "track_a_masters": {
+          "score": 76,
+          "verdict": "매수",
+          "comment": "ROE 25.8%의 높은 수익성과 조선 업황 회복에 따른 엔진 수요 증가로 펀더멘털이 우수함"
+        },
+        "track_b_pure_ai": {
+          "score": 71,
+          "verdict": "매수",
+          "comment": "과매도 구간에서의 기술적 반등 신호가 포착되며 기관의 매수세가 하단을 지지하는 모습임"
+        },
+        "targets": {
+          "target_1_conservative": 32000,
+          "target_2_optimistic": 38000,
+          "stop_loss_review": 24000
+        },
+        "outlook": "기관 수급을 바탕으로 3만원대 회복을 시도할 것이나 외국인 매도세 진정 여부가 주가 향방의 핵심",
+        "risk": "외국인의 10일 연속 순매도에 따른 수급 공백 및 단기 오버행 이슈",
+        "risk_article_title": "",
+        "risk_article_url": ""
+      },
+      {
+        "name": "삼성전자",
+        "ticker": "005930.KS",
+        "sector": "반도체",
+        "is_my_stock": true,
+        "is_structural_decline": false,
+        "consensus": "강력 추천",
+        "cycle_stage": "⑤ 하락·조정기",
+        "cycle_comment": "2016년 12월 저점 이후 2026년 6월 고점을 통과하며 장기 36개월 이평선 대비 +51.0% 상단에 있으나 최근 6개월간 -43.3%의 깊은 조정을 받으며 하락 추세에 있습니다. 역대급 실적 전망 대비 PER 4배 수준의 극심한 저평가 구간이므로 외국인과 기관의 쌍끌이 매수를 신호로 적극적인 비중 확대를 고려해야 합니다.",
+        "detected_patterns": [
+          {
+            "type": "매수",
+            "name": "쌍끌이 매수 유입",
+            "detail": "20일 누적 외국인과 기관이 각각 5,920억, 6,515억원을 동반 매수함"
+          }
+        ],
+        "supply_forecast": {
+          "direction": "상승 우세",
+          "comment": "개인의 대규모 물량을 외국인과 기관이 흡수하며 견고한 수급 바닥을 형성 중"
+        },
+        "track_a_masters": {
+          "score": 92,
+          "verdict": "강력 매수",
+          "comment": "2026년 예상 ROE 53.7%와 PER 4배 수준의 밸류에이션은 역사적 저평가 국면으로 판단됨"
+        },
+        "track_b_pure_ai": {
+          "score": 85,
+          "verdict": "강력 매수",
+          "comment": "장기 하락 추세의 끝단에서 대규모 수급 개선이 포착되며 매물대 상단 돌파를 시도할 전망임"
+        },
+        "targets": {
+          "target_1_conservative": 220000,
+          "target_2_optimistic": 260000,
+          "stop_loss_review": 160000
+        },
+        "outlook": "저평가 매력과 수급 개선이 맞물리며 20만원선 조기 회복 및 장기 추세 전환의 분기점에 진입할 것",
+        "risk": "글로벌 반도체 수요 피크 아웃 논란 및 대외 거시 경제 불확실성",
+        "risk_article_title": "'삼성전자 목표주가 44만→23만원'…메모리값 정점 찍었다는 글로벌 IB - 파이낸셜뉴스",
+        "risk_article_url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5sbF95LWJoWU1aSi1mTTBOMDZlWjlvMmFGeHpGcFZLSWUyT3FObzlQR0hQb1h2VUIyVUJZMWk4SGNzbG1BUU9PZ0RvWmpEUmJSeVd1VXFLRkFadw?oc=5"
+      },
+      {
+        "name": "SK하이닉스",
+        "ticker": "000660.KS",
+        "sector": "반도체",
+        "is_my_stock": true,
+        "is_structural_decline": false,
+        "consensus": "선제적 관심",
+        "cycle_stage": "⑤ 하락·조정기",
+        "cycle_comment": "2016년 12월 저점에서 2026년 6월 고점까지 30배 이상 상승한 후 현재 36개월 이평선 대비 +91.6% 위치에 있으며 최근 6개월 파동은 -51.5%로 급락하며 변동성이 확대된 상태입니다. 압도적인 ROE와 성장성에도 불구하고 수급 이탈이 거세므로 단기 낙폭 과대에 따른 기술적 반등을 노리되 분할 매수로 대응하는 것이 바람직합니다.",
+        "detected_patterns": [
+          {
+            "type": "주의",
+            "name": "대규모 수급 이탈",
+            "detail": "20일 누적 외국인과 기관의 합산 순매도가 6조원을 상회하며 매물 압박이 심화됨"
+          }
+        ],
+        "supply_forecast": {
+          "direction": "하락 압력",
+          "comment": "외국인과 기관의 동반 매도세가 진정되지 않아 추가적인 가격 조정 가능성 상존"
+        },
+        "track_a_masters": {
+          "score": 94,
+          "verdict": "강력 매수",
+          "comment": "ROE 100%라는 경이적인 수익성을 기록 중이나 업황 피크 아웃 우려가 주가에 선반영되는 과정임"
+        },
+        "track_b_pure_ai": {
+          "score": 72,
+          "verdict": "매수",
+          "comment": "기술적으로는 바닥권 반등 시도 중이나 수급 악화가 지속되고 있어 변동성 관리가 필수적임"
+        },
+        "targets": {
+          "target_1_conservative": 1500000,
+          "target_2_optimistic": 1800000,
+          "stop_loss_review": 1100000
+        },
+        "outlook": "수급 불균형으로 인한 변동성 장세가 지속되겠으나 120만원 하단 지지 확인 후 기술적 반등 흐름 예상",
+        "risk": "외국인과 기관의 기록적인 동반 순매도세 지속에 따른 심리적 지지선 붕괴 위험",
+        "risk_article_title": "",
+        "risk_article_url": ""
+      },
+      {
+        "name": "에스피지",
+        "ticker": "058610.KQ",
+        "sector": "로봇",
+        "is_my_stock": true,
+        "is_structural_decline": false,
+        "consensus": "관망",
+        "cycle_stage": "③ 본격 확장기",
+        "cycle_comment": "2026년 1월 최고점을 기록한 이후 36개월 장기추세선 대비 +83.5% 높은 위치에서 최근 6개월간 +27.7%의 완만한 상승 파동을 지속하고 있습니다. 현재 단기 과열권에 진입해 있으므로 신규 진입보다는 보유 물량의 분할 익절 관점이 유리합니다.",
+        "detected_patterns": [
+          {
+            "type": "주의",
+            "name": "RSI 단기 과열",
+            "detail": "RSI 14지표가 70.2를 기록하여 단기 숨고르기 가능성이 높습니다."
+          }
+        ],
+        "supply_forecast": {
+          "direction": "횡보·탐색",
+          "comment": "최근 20일간 기관이 436.7억 원을 순매수하며 주가를 견인했으나 외인이 238.4억 원 순매도하며 매매 공방이 치열합니다."
+        },
+        "track_a_masters": {
+          "score": 58,
+          "verdict": "관망",
+          "comment": "영업이익률 5.2%, ROE 4.1%로 수익성은 다소 아쉬우나, PER 406배 및 PBR 8.89배의 높은 밸류에이션 부담이 존재합니다."
+        },
+        "track_b_pure_ai": {
+          "score": 65,
+          "verdict": "관망",
+          "comment": "기관의 지속적인 매수세와 우상향 추세가 유효하나, 단기 이격도 확대에 따른 조정 압력이 커서 매물대 하단 지지 여부를 확인해야 합니다."
+        },
+        "targets": {
+          "target_1_conservative": 115000,
+          "target_2_optimistic": 135000,
+          "stop_loss_review": 92000
+        },
+        "outlook": "로봇용 정밀감속기 양산 가속화 기대감에도 불구하고 높은 밸류에이션으로 인해 단기 박스권 횡보 후 방향성을 탐색할 것입니다.",
+        "risk": "낮은 ROE 대비 과도하게 높은 주가수익비율(PER)로 인한 멀티플 압박",
+        "risk_article_title": "[MK시그널] 에스피지, 로봇용 정밀감속기 및 액추에이터 양산 가속화 기대감 등에 주가 상승세... MK시그널 추천 후 상승률 35.05% 기록 - 매일경제",
+        "risk_article_url": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE5oNXJ3ZlJhMllteTFGMnNjLWJUQm1GT2hqMERYYXkyamNwQWNXRzJjWks1WXduXzV3cHJiaVdXXzRUOXJpS3c?oc=5"
+      },
+      {
+        "name": "제룡산업",
+        "ticker": "147830.KQ",
+        "sector": "원전·에너지",
+        "is_my_stock": true,
+        "is_structural_decline": false,
+        "consensus": "매수",
+        "cycle_stage": "⑤ 하락·조정기",
+        "cycle_comment": "2026년 4월 고점 형성 후 36개월 장기추세선 부근(-3.6%)에서 최근 6개월간 -11.4% 조정을 거치며 바닥 다지기를 시도 중입니다. 낙폭 과대 영역에서 거래량이 축소된 상태로 분할 매집을 고려할 시점입니다.",
+        "detected_patterns": [
+          {
+            "type": "매수",
+            "name": "외국인 연속 순매수",
+            "detail": "외국인이 4거래일 연속 순매수 유입세를 기록하며 수급 개선 조짐을 보이고 있습니다."
+          }
+        ],
+        "supply_forecast": {
+          "direction": "횡보·탐색",
+          "comment": "최근 20일간 개인 중심의 소폭 순매수 우위이나 외국인이 4일 연속 매수세를 보이며 저가 매물이 유입되고 있습니다."
+        },
+        "track_a_masters": {
+          "score": 78,
+          "verdict": "매수",
+          "comment": "PER 6.07배, PBR 1.19배로 저평가되어 있으며 ROE 13.9%, 영업이익률 27.9%의 우수한 펀더멘털을 갖추고 있습니다."
+        },
+        "track_b_pure_ai": {
+          "score": 72,
+          "verdict": "매수",
+          "comment": "차트상 장기추세선 근처에서 하방 경직성을 확인 중이며, 거래량 바닥권에서 기술적 반등이 기대되는 위치입니다."
+        },
+        "targets": {
+          "target_1_conservative": 6800,
+          "target_2_optimistic": 7800,
+          "stop_loss_review": 5300
+        },
+        "outlook": "실적 대비 저평가 매력이 부각되며 전력 인프라 모멘텀과 함께 점진적인 반등 시도가 나타날 것입니다.",
+        "risk": "거래대금 유입 부족으로 인한 단기 지루한 횡보 장세 지속 가능성",
+        "risk_article_title": "",
+        "risk_article_url": ""
+      },
+      {
+        "name": "센서뷰",
+        "ticker": "321370.KQ",
+        "sector": "기타",
+        "is_my_stock": true,
+        "is_structural_decline": true,
+        "consensus": "가치 함정 경계",
+        "cycle_stage": "⑥ 사양·구조적 쇠퇴기",
+        "cycle_comment": "2023년 9월 고점 이후 36개월 장기추세선 대비 -83.9% 폭락하여 10년 역사적 하단에 위치했으나 최근 6개월간 -21.9%의 하락 추세가 지속되고 있습니다. 구조적 실적 부진이 해소되지 않아 기술적 반등 시 매도 관점으로 접근해야 합니다.",
+        "detected_patterns": [
+          {
+            "type": "주의",
+            "name": "장기 역배열 고착화",
+            "detail": "10년 최저점 수준의 주가 흐름과 함께 영업적자가 지속되며 회복 모멘텀이 부재합니다."
+          }
+        ],
+        "supply_forecast": {
+          "direction": "하락 압력",
+          "comment": "외국인 매도세가 우세하고 거래량이 메말라 있어 상승 전환에 한계가 있는 국면입니다."
+        },
+        "track_a_masters": {
+          "score": 35,
+          "verdict": "주의",
+          "comment": "ROE -94.4%, 영업이익률 -60.8%로 연속 영업적자가 고착화되었으며 자금 조달 부담이 상존합니다."
+        },
+        "track_b_pure_ai": {
+          "score": 40,
+          "verdict": "주의",
+          "comment": "단기 RSI가 63.6으로 반등을 시도하나 200일선과의 이격이 너무 커서 전형적인 데드캣 바운스 위험이 큽니다."
+        },
+        "targets": {
+          "target_1_conservative": 1500,
+          "target_2_optimistic": 1750,
+          "stop_loss_review": 1200
+        },
+        "outlook": "실적 개선 가시성이 낮아 일시적인 수급 유입에 따른 반등 외에는 하락 추세가 이어질 가능성이 높습니다.",
+        "risk": "지속적인 영업적자 누적 및 유상증자 등 자금조달 관련 이중 부담",
+        "risk_article_title": "유증도 줄고 주가도 밀리고…센서뷰, 자금조달 '이중 부담' - 딜사이트",
+        "risk_article_url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1DNWRHQVNVdE1xZU9QV2o5cjc0YnBJaXQyTFpXekZuVk5tVmJYQVVoTFptLWhreXU3QUtEbHcxUldlbFROaThhdjlvczEtREU?oc=5"
+      },
       {
         "name": "인텔리안테크",
         "ticker": "189300.KQ",
         "sector": "항공우주",
         "is_my_stock": true,
         "is_structural_decline": false,
-        "consensus": "선제적 관심",
+        "consensus": "매수",
         "cycle_stage": "② 회복·초기 상승기",
-        "cycle_comment": "10년 기준 17.09 저점에서 26.05 고점까지 361.1% 상승한 뒤 조정받아 현재 36개월 장기추세선 대비 +4.0% 상단에 위치해 있으며, 최근 6개월 기울기는 -17.8%로 하락 압력이 잔존합니다. 주봉 120선(63,305원) 회복을 계기로 단기 반등 중이므로 56,000원대 지지 확인 후 분할 매수하고 POC(65,191원) 안착 여부를 점검하는 전략이 유효합니다.",
+        "cycle_comment": "2026년 5월 고점 형성 이후 36개월 장기추세선 부근(+4.0%)에서 최근 6개월간 -17.8% 하락 조정을 거쳐 바닥에서 고개를 드는 국면입니다. 저점에서 대량 거래와 함께 기관 순매수가 유입되며 추세 전환을 모색하고 있습니다.",
         "detected_patterns": [
           {
             "type": "매수",
-            "name": "기관 중심 단기 반등 돌파",
-            "detail": "기관 20일 누적 +160.1억 순매수 유입과 함께 전일 대비 +6.86% 상승하며 주봉 120선(63,305원)을 상향 돌파했습니다."
-          },
-          {
-            "type": "주의",
-            "name": "단기 과열 및 외국인 이탈",
-            "detail": "RSI14가 69.9로 과매수 권역에 근접한 가운데 외국인 4일 연속 순매도(20일 -129.7억)가 출회되고 있습니다."
+            "name": "기관 주도 순매수",
+            "detail": "최근 20일간 기관이 160억 원 이상 순매수하며 수급적 지지력을 확보했습니다."
           }
         ],
         "supply_forecast": {
-          "direction": "횡보·탐색",
-          "comment": "기관이 최근 5일(+73.4억)과 20일(+160.1억) 수급을 강하게 견인하고 있으나 외국인의 연속 매도가 상단을 제한하고 있습니다. 매물대 집중 구간인 65,191원(POC) 돌파 시 외국인 수급 전환 여부가 관건입니다."
+          "direction": "상승 우세",
+          "comment": "외국인은 단기 차익실현 매물이 나오나 기관이 20일간 160.1억 원을 순매수하며 주가를 방어하고 있습니다."
         },
         "track_a_masters": {
-          "score": 72,
+          "score": 75,
           "verdict": "매수",
-          "comment": "2024년 적자에서 벗어나 2026년 매출 +21.3%, 영업이익 +148.3%, ROE 9.6%로 뚜렷한 실적 턴어라운드를 기록 중입니다. 다만 현재 PER 42.49배(선행 24.11배)는 성장 기대감이 상당 부분 반영된 수준입니다."
+          "comment": "2026년 매출액 3,876억 원, 영업이익 298억 원으로 턴어라운드에 성공하며 ROE 9.6%로 수익성이 개선되었습니다."
         },
         "track_b_pure_ai": {
-          "score": 68,
-          "verdict": "관망",
-          "comment": "기관 매수세와 6G·통신 인프라 모멘텀으로 20일·60일선을 돌파했으나, 200일선(89,932원)과의 이격이 큰 장기 역배열 상태입니다. RSI 69.9 과열 부담과 외국인 매도세를 감안해 추격 매수보다 눌림목 대응이 바람직합니다."
+          "score": 74,
+          "verdict": "매수",
+          "comment": "단기 RSI 69.9로 강한 매수 에너지가 유입되고 있으며 60일선을 상향 돌파하며 상승 추세 복귀가 기대됩니다."
         },
         "targets": {
           "target_1_conservative": 72000,
-          "target_2_optimistic": 89000,
-          "stop_loss_review": 56000
+          "target_2_optimistic": 85000,
+          "stop_loss_review": 57000
         },
-        "outlook": "단기적으로 POC(65,191원) 돌파 테스트 후 외국인 매도 소화 과정에서 58,000~68,000원 박스권 등락이 예상됩니다. 기관 수급 유지 시 중기적으로 200일선(89,932원) 방향의 점진적 회복 시도가 가능합니다.",
-        "risk": "외국인 4일 연속 순매도 지속 및 단기 RSI 과열(69.9)에 따른 차익실현 매물 출회 위험이 존재합니다.",
-        "risk_article_title": "",
-        "risk_article_url": ""
+        "outlook": "실적 턴어라운드와 우주항공 및 6G 통신 인프라 모멘텀이 결합하여 완만한 상승 랠리가 예상됩니다.",
+        "risk": "외국인 지분율 변동성에 따른 단기 변동성 확대",
+        "risk_article_title": "인텔리안테크, '6G Vision Fest' 참가…'차세대 기술 공개' - 뉴스핌",
+        "risk_article_url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE8tYkh3SXN0VHloQW9XbVhEaTNJU00xelVTLTdQVkVOZUdRTmJPcW1mYmNWQjNtcDhyMGRCa1FRZ1ZHNGE0dTBMWDN3eFY4NXpIU1lYQ0RCR0ZXTnpQ?oc=5"
       },
       {
         "name": "LS ELECTRIC",
@@ -62295,44 +62441,39 @@
         "sector": "원전·에너지",
         "is_my_stock": true,
         "is_structural_decline": false,
-        "consensus": "선제적 관심",
+        "consensus": "강력 매수",
         "cycle_stage": "⑤ 하락·조정기",
-        "cycle_comment": "20.03 저점 이후 장기 급등을 거쳐 26.04 고점을 형성한 뒤 조정 중이나 여전히 36개월 장기추세선 대비 +67.8% 높은 수준이며, 최근 6개월 기울기는 -35.8%로 가파른 조정이 진행되었습니다. 20일선(129,435원)을 회복하며 반등을 시도 중이므로 60일선(161,083원) 돌파 안착 확인 후 비중을 조절하고 129,000원 이탈 시 리스크를 관리하는 전략이 적절합니다.",
+        "cycle_comment": "2026년 4월 사상 최고가 기록 후 36개월 장기추세선 대비 +67.8% 높은 위치에서 최근 6개월간 -35.8%의 가격 조정을 거치며 바닥권 반등을 시도하고 있습니다. 강력한 펀더멘털을 바탕으로 조정을 마무리하고 재상승할 확률이 매우 높습니다.",
         "detected_patterns": [
           {
             "type": "매수",
-            "name": "외국인·기관 20일 쌍끌이 매수",
-            "detail": "20일 누적 외국인 +179.1억, 기관 +650.0억 순매수로 개인 매도 물량(-803.9억)을 흡수하며 하방 경직성을 확보했습니다."
-          },
-          {
-            "type": "주의",
-            "name": "고밸류에이션 및 상단 매물 저항",
-            "detail": "PBR 9.06배, PER 49.47배의 높은 밸류에이션 부담 속에 180,095~211,076원 구간(17.7%)의 두터운 저항대가 대기하고 있습니다."
+            "name": "외국인·기관 쌍끌이",
+            "detail": "20일 누적 기준 외국인과 기관이 동반 순매수하며 수급적 안정을 구축했습니다."
           }
         ],
         "supply_forecast": {
           "direction": "상승 우세",
-          "comment": "최근 5일 외국인의 일시적 매도(-369.7억)에도 기관(+534.1억)이 강하게 방어하며 외국인이 재차 순매수로 전환했습니다. 미국 데이터센터 수주 기대감을 바탕으로 20일선 상단 안착 시 점진적 상향 시도가 우세합니다."
+          "comment": "최근 20일간 외인(+179.1억)과 기관(+650.0억)이 쌍끌이 매수세를 보이며 개인 매물을 흡수하고 있습니다."
         },
         "track_a_masters": {
-          "score": 76,
-          "verdict": "매수",
-          "comment": "매출(+36.6%)과 영업이익(+82.0%)의 폭발적 성장과 ROE 24.6%, 영업이익률 11.4%의 탁월한 수익성이 돋보입니다. 다만 PBR 9.06배, PER 49.47배의 높은 멀티플로 인해 추가 실적 상향 확인이 필수적입니다."
+          "score": 92,
+          "verdict": "강력 매수",
+          "comment": "2026년 영업이익 7,761억 원(+82% YoY), ROE 24.6%의 폭발적 실적 성장을 기록 중이며 전력기기 슈퍼사이클의 수혜주입니다."
         },
         "track_b_pure_ai": {
-          "score": 70,
-          "verdict": "매수",
-          "comment": "20일선(129,435원)과 주봉 120선(104,162원) 위에서 쌍끌이 수급이 유입되며 단기 반등 흐름이 유효합니다. 다만 60일선(161,083원)과 18만원대 매물대 돌파 여부가 추세 복귀의 핵심 분수령입니다."
+          "score": 88,
+          "verdict": "강력 매수",
+          "comment": "단기 조정 국면에서 쌍끌이 수급이 유입되고 있으며 20일선을 회복하며 강한 모멘텀 재개 구간에 진입했습니다."
         },
         "targets": {
           "target_1_conservative": 180000,
           "target_2_optimistic": 210000,
-          "stop_loss_review": 129000
+          "stop_loss_review": 138000
         },
-        "outlook": "향후 1~3개월간 60일선(161,083원) 돌파를 시도하며 140,000~180,000원 구간에서 매물 소화 과정을 거칠 전망입니다. 미국 반도체·기술주 약세 등 거시 변동성 확대 시 20일선 지지 테스트가 나타날 수 있습니다.",
-        "risk": "전력기기 업종 전반의 밸류에이션 부담(PBR 9.06배)에 따른 멀티플 하향 조정 및 고점 매물 출회 위험이 있습니다.",
-        "risk_article_title": "",
-        "risk_article_url": ""
+        "outlook": "미국 데이터센터(AIDC) 및 전력 인프라 향 수주 호조로 실적 추정치 상향 조정이 이어지며 주가 전고점 돌파 시도가 전개될 것입니다.",
+        "risk": "글로벌 거시경제 지표 악화에 따른 대형주 수급 변동성 리스크",
+        "risk_article_title": "[리포트 브리핑]LS ELECTRIC, '실적 추정치 상향은 이제 시작' 목표가 300,000원 - 유안타증권 - 뉴스핌",
+        "risk_article_url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBKMmVTd1FpTXhxX0RWdDNCMW1sWUhxSGp4X0JySk90ekRuMmY3cWpIOENpR2lCQTBkRzh4UnR2cEVxZFBudVcxYThlck5sYTRuN1JpQTRPX2dYSFB4?oc=5"
       },
       {
         "name": "오르비텍",
@@ -62340,44 +62481,39 @@
         "sector": "원전·에너지",
         "is_my_stock": true,
         "is_structural_decline": false,
-        "consensus": "가치 함정 경계",
+        "consensus": "관망",
         "cycle_stage": "① 침체·바닥기",
-        "cycle_comment": "24.12 저점에서 급반등해 26.04 고점을 찍은 뒤 하락하며 현재 10년 하단(17.9%) 및 36개월 장기추세선 대비 -7.5% 아래에 머물고 있고, 최근 6개월 기울기는 -33.9%입니다. 항공사업부 매각 등 구조조정 이슈로 단기 반등을 시도하나 거래량 부족(0.41배)과 역배열 구조이므로 4,200원대 저항 접근 시 비중 축소 및 3,080원 이탈 시 손절 대응이 바람직합니다.",
+        "cycle_comment": "10년 파동은 26년 4월 고점 이후 24년 12월 저점을 형성하고 36개월 선 하단에서 횡보 중이며 최근 6개월간 -33.9%의 가파른 하락세를 보였습니다. 실적 악화와 저마진 구조가 고착화된 상태이므로 단기 반등을 이용한 비중 축소 및 턴어라운드 확인 후 재진입이 필요합니다.",
         "detected_patterns": [
           {
-            "type": "주의",
-            "name": "수익성 급락 및 저마진 고착",
-            "detail": "최근 매출이 -12.9% 감소하고 영업이익률 -24.2%(영업손실 140억), ROE 1.3%, PER 131.53배로 기초 체력이 크게 훼손되었습니다."
-          },
-          {
             "type": "매수",
-            "name": "10년 장기 바닥권 및 소규모 쌍끌이",
-            "detail": "10년 내 17.9% 저점 구간에서 20일 외국인(+8.3억)과 기관(+2.2억)의 소폭 동반 순매수가 유입되었습니다."
+            "name": "외국인/기관 쌍끌이 매수",
+            "detail": "최근 20일간 외국인 8.3억, 기관 2.2억의 동반 순매수가 유입되며 바닥권 탈출을 시도하고 있습니다."
           }
         ],
         "supply_forecast": {
           "direction": "횡보·탐색",
-          "comment": "외국인과 기관의 소규모 쌍끌이 매수가 유입되었으나 최근 거래량 비율이 0.41배로 시장의 추세적 관심이 부족합니다. 상단 매물대(4,278~6,011원) 진입 시 본전 매도 물량이 출회될 가능성이 높습니다."
+          "comment": "개인 매도세가 이어지는 가운데 외국인과 기관의 매수세가 유입되고 있으나 거래량이 부족하여 강한 돌파는 미지수입니다."
         },
         "track_a_masters": {
-          "score": 35,
+          "score": 45,
           "verdict": "주의",
-          "comment": "매출 역성장(-12.9%)과 영업적자 확대(-140억, 이익률 -24.2%), ROE 1.3%의 저수익 구조가 지속되고 있습니다. PER 131.53배의 극심한 실적 대비 고평가 상태로 펀더멘털 매력도가 매우 낮습니다."
+          "comment": "매출 감소와 영업이익 적자 전환, ROE 1.3%의 저수익성으로 인해 펀더멘탈 측면의 매력도가 매우 낮습니다."
         },
         "track_b_pure_ai": {
-          "score": 56,
+          "score": 60,
           "verdict": "관망",
-          "comment": "20일선(3,079원) 상단에서 단기 반등을 시도 중이나 60일선(4,042원)·주봉 120선(4,335원)·200일선(6,478원)이 모두 상단에 포진한 장기 역배열입니다. 거래량 동반 없는 반등에 그쳐 4,278원 저항 돌파 확인 전까지는 보수적 관망이 요구됩니다."
+          "comment": "10년 장기 바닥권이라는 가격 메리트와 수급 개선 신호가 포착되나 장기 역배열 상태로 상단 저항이 두텁습니다."
         },
         "targets": {
-          "target_1_conservative": 4050,
-          "target_2_optimistic": 4330,
-          "stop_loss_review": 3080
+          "target_1_conservative": 4200,
+          "target_2_optimistic": 5100,
+          "stop_loss_review": 3000
         },
-        "outlook": "항공사업부 매각에 따른 재무 구조 개선 기대감으로 3,100~4,200원 박스권 내 기술적 등락이 예상됩니다. 다만 실적 턴어라운드가 확인되지 않으면 재차 10년 하단 지지력을 시험받을 수 있습니다.",
-        "risk": "본업 수익성 악화(-24.2% 영업이익률)와 하단 지지 매물대 부재로 인한 하락 변동성 재확대 위험이 큽니다.",
-        "risk_article_title": "",
-        "risk_article_url": ""
+        "outlook": "항공사업부 매각 이슈와 원전 모멘텀이 겹치며 단기 반등이 예상되나 4,200원 부근의 매물대 저항이 예상됩니다.",
+        "risk": "영업이익률 -24.2%에 달하는 극심한 수익성 악화와 외인 지분율 이탈 리스크가 존재합니다.",
+        "risk_article_title": "[특징주] 알멕, 오르비텍 항공사업부 인수…주가 24% 급등 - 뉴스드림",
+        "risk_article_url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9YN0lMX3JZUUVRYnhEUjE4QzcwS3JncDJkOXR1Z3pvWThrQW9yWXQ1XzZWQXBVUktIdkF0LWkzQ1pJeU1MeUo5NkZfRDlZaFpHbFQ1amYxNEpjNTU5STdzZWxpQUthSVV3THfSAW5BVV95cUxNRV9QdHNwQ0lRU1FXRGVQcVBObWhPUXlLX1N0R3MtSWlkU0pRRnN4R0xnb3VGQlg0ejJWU0pGWTZOTFRhLUdoRzdPcGVGemVwZkZfX3E3VktKSi00eV9VcmdXNjVicFRiSnVCaURSZw?oc=5"
       },
       {
         "name": "현대제철",
@@ -62385,44 +62521,39 @@
         "sector": "철강",
         "is_my_stock": true,
         "is_structural_decline": false,
-        "consensus": "선제적 관심",
+        "consensus": "강력 추천",
         "cycle_stage": "② 회복·초기 상승기",
-        "cycle_comment": "17.07 고점 이후 장기 침체와 20.03 저점을 지나 현재 36개월 장기추세선 대비 +8.9% 상단에 안착했으며, 최근 6개월 기울기는 +14.6%로 상승 전환했습니다. 4.48배 거래량을 동반해 POC(31,947원)를 돌파했으므로 29,000원대 지지 확인 시 눌림목 분할 매수 및 200일선(32,648원) 안착 여부에 따른 추세 추종 전략이 유효합니다.",
+        "cycle_comment": "17년 7월 고점 이후 장기 하락을 멈추고 36개월 선 상단에 안착했으며 최근 6개월간 14.6%의 견고한 우상향 기울기를 유지하고 있습니다. 역대급 저PBR 구간에서 거래량이 폭발하며 추세 전환을 시도하고 있으므로 적극적인 매수 관점 유지가 유효합니다.",
         "detected_patterns": [
           {
             "type": "매수",
-            "name": "거래량 급증 돌파 및 쌍끌이 수급",
-            "detail": "거래량 4.48배 폭증과 함께 +14.39% 급등했고, 20일 외국인(+106.0억, 4일 연속)·기관(+131.7억) 동반 매수가 집중되었습니다."
-          },
-          {
-            "type": "관망",
-            "name": "극단적 저PBR 대비 저마진 구조",
-            "detail": "PBR 0.22배의 절대 저평가 영역이나 영업이익률 1.2%, ROE 0.5%로 수익성 회복 속도가 더딥니다."
+            "name": "거래량 급증 돌파",
+            "detail": "전일 대비 거래량이 급증하며 14.39% 급등, 주요 이평선을 강하게 돌파하는 골든크로스가 발생했습니다."
           }
         ],
         "supply_forecast": {
           "direction": "상승 우세",
-          "comment": "외국인 4일 연속, 기관 2일 연속 순매수가 대규모 거래량과 결합되며 강력한 수급 모멘텀을 형성했습니다. 단기 급등 후 차익 매물 소화가 나올 수 있으나 30,000원대 하방 지지력이 견조할 전망입니다."
+          "comment": "외국인 4일 연속 순매수와 기관의 대규모 유입이 겹치며 수급 주도권이 개인에서 메이저로 완전히 넘어왔습니다."
         },
         "track_a_masters": {
-          "score": 58,
-          "verdict": "관망",
-          "comment": "PBR 0.22배의 극심한 자산 가치 저평가와 2026년 영업이익 +31.2% 회복세는 긍정적입니다. 하지만 영업이익률 1.2%와 ROE 0.5%의 낮은 자본 효율성 때문에 본격적인 실적 기반 가치 재평가에는 시간이 필요합니다."
+          "score": 72,
+          "verdict": "매수",
+          "comment": "PBR 0.22배의 극심한 저평가 상태이며, 영업이익이 전년 대비 31.2% 증가하며 실적 회복세가 뚜렷합니다."
         },
         "track_b_pure_ai": {
-          "score": 78,
-          "verdict": "매수",
-          "comment": "20일·60일선 및 주봉 120선(29,631원), POC(31,947원)를 대량 거래로 일거에 돌파하며 추세 전환 신호를 보냈습니다. 직전 상단인 200일선(32,648원) 안착 시 36,000원대 매물대까지 탄력적인 상승이 기대됩니다."
+          "score": 88,
+          "verdict": "강력 매수",
+          "comment": "강력한 수급 개선과 차트상 바닥권 탈출 신호가 명확하며 트럼프 관세 우려에도 불구하고 견조한 흐름을 보입니다."
         },
         "targets": {
-          "target_1_conservative": 33600,
-          "target_2_optimistic": 36900,
-          "stop_loss_review": 29000
+          "target_1_conservative": 36000,
+          "target_2_optimistic": 41000,
+          "stop_loss_review": 28000
         },
-        "outlook": "단기 급등에 따른 이격 조정 후 30,000~33,600원 구간에서 지지력을 다지며 200일선 돌파를 시도할 전망입니다. 미국 철강 수입 호조가 이어질 경우 36,900원 상단 매물대 테스트가 가능합니다.",
-        "risk": "단기 +14.39% 급등에 따른 차익실현 압력과 1%대 저마진 구조(영업이익률 1.2%)의 회복 지연 리스크가 존재합니다.",
-        "risk_article_title": "",
-        "risk_article_url": ""
+        "outlook": "철강 업황 회복 기대감과 수급 호조를 바탕으로 전고점인 36,000원대 진입을 시도할 것으로 전망됩니다.",
+        "risk": "글로벌 보호무역주의 강화에 따른 관세 리스크와 원자재 가격 변동성이 변수입니다.",
+        "risk_article_title": "트럼프 관세 폭탄에도 美 철강 수입 1위…포스코·현대제철 주가 급등 - 머니투데이",
+        "risk_article_url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE4wMHNDZjBWRzdWLTdPemdKZjROOWljOUNUcVZFUHNxYml6TU93WWNINDRRZzctWk83REYwUTNEQ1l4LXpPYzZodTIwb01jZUVhY3NIai1HQUNhTUE1R0pQeFdGQlhZWkRs0gFuQVVfeXFMTVpLazlsR1FHMjFPRFRtZDAtZVEzNWxBNGYzNmc0MnRuRmg1UnRwa01ydEpNZlN6aV9CRlhJeTRzS3ZTcjNBbDhlTmJqc0FDQmxrdmtBMHhJUjVheGxiOWJLLTlxRnB2aU5mWllqQ0E?oc=5"
       },
       {
         "name": "아세아시멘트",
@@ -62432,40 +62563,35 @@
         "is_structural_decline": false,
         "consensus": "관망",
         "cycle_stage": "⑤ 하락·조정기",
-        "cycle_comment": "18.05 고점과 20.03 저점 이후 박스권 등락 끝에 올해 -30.4% 하락해 36개월 장기추세선 대비 -22.0% 하단에 있으며, 최근 6개월 기울기는 -9.6%로 약세 흐름입니다. 하단 지지 매물대가 부재한 완전 역배열 구간이므로 자사주 소각 등 주주환원 호재에도 불구하고 60일선(9,241원) 돌파 및 기관 수급 전환 확인 전까지 관망하며 7,800원 이탈 시 손절을 검토해야 합니다.",
+        "cycle_comment": "18년 5월 고점 이후 36개월 선 대비 -22% 하단에 위치하며 최근 6개월간 -9.6%의 완만한 하락세를 지속하고 있습니다. 건설 경기 둔화로 인한 실적 역성장이 진행 중이므로 지지선 확인 전까지는 보수적인 접근이 필요합니다.",
         "detected_patterns": [
           {
             "type": "주의",
-            "name": "외인·기관 이탈 및 이익률 추세 하락",
-            "detail": "영업이익률이 24년 12.7%에서 26년 5.8%로 급락했고 20일 누적 외국인(-1.3억)·기관(-0.4억) 이탈 속 개인만(+4.9억) 순매수 중입니다."
-          },
-          {
-            "type": "매수",
-            "name": "초저PBR 및 주주환원 모멘텀",
-            "detail": "PBR 0.27배, 배당수익률 3.13%의 깊은 자산 저평가 구간에서 50억 규모 자사주 소각을 발표했습니다."
+            "name": "개인 단독 매수",
+            "detail": "외국인과 기관이 동반 이탈하는 가운데 개인만이 4.9억 순매수하며 수급 질이 악화되고 있습니다."
           }
         ],
         "supply_forecast": {
           "direction": "하락 압력",
-          "comment": "최근 2일간 외국인과 기관이 소폭 순매수로 돌아섰으나 20일 누적 기준 여전히 개인 단독 순매수 구조입니다. 뚜렷한 매수 주체 부재로 8,300원(20일선) 부근에서 상단 저항에 부딪힐 가능성이 높습니다."
+          "comment": "기관의 지속적인 매도세와 거래량 침체가 이어지고 있어 추가적인 하방 압력이 존재합니다."
         },
         "track_a_masters": {
-          "score": 53,
-          "verdict": "주의",
-          "comment": "PBR 0.27배와 배당수익률 3.13%, 자사주 소각은 매력적인 방어 요인이나 영업이익 -20.0% 감소와 ROE 2.7% 하락이 발목을 잡습니다. 건설 착공 회복 지연에 따른 업황 부진으로 단기 실적 모멘텀이 미약합니다."
+          "score": 58,
+          "verdict": "관망",
+          "comment": "PBR 0.27배로 자산 가치는 높으나 영업이익률이 12%에서 5%대로 급락하며 수익성 방어에 의문이 제기됩니다."
         },
         "track_b_pure_ai": {
-          "score": 48,
+          "score": 52,
           "verdict": "주의",
-          "comment": "주가가 20일선(8,300원)에 걸쳐 있을 뿐 60일·200일·주봉 120선이 모두 상단에 위치한 전형적 하락 역배열입니다. 하단 지지 매물대가 전무해 시장 약세 시 추가 저점 이탈 리스크를 배제할 수 없습니다."
+          "comment": "주요 이평선이 역배열 상태이며 상단 매물 저항이 37% 이상으로 매우 두터워 반등 탄력이 약합니다."
         },
         "targets": {
           "target_1_conservative": 9200,
-          "target_2_optimistic": 10150,
+          "target_2_optimistic": 10500,
           "stop_loss_review": 7800
         },
-        "outlook": "자사주 소각 소식에 힘입어 8,000원선 하방 방어를 시도하며 8,000~9,200원 구간에서 지루한 바닥 다지기가 이어질 전망입니다. 건설 착공 지표 개선이 확인되기 전까지는 탄력적 반등을 기대하기 어렵습니다.",
-        "risk": "전쟁 여파 및 건설 경기 부진에 따른 착공 회복 속도 둔화로 실적 눈높이와 목표주가가 하향 조정되는 리스크가 있습니다.",
+        "outlook": "자사주 소각 등 주주환원책이 하방을 지지하겠으나 건설 착공 회복 지연으로 인해 횡보 흐름이 예상됩니다.",
+        "risk": "전쟁 여파 및 고금리로 인한 건설 착공 회복 속도 둔화가 실적의 발목을 잡고 있습니다.",
         "risk_article_title": "아세아시멘트, 전쟁 여파로 착공 회복 속도 둔화…목표가↓-NH - 마켓인",
         "risk_article_url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBQcmhVVFhQeGJ6ODdWekRCYzdMcURNS3draEhMZWlpUDlyWUNQeGo3SnNSVEx2dG1pSHJOdm14bm9wSHpZR0I0Z1libzhtTTlHcEI5ZVVwclVMcVQ0a09NUThVNFByd3lyc19JcGl0dnFJeFk?oc=5"
       },
@@ -62477,42 +62603,37 @@
         "is_structural_decline": false,
         "consensus": "선제적 관심",
         "cycle_stage": "⑤ 하락·조정기",
-        "cycle_comment": "20.03 저점에서 25.07 고점까지 장기 랠리를 펼친 뒤 올해 -47.3% 급락해 현재 36개월 장기추세선 대비 -26.9% 하단에 있으며, 최근 6개월 기울기는 -14.3%입니다. 20일선(50,025원)을 회복하며 바닥 탈출을 시도 중이므로 50,000원 지지 확인 시 저점 분할 매수로 접근하되 60일선(61,348원) 돌파 여부를 확인하는 전략이 적합합니다.",
+        "cycle_comment": "25년 7월 역사적 고점 형성 후 36개월 선 하단까지 조정받았으나 최근 6개월 하락 기울기가 완만해지며 바닥을 다지고 있습니다. 방산 수출 확대에 따른 실적 성장세가 유효하므로 과매도 구간에서의 분할 매수 전략이 적절합니다.",
         "detected_patterns": [
           {
             "type": "매수",
-            "name": "실적 성장 겸비한 저평가 반등 시도",
-            "detail": "PER 6.67배, PBR 0.62배의 저평가 구간에서 20일선(50,025원)을 돌파하며 +3.37% 반등했습니다."
-          },
-          {
-            "type": "주의",
-            "name": "중기 역배열 및 20일 기관 이탈",
-            "detail": "60일선(61,348원)과 주봉 120선(82,318원) 아래의 역배열 구간이며 20일 누적 기관 순매도(-82.5억)가 부담입니다."
+            "name": "저PBR 및 실적 성장",
+            "detail": "PBR 0.62배의 저평가 구간에서 매출액이 22.5% 증가하며 펀더멘탈 강화가 지속되고 있습니다."
           }
         ],
         "supply_forecast": {
-          "direction": "상승 우세",
-          "comment": "20일 누적 기준 기관 매도(-82.5억)에도 최근 5일간 외국인(+13.0억)과 기관(+14.0억, 4일 연속)이 동반 순매수로 전환했습니다. 외국인 매수세가 연속성을 확보하면 60일선(61,348원) 회복 시도가 이어질 전망입니다."
+          "direction": "횡보·탐색",
+          "comment": "기관의 매도세가 진정되고 외국인의 순매수가 유입되기 시작하며 수급 변곡점에 위치해 있습니다."
         },
         "track_a_masters": {
           "score": 82,
           "verdict": "강력 매수",
-          "comment": "매출 +22.5%, 영업이익 +29.3%, ROE 10.6%의 견실한 성장세에도 주가 급락으로 PER 6.67배(선행 5.86배), PBR 0.62배, 배당수익률 3.18%의 절대 저평가 구간에 진입했습니다. 방산·구리 양대 사업의 실적 방어력이 매우 뛰어납니다."
+          "comment": "ROE 10.6%, PER 6.6배로 방산 섹터 내에서 압도적인 밸류에이션 매력을 보유하고 있습니다."
         },
         "track_b_pure_ai": {
-          "score": 63,
-          "verdict": "관망",
-          "comment": "20일선 회복과 단기 외인·기관 동반 매수 유입은 긍정적이나, 10만원대 상단 매물대(POC 106,872원)와 60일선 저항이 남아 있습니다. 하단 지지 매물대 부재 구간을 벗어나는 60일선 안착 여부가 추세 전환의 기준입니다."
+          "score": 75,
+          "verdict": "매수",
+          "comment": "단기 낙폭 과대에 따른 기술적 반등 구간에 진입했으며 50,000원 지지선이 견고하게 작동 중입니다."
         },
         "targets": {
-          "target_1_conservative": 61300,
-          "target_2_optimistic": 78500,
-          "stop_loss_review": 50000
+          "target_1_conservative": 62000,
+          "target_2_optimistic": 78000,
+          "stop_loss_review": 48000
         },
-        "outlook": "실적 대비 과도한 낙폭 인식과 구리 가격 및 방산 수요 모멘텀을 바탕으로 50,000~62,000원 구간의 점진적 복원 흐름이 예상됩니다. 기관의 연속 순매수 지속 시 60일선 돌파가 가시화될 것입니다.",
-        "risk": "주가 반토막 하락 과정에서 형성된 상단 매물 부담과 원자재(구리) 가격 변동성 확대 시 재차 5만원 선을 위협받을 리스크가 있습니다.",
-        "risk_article_title": "구리·방산사업 풍산 주가 '반토막' 왜 - CNews",
-        "risk_article_url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5PRmFkN285ZFhwem5nU0R2RU5nQ215TktLX0RZb1FvWF8zUjZ5LU1GbGpDdVFaMHVBVkZBQUs2SWo5aG9hdm5KR0FvMVlFT21QWnQzUkowOHNwZFA2Z3luUGZWdHE3WjNVWmRNYzZHQWRnbEVQb2dN?oc=5"
+        "outlook": "방산 부문의 견조한 수주를 바탕으로 점진적인 우상향이 예상되며 60,000원선 탈환이 1차 목표입니다.",
+        "risk": "구리 가격 변동에 따른 신동 부문 수익성 변화와 기관의 차익 실현 매물이 리스크 요인입니다.",
+        "risk_article_title": "",
+        "risk_article_url": ""
       },
       {
         "name": "하이록코리아",
@@ -62520,44 +62641,39 @@
         "sector": "원전·에너지",
         "is_my_stock": true,
         "is_structural_decline": false,
-        "consensus": "선제적 관심",
+        "consensus": "강력 추천",
         "cycle_stage": "⑤ 하락·조정기",
-        "cycle_comment": "20.03 저점 이후 꾸준히 우상향해 26.04 고점을 기록한 뒤 완만한 조정을 거쳐 현재 36개월 장기추세선 대비 +8.2% 상단에 있으며, 최근 6개월 기울기는 +0.6%로 횡보 중입니다. 주봉 120선(30,553원)과 POC(31,404원) 위에서 견조한 하방 경직성을 보이므로 29,500원 손절 기준 하에 분할 매수 후 60일선(32,291원) 돌파를 기다리는 전략이 유효합니다.",
+        "cycle_comment": "26년 4월 고점 이후 조정을 거쳤으나 36개월 선 상단을 유지하며 최근 6개월간 0.6%의 안정적인 횡보 흐름을 보이고 있습니다. 높은 영업이익률과 재무 건전성을 바탕으로 하방 경직성을 확보했으며 외국인 매수세가 강화되는 국면입니다.",
         "detected_patterns": [
           {
             "type": "매수",
-            "name": "외국인 8일 연속 매수 및 초우량 저평가",
-            "detail": "외국인 8일 연속 순매수(20일 +26.6억)가 유입되는 가운데 영업이익률 29.0%, 부채비율 8.5%, PBR 0.78배를 기록 중입니다."
-          },
-          {
-            "type": "주의",
-            "name": "기관 13일 연속 매도 및 거래량 위축",
-            "detail": "기관이 13일 연속 순매도(20일 -29.4억)를 이어가고 있으며 거래량 비율도 0.43배로 돌파 에너지가 부족합니다."
+            "name": "외국인 8일 연속 순매수",
+            "detail": "외국인이 8거래일 연속 매집하며 지분율을 높이고 있어 수급 주도권이 강화되고 있습니다."
           }
         ],
         "supply_forecast": {
-          "direction": "횡보·탐색",
-          "comment": "외국인 지분율 31.15%의 탄탄한 매수세(8일 연속 순매수)가 주가를 지지하고 있으나 기관의 13일 연속 매도가 상승 탄력을 상쇄하고 있습니다. 수급 공방이 마무리되고 거래량이 회복되어야 방향성이 결정될 전망입니다."
+          "direction": "상승 우세",
+          "comment": "기관의 매도세를 외국인이 모두 받아내며 매집 중이며, 유통 물량이 적어 수급 유입 시 탄력이 클 것으로 보입니다."
         },
         "track_a_masters": {
-          "score": 84,
+          "score": 88,
           "verdict": "강력 매수",
-          "comment": "영업이익률 29.0%, 부채비율 8.5%의 무차입에 가까운 재무 안정성과 ROE 10.9%의 꾸준한 수익 창출력이 압권입니다. PER 6.95배, PBR 0.78배에 배당수익률 4.27%까지 겸비한 전형적 우량 가치주입니다."
+          "comment": "29%에 달하는 독보적인 영업이익률과 8.5%의 극도로 낮은 부채비율은 거장들이 선호하는 완벽한 재무 구조입니다."
         },
         "track_b_pure_ai": {
-          "score": 66,
-          "verdict": "관망",
-          "comment": "27,550~30,119원 지지 매물대와 주봉 120선 위에서 안정적으로 등락 중이나 60일선(32,291원)·200일선(34,491원) 돌파를 위한 거래량(0.43배)이 미흡합니다. 기관 매도세 진정 확인 시 단기 상승 전환이 가능합니다."
+          "score": 78,
+          "verdict": "매수",
+          "comment": "RSI 66.9로 상승 에너지가 축적되고 있으며 주요 지지선인 30,000원 위에서 안정적인 추세를 형성했습니다."
         },
         "targets": {
-          "target_1_conservative": 34500,
-          "target_2_optimistic": 37800,
-          "stop_loss_review": 29500
+          "target_1_conservative": 35000,
+          "target_2_optimistic": 38000,
+          "stop_loss_review": 29000
         },
-        "outlook": "반도체·LNG·원전향 피팅 수혜가 지속되는 가운데 당분간 30,000~33,000원 박스권에서 기관 매물을 소화할 전망입니다. 기관 수급이 중립 이상으로 전환되면 35,256~37,825원 상단 매물대 테스트가 예상됩니다.",
-        "risk": "기관 13일 연속 순매도 지속과 거래량 위축(0.43배)으로 인한 주가 탄력 둔화 및 장기 횡보 리스크가 있습니다.",
-        "risk_article_title": "",
-        "risk_article_url": ""
+        "outlook": "반도체 및 LNG 수혜가 본격화되면서 실적 성장이 지속될 것이며 전고점 돌파를 위한 매물 소화 과정이 예상됩니다.",
+        "risk": "반도체 업황의 회복 속도 지연과 낮은 거래량으로 인한 변동성 확대 리스크가 있습니다.",
+        "risk_article_title": "하이록코리아, 흔들림 없는 실적…반도체·LNG 수혜 '본격화' - 프라임경제",
+        "risk_article_url": "https://news.google.com/rss/articles/CBMickFVX3lxTE1UMUh3eERKbTh3blgyUHdMZUIzUjRBUkhWU015SkV6NlBoNGEwTmFXV3Q3N19zTFh1cWh3d0g0dkdQUVJab2NfZW53Q24yRkRmeXFjbGhFRmR6YVlEdFNQV3lLdlowMGZVZ19XM294MHRRZw?oc=5"
       },
       {
         "name": "HD현대중공업",
@@ -62565,44 +62681,39 @@
         "sector": "조선",
         "is_my_stock": false,
         "is_structural_decline": false,
-        "consensus": "선제적 관심",
+        "consensus": "강력 추천",
         "cycle_stage": "① 침체·바닥기",
-        "cycle_comment": "21.12 저점에서 26.05 고점까지 급등한 뒤 최근 6개월 기울기 -55.5%의 가파른 조정을 받으며 현재 36개월 장기추세선 대비 -27.3% 아래(5.2년 구간 내 26.5%)에 위치해 있습니다. 20일선(256,450원)을 회복하며 단기 바닥 다지기를 시작했으므로 240,000원 이탈 시 손절 원칙 하에 중기 분할 매수 관점으로 접근하되 60일선(330,167원) 저항에 유의해야 합니다.",
+        "cycle_comment": "26년 05월 고점 대비 최근 조정을 거쳐 36개월 장기추세선 하단(-27.3%)에 위치하며, 최근 6개월간 하락(-55.5%) 후 바닥권 단기 반등을 시도하고 있습니다. 현 구간에서는 분할 매수를 통해 장기 턴어라운드에 대비하는 전략이 유효합니다.",
         "detected_patterns": [
           {
             "type": "매수",
-            "name": "외국인 3일 연속 매수 및 20일선 안착",
-            "detail": "최근 6개월 급락 이후 외국인 3일 연속 순매수 유입과 함께 +3.37% 반등하며 20일선(256,450원) 상단 안착을 시도 중입니다."
-          },
-          {
-            "type": "주의",
-            "name": "고점 대비 급락 후 상단 대규모 매물대",
-            "detail": "1년 수익률 -48.5% 하락 과정에서 하단 지지 매물대가 얇아졌고 430,589~495,619원(POC 463,104원)에 대량 매물이 누적되어 있습니다."
+            "name": "외국인 연속 순매수",
+            "detail": "외국인이 3일 연속 순매수를 기록하며 저가 매수세 유입 중입니다."
           }
         ],
         "supply_forecast": {
           "direction": "횡보·탐색",
-          "comment": "20일 누적 외국인 수급(-39.1억)은 아직 순매도이나 최근 3거래일 연속 순매수로 전환하며 바닥권 저가 매수세가 유입되고 있습니다. 기관의 3일 연속 순매도 진정 여부가 단기 반등 폭을 좌우할 것입니다."
+          "comment": "외인 매도세가 진정되고 기관과 개인의 수급 공방이 이어지며 바닥 다지기 국면이 전개될 것으로 예상됩니다."
         },
         "track_a_masters": {
-          "score": 88,
+          "score": 85,
           "verdict": "강력 매수",
-          "comment": "매출 +38.5%, 영업이익 +89.5%, 영업이익률 15.8%, ROE 27.0%의 압도적인 실적 도약을 이뤘습니다. 주가 급락 결과 PER 10.92배(선행 9.50배)와 배당수익률 4.0%까지 낮아져 펀더멘털 매력도가 최상위권입니다."
+          "comment": "매출액과 영업이익이 가파르게 급증하고 있으며 ROE 27.0%, PER 9.5배로 뛰어난 펀더멘털을 입증하고 있습니다."
         },
         "track_b_pure_ai": {
-          "score": 64,
-          "verdict": "관망",
-          "comment": "실적 대비 낙폭 과대 구간에서 20일선(256,450원)을 회복하고 있으나 60일선(330,167원)과 주봉 120선(418,297원)이 크게 하향 이격된 상태입니다. 하단 지지 매물대 부재를 감안해 바닥 다지기 확인 후 비중을 확대하는 전략이 안전합니다."
+          "score": 78,
+          "verdict": "매수",
+          "comment": "RSI 52.2로 중립 구간에서 단기 반등을 모색 중이며, 60일선 회복 여부에 따른 추가 모멘텀이 기대됩니다."
         },
         "targets": {
-          "target_1_conservative": 330000,
-          "target_2_optimistic": 418000,
-          "stop_loss_review": 240000
+          "target_1_conservative": 310000.0,
+          "target_2_optimistic": 360000.0,
+          "stop_loss_review": 235000.0
         },
-        "outlook": "AIDC 발전엔진 및 함정용 무인기 등 신규 모멘텀과 저평가 매력을 기반으로 245,000~290,000원 구간에서 이중 바닥을 다진 후 60일선(330,167원) 회복을 시도할 전망입니다.",
-        "risk": "가파른 하락 추세(-55.5% 6개월 기울기)와 하단 지지 매물대 부재로 인해 거시 증시 충격 시 추가 변동성이 확대될 위험이 있습니다.",
-        "risk_article_title": "",
-        "risk_article_url": ""
+        "outlook": "실적 호조 모멘텀과 조선 업황 회복 기대감이 맞물려 단기 바닥 확인 후 완만한 우상향 흐름이 전망됩니다.",
+        "risk": "조선 업종 특유의 원자재 가격 변동성 및 수주 잔고 이연 리스크에 유의해야 합니다.",
+        "risk_article_title": "“삼성전자 다음은 HD현대중공업”…블룸버그의 선택, 주가도 오를까 [이슈+] - 에너지경제신문",
+        "risk_article_url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1jUUFmWW04ajQtUDF2RkFFY1ZjLWdLVXVaWV9SVEVrcWlyTm53bEc0LVB2VHZhdWV4LXJfSWd4QzNzWU5LbzdRZ181c3hGS29nZWxnM19PV0F3TlU?oc=5"
       },
       {
         "name": "한화오션",
@@ -62610,39 +62721,39 @@
         "sector": "조선",
         "is_my_stock": false,
         "is_structural_decline": false,
-        "consensus": "선제적 관심",
+        "consensus": "매수",
         "cycle_stage": "⑤ 하락·조정기",
-        "cycle_comment": "10년 파동은 2026년 2월 고점 이후 급락하여 36개월 이평선 대비 -30.9% 하단에 위치하며 최근 6개월간 강한 하락세를 보였습니다. 실적 턴어라운드가 가시화되는 국면이므로 외국인과 기관의 쌍끌이 매수를 활용한 분할 매수 전략이 유효합니다.",
+        "cycle_comment": "26년 02월 고점 이후 36개월 장기추세선 하단(-30.9%)에 도달했으며, 최근 6개월간 -49.5% 급락 후 바닥권 반등을 시도 중입니다. 엄격한 리스크 관리를 병행하며 분할 접근으로 중장기 반등을 노리는 전략이 바람직합니다.",
         "detected_patterns": [
           {
             "type": "매수",
-            "name": "쌍끌이 수급 유입",
-            "detail": "20일 누적 외인 +135.6억 및 기관 +161.8억의 동반 매수세가 확인됨"
+            "name": "외인·기관 쌍끌이",
+            "detail": "20일 누적 기준 외국인과 기관의 동반 순매수가 유입되었습니다."
           }
         ],
         "supply_forecast": {
           "direction": "상승 우세",
-          "comment": "개인 매도 물량을 외인과 기관이 흡수하며 바닥권 매집이 진행 중입니다."
+          "comment": "외국인과 기관의 20일 쌍끌이 매수세가 유입되며 수급 개선 징후가 뚜렷합니다."
         },
         "track_a_masters": {
           "score": 75,
           "verdict": "매수",
-          "comment": "2026년 영업이익 2조 원 돌파 및 ROE 23.6% 달성 예상으로 수익성 개선이 뚜렷합니다."
+          "comment": "영업이익이 큰 폭으로 흑자 전환하며 ROE 23.6%, PER 8.8배 수준으로 밸류에이션 매력이 부각됩니다."
         },
         "track_b_pure_ai": {
           "score": 72,
           "verdict": "매수",
-          "comment": "장기 역배열 상태이나 최근 수급 개선과 함께 단기 반등 시그널이 포착되었습니다."
+          "comment": "RSI 60.9로 매수 우위 모멘텀을 유지하고 있으나 주요 이평선 수렴 과정을 주시해야 합니다."
         },
         "targets": {
-          "target_1_conservative": 60000,
-          "target_2_optimistic": 75000,
-          "stop_loss_review": 45000
+          "target_1_conservative": 58000.0,
+          "target_2_optimistic": 67000.0,
+          "stop_loss_review": 45000.0
         },
-        "outlook": "실적 개선 기대감과 수급 호조를 바탕으로 점진적인 우상향 추세 전환이 예상됩니다.",
-        "risk": "226%에 달하는 높은 부채비율과 조선 업황의 변동성이 주요 리스크입니다.",
-        "risk_article_title": "한화오션 효과 희석되는데…수은에 부담 더 얹은 정부 - 딜사이트",
-        "risk_article_url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE0yVWM0c253bjR6X040R3ZhaC0tc1NsU0l5ZXpib0FUM2xmOFdMYldIamIyd3lkWG9EeUxJU04xN3o2eDFoNkgyTWtDY2xoekU?oc=5"
+        "outlook": "실적 턴어라운드와 기관 수급 유입을 바탕으로 단기 저점을 다지고 점진적 회복세가 예상됩니다.",
+        "risk": "과다한 부채비율(226.2%)로 인한 재무적 부담이 상존합니다.",
+        "risk_article_title": "",
+        "risk_article_url": ""
       },
       {
         "name": "레인보우로보틱스",
@@ -62652,35 +62763,35 @@
         "is_structural_decline": false,
         "consensus": "관망",
         "cycle_stage": "② 회복·초기 상승기",
-        "cycle_comment": "2026년 2월 고점 형성 후 36개월 이평선 위에서 지지력을 시험 중이며 최근 6개월간 횡보하며 에너지를 응축하고 있습니다. 삼성전자 협력 모멘텀은 유효하나 높은 밸류에이션과 영업적자를 고려해 기관 수급 유입 시점에 맞춘 단기 대응을 권장합니다.",
+        "cycle_comment": "26년 02월 고점 기록 후 36개월 장기추세선 상단(+49.1%)에서 횡보하며 최근 6개월간 완만한 파동을 그리고 있습니다. 고밸류에이션 부담이 상존하므로 모멘텀 추종보다는 눌림목 중심의 신중한 접근이 필요합니다.",
         "detected_patterns": [
           {
-            "type": "관망",
-            "name": "고밸류 부담",
-            "detail": "PBR 76.95배 및 연속 영업적자로 인한 펀더멘털 괴리가 큼"
+            "type": "주의",
+            "name": "외인 이탈 지속",
+            "detail": "20일 누적 외국인 순매도 규모가 확대되며 수급 부담이 존재합니다."
           }
         ],
         "supply_forecast": {
           "direction": "횡보·탐색",
-          "comment": "기관의 대규모 매수에도 불구하고 외인의 지속적인 이탈로 상단이 제한적입니다."
+          "comment": "기관의 매수세와 외국인의 매도세가 팽팽하게 맞서며 박스권 장세가 지속될 전망입니다."
         },
         "track_a_masters": {
-          "score": 50,
-          "verdict": "주의",
-          "comment": "매출 성장은 지속되나 영업이익 적자 고착화와 극심한 고평가 상태입니다."
+          "score": 58,
+          "verdict": "관망",
+          "comment": "외형 성장은 이어지고 있으나 영업손실 고착과 극단적인 고 PBR(76.9배)로 인해 밸류에이션 부담이 큽니다."
         },
         "track_b_pure_ai": {
-          "score": 60,
+          "score": 64,
           "verdict": "관망",
-          "comment": "삼성전자와의 협력 기대감이 차트를 지지하고 있으나 기술적 반등 이상의 모멘텀이 부족합니다."
+          "comment": "RSI 64.8로 과열권 진입 직전이나 거래량 수반이 부족하여 방향성 탐색 중입니다."
         },
         "targets": {
-          "target_1_conservative": 580000,
-          "target_2_optimistic": 650000,
-          "stop_loss_review": 480000
+          "target_1_conservative": 560000.0,
+          "target_2_optimistic": 620000.0,
+          "stop_loss_review": 470000.0
         },
-        "outlook": "주요 지지선인 47만 원대 이탈 여부를 주시하며 박스권 흐름을 보일 것으로 전망됩니다.",
-        "risk": "지속되는 영업적자와 ROE 마이너스 수치가 투자 심리를 위축시킬 수 있습니다.",
+        "outlook": "삼성전자와의 협력 기대감에도 불구하고 높은 밸류에이션으로 인해 단기 박스권 등락이 예상됩니다.",
+        "risk": "지속되는 영업적자와 업종 내 멀티플 하락 압력이 핵심 리스크입니다.",
         "risk_article_title": "레인보우로보틱스 주가 하락 중 - 아시아뉴스통신",
         "risk_article_url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5TQld0WlFsLVdzU0F1eDNGOTBPZXh1aDNxX3RWcklxaFdVQ21XNFJENU1lUzMzNVdQck54aGdkWlJrV28yRnhOc0tndWVVR1B5eHk4ZHVGYXZsdFdx?oc=5"
       },
@@ -62690,39 +62801,39 @@
         "sector": "로봇",
         "is_my_stock": false,
         "is_structural_decline": false,
-        "consensus": "관망",
+        "consensus": "주의",
         "cycle_stage": "① 침체·바닥기",
-        "cycle_comment": "2023년 12월 상장 초기 고점 이후 장기 하락하며 36개월 이평선 아래 침체기에 진입했고 최근 6개월간 하락 기울기가 가파릅니다. 10년 주기상 바닥권 신호가 포착되었으나 실적 개선 속도가 더디므로 기관의 매수세가 연속될 때만 제한적으로 접근하십시오.",
+        "cycle_comment": "23년 상장 이후 장기 하락세를 거치며 36개월 추세선 하단(-18.7%)에 위치하고 있으며, 최근 6개월간 하락(-35.2%) 후 바닥을 다지고 있습니다. 실적 가시성이 확보될 때까지 보수적인 리스크 관리가 최우선입니다.",
         "detected_patterns": [
           {
             "type": "주의",
-            "name": "외인 이탈 지속",
-            "detail": "외국인이 3일 연속 순매도하며 수급 주도권이 약화된 상태임"
+            "name": "외국인 연속 순매도",
+            "detail": "외국인이 3일 연속 순매도세를 기록하며 수급 악화가 우려됩니다."
           }
         ],
         "supply_forecast": {
           "direction": "하락 압력",
-          "comment": "기관의 방어적 매수에도 불구하고 외인의 매도세가 강해 추가 하락 가능성이 있습니다."
+          "comment": "외인 매도 우위 속에서 기관의 저가 매수가 유입되고 있으나 상방 압력은 제한적입니다."
         },
         "track_a_masters": {
           "score": 45,
           "verdict": "주의",
-          "comment": "영업이익률 -80% 및 ROE -16%로 재무 건전성과 수익성이 매우 취약합니다."
+          "comment": "대규모 영업적자와 마이너스 ROE(-16.0%)가 지속되며 펀더멘털 개선이 시급한 상황입니다."
         },
         "track_b_pure_ai": {
-          "score": 52,
+          "score": 50,
           "verdict": "주의",
-          "comment": "장기 역배열 하단에서 반등을 시도 중이나 매물대 저항이 두터워 탄력이 약합니다."
+          "comment": "RSI 62.2이나 10년 장기 바닥권에서의 기술적 반등 성격이 강해 추세 전환 확인이 필요합니다."
         },
         "targets": {
-          "target_1_conservative": 65000,
-          "target_2_optimistic": 75000,
-          "stop_loss_review": 52000
+          "target_1_conservative": 64000.0,
+          "target_2_optimistic": 72000.0,
+          "stop_loss_review": 52000.0
         },
-        "outlook": "흑자 전환 시점이 2028년으로 예상되는 만큼 장기적인 인내심이 필요한 구간입니다.",
-        "risk": "연속된 영업적자와 외형 성장 둔화 우려가 주가 회복을 저해하고 있습니다.",
-        "risk_article_title": "DS증권, 두산로보틱스 목표가↓…'외형성장 방향성은 유효' - 연합뉴스",
-        "risk_article_url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBvQXJlUnRjN0VtMkMyc2NTUF9wYnl4UXF2VUtzbHI3NV9hUU5ubUt5VERYWFdtbTJwckk4bjJFamJXYXZUNDRaWjNHQ2VpX2tGYlIxYmdoXzV3QVnSAWBBVV95cUxQejR2Qld6SndNU29tRk9lT0VSNThSTXI1THd2TkpscXo3WlJmMnhwS1pUMnI4clA2anZIZzJIZGJUMVU2ZjRuNFE0UGtXRlRyMVNhcHZaY0JQcndpT2VuUF8?oc=5"
+        "outlook": "외형 성장성에 대한 기대감은 유효하나 실적 흑자 전환 시점까지 변동성 큰 장세가 지속될 것입니다.",
+        "risk": "적자 폭 확대 및 고금리 환경에 따른 성장주 밸류에이션 디스카운트 리스크가 있습니다.",
+        "risk_article_title": "[장중수급포착] 두산로보틱스, 외국인/기관 동시 순매수… 주가 +5.79% - 뉴스핌",
+        "risk_article_url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE91Y3VLdFpuRmM0LVNTVVFxTmk4dERjOHk5Y19CeVl2Q29lSjVWemRhbTl6TWtNZFA5Mk9BOGx4MUh3X2NhV1plRGJJUVROTUNLT3BOUzlCSzlNa2xX?oc=5"
       },
       {
         "name": "로보티즈",
@@ -62730,39 +62841,39 @@
         "sector": "로봇",
         "is_my_stock": false,
         "is_structural_decline": false,
-        "consensus": "선제적 관심",
+        "consensus": "매수",
         "cycle_stage": "③ 본격 확장기",
-        "cycle_comment": "2026년 1월 고점 이후 36개월 이평선 대비 104.5% 높은 위치를 유지하며 최근 6개월간 완만한 우상향 파동을 그리고 있습니다. 엔비디아 협력 등 확장기 국면에 있으나 2026년 예상 적자 전환 리스크가 있으므로 전고점 돌파 여부를 확인하며 비중을 조절하세요.",
+        "cycle_comment": "26년 01월 고점 경유 후 36개월 장기추세선 상단(+104.5%)에서 강한 에너지를 유지하며, 최근 6개월간 완만한 상승 기울기(+7.7%)를 보이고 있습니다. 눌림목을 활용한 분할 매수 접근으로 모멘텀을 활용하는 전략이 유효합니다.",
         "detected_patterns": [
           {
             "type": "매수",
-            "name": "강력한 수급 개선",
-            "detail": "20일 누적 외인 +429억 및 기관 +507.8억의 쌍끌이 매수세 포착"
+            "name": "외국인·기관 쌍끌이",
+            "detail": "20일 누적 기준 외국인과 기관의 강력한 동반 매수세가 유입되었습니다."
           }
         ],
         "supply_forecast": {
           "direction": "상승 우세",
-          "comment": "외국인과 기관의 동반 매수세가 유입되며 전고점 탈환을 시도할 것으로 보입니다."
+          "comment": "외인과 기관의 수급 유입이 활발하며 주가 상방 경직성이 확보된 상태입니다."
         },
         "track_a_masters": {
-          "score": 58,
-          "verdict": "관망",
-          "comment": "매출은 53% 급증했으나 영업이익 적자 전환으로 수익성 검증이 필요합니다."
+          "score": 72,
+          "verdict": "매수",
+          "comment": "매출 성장이 가속화되고 있으나 단기 적자 전환에 따른 실적 변동성을 모니터링해야 합니다."
         },
         "track_b_pure_ai": {
-          "score": 71,
+          "score": 76,
           "verdict": "매수",
-          "comment": "엔비디아 협력 모멘텀과 양호한 수급을 바탕으로 기술적 우상향이 기대됩니다."
+          "comment": "RSI 60.7로 안정적인 상승 모멘텀을 유지하고 있으며 주요 이평선 정배열 상태입니다."
         },
         "targets": {
-          "target_1_conservative": 320000,
-          "target_2_optimistic": 380000,
-          "stop_loss_review": 250000
+          "target_1_conservative": 310000.0,
+          "target_2_optimistic": 350000.0,
+          "stop_loss_review": 250000.0
         },
-        "outlook": "액추에이터 수요 증가와 증설 효과로 인한 2027년 흑자 전환 기대감이 선반영될 전망입니다.",
-        "risk": "2026년 예상되는 영업적자와 낮은 마진율이 주가 변동성을 키울 수 있습니다.",
-        "risk_article_title": "엔비디아와 손잡은 로보티즈, 장밋빛 전망의 실체 - 리드경제",
-        "risk_article_url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBFd2hTWGR5RTkzQWhPekJZZjFWekd0ekkzcksxWW5MNGdzTUZxUm4ybXpRemRHZ0RqdV9pWW43T1JickM5UXZ2al9iQ0FZeUxCR0RkWnF3R1g2RTJyYjlueFk0bDR0WV9sVXVJZ01DWQ?oc=5"
+        "outlook": "액추에이터 초과수요 및 증설 모멘텀에 힘입어 견조한 우상향 흐름이 이어질 것으로 기대됩니다.",
+        "risk": "단기 실적 부진 및 로봇 섹터 전반의 투자심리 악화 가능성이 존재합니다.",
+        "risk_article_title": "AI 소프트웨어부터 로봇까지…셀바스AI·로보티즈 주가 '기세등등' - 핀포인트뉴스",
+        "risk_article_url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFAySGxaLWZxSmZVcHJ6UnB5anNtaVNmb0xkQWRvNkh3c2tNRzFMTTctRlBJeU5tdThDNWtoSWVhVmNELThGbHNmVmo5bmRSMzF5SEtIRXRpeUlZRi1zNzdONWg2dWNlNTNhZFc2S2xYbXB6a09RZ1pv0gF3QVVfeXFMUDJIbFotZnFKZlVwcnpScHlqc21pU2ZvTGRBZG82SHdza01HMUxNNy1GUEl5Tm11OEM1a2hJZWFWY0QtOEZsc2ZWajluZFIzMXlIS0hFdGl5SVlGLXM3N041aDZ1Y2U1M2FkVzZLbFhtcHprT1FnWm8?oc=5"
       },
       {
         "name": "두산에너빌리티",
@@ -62772,37 +62883,37 @@
         "is_structural_decline": false,
         "consensus": "관망",
         "cycle_stage": "⑤ 하락·조정기",
-        "cycle_comment": "2026년 4월 고점 이후 36개월 이평선 부근까지 조정받았으며 최근 6개월간 -42.8%의 가파른 하락 파동을 기록 중입니다. 외인과 기관의 이탈이 지속되는 하락·조정기이므로 추가 하락 가능성을 열어두고 수급 반전이 확인될 때까지 관망을 유지하십시오.",
+        "cycle_comment": "10년 파동상 26년 4월 고점 이후 20년 3월 저점 대비 상승분을 반납 중이며, 36개월 선 하단에서 6개월간 -42.8%의 급격한 하락세를 보이고 있습니다. 현재는 개인 매수세만 유입되는 국면으로 추가 하락 가능성을 열어두고 수급 반전 확인 전까지 보수적으로 접근해야 합니다.",
         "detected_patterns": [
           {
             "type": "주의",
-            "name": "수급 악화",
-            "detail": "외인·기관의 동반 이탈 속에 개인만 1,186억 원 순매수하며 수급 질이 저하됨"
+            "name": "개인 단독 매수세",
+            "detail": "최근 20일간 개인이 1,186억 원을 순매수하는 동안 외인과 기관은 도합 1,100억 원 이상을 매도하며 수급 질이 악화되었습니다."
           }
         ],
         "supply_forecast": {
           "direction": "하락 압력",
-          "comment": "메이저 수급의 부재로 인해 단기 반등 시마다 매물 압박이 거세질 것으로 보입니다."
+          "comment": "외인과 기관의 동반 이탈이 지속되고 있어 개인의 매수세만으로는 주가 부양이 어렵고 매물 부담이 가중될 전망입니다."
         },
         "track_a_masters": {
           "score": 52,
           "verdict": "주의",
-          "comment": "ROE 3.4%의 저수익 구조와 높은 PER 수치가 투자 매력도를 낮추고 있습니다."
+          "comment": "ROE가 3.4%로 저수익 구조인 반면 PER은 146배에 달해 밸류에이션 매력이 매우 낮으며 수익성 개선 속도가 더딥니다."
         },
         "track_b_pure_ai": {
-          "score": 48,
+          "score": 50,
           "verdict": "주의",
-          "comment": "장기 이평선 이탈 후 바닥 확인 과정이 길어지고 있으며 모멘텀이 약화되었습니다."
+          "comment": "모든 주요 이동평균선이 역배열 상태이며 6개월간의 가파른 하락 기울기를 되돌릴 만한 강력한 모멘텀이 부재합니다."
         },
         "targets": {
           "target_1_conservative": 55000,
-          "target_2_optimistic": 62000,
-          "stop_loss_review": 44000
+          "target_2_optimistic": 65000,
+          "stop_loss_review": 45000
         },
-        "outlook": "AI 데이터센터발 전력 수요 기대감에도 불구하고 수급 개선 없이는 횡보세가 지속될 전망입니다.",
-        "risk": "외인과 기관의 지속적인 매도세와 낮은 자기자본이익률이 리스크 요인입니다.",
-        "risk_article_title": "두산에너빌리티 주가 하락 중 - 아시아뉴스통신",
-        "risk_article_url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5ycHRHbi1JNmxma0NFZVE4TTJCTUZPaDFKUnBRRTZIUlE0akQtTzBKamNOcXpQeEhydWhVVXpNajVWRXJ3Z1dvZDF1VjRnbldaQ2tjU21lb0ZKX2Ex?oc=5"
+        "outlook": "단기적으로 5만원 선 안착을 시도하겠으나 수급 개선 없이는 4만원 중반대 지지력을 테스트하는 흐름이 예상됩니다.",
+        "risk": "외인과 기관의 지속적인 매도세와 낮은 자기자본이익률(ROE)로 인한 밸류에이션 부담이 핵심 리스크입니다.",
+        "risk_article_title": "[오늘의 주목주] 'AI 수익성 우려' 두산에너빌리티 주가 9%대 내려, 코스피 5%대 하락 - 비즈니스포스트",
+        "risk_article_url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5MdEJCajh3UFlaQ1E3UFZXZ3NWTVRZUVNLZldtYm81ZFFSNXBocUxaT29JS1lJUXhrSUlkc3dtNWNVX05yYkpFQVlRQ2lyOVBsWWdLcXo4Z1lfSWxRZVlqOGdIaGotOEs5d2twZFVVY2t3Yms?oc=5"
       },
       {
         "name": "현대건설",
@@ -62811,38 +62922,38 @@
         "is_my_stock": false,
         "is_structural_decline": false,
         "consensus": "선제적 관심",
-        "cycle_stage": "⑤ 하락·조정기",
-        "cycle_comment": "2026년 2월 고점 이후 하락했으나 36개월 이평선 대비 20.8% 상단에서 지지력을 확보하며 최근 6개월간 하락폭을 줄이고 있습니다. 외국인의 12일 연속 순매수가 강력한 하방 경직성을 제공하고 있으므로 원전 및 해외 수주 모멘텀을 겨냥한 저점 매수가 가능합니다.",
+        "cycle_stage": "① 침체·바닥기",
+        "cycle_comment": "10년 파동상 26년 2월 고점 형성 후 24년 12월 저점 대비 반등 중이며, 36개월 선 상단에서 6개월간 -28%의 조정을 거친 뒤 바닥을 다지고 있습니다. 외국인의 12일 연속 순매수가 강력한 하단 지지력을 형성하고 있어 업황 회복을 겨냥한 분할 매수 관점의 접근이 유효합니다.",
         "detected_patterns": [
           {
             "type": "매수",
-            "name": "외국인 집중 매집",
-            "detail": "외국인이 12일 연속 순매수하며 20일 누적 389.4억 원을 확보함"
+            "name": "외국인 12일 연속 순매수",
+            "detail": "최근 20일간 외국인이 389억 원을 순매수하며 기관과 개인의 매도 물량을 받아내고 추세 전환을 시도 중입니다."
           }
         ],
         "supply_forecast": {
           "direction": "상승 우세",
-          "comment": "외국인의 강력한 매수세가 유입되고 있어 단기 저항선 돌파 가능성이 높습니다."
+          "comment": "외국인의 강력한 매집세가 유입되고 있으며 주봉상 120선 부근에서 지지력을 확인하며 매수세가 강화되는 모습입니다."
         },
         "track_a_masters": {
-          "score": 65,
-          "verdict": "관망",
-          "comment": "매출 역성장 우려가 있으나 PBR 1.0배 수준의 저평가 매력과 실적 회복세가 긍정적입니다."
+          "score": 72,
+          "verdict": "매수",
+          "comment": "매출 역성장 우려가 있으나 PBR 1.02배의 낮은 밸류에이션과 원전 EPC 수주 기대감이 하방 경직성을 확보해줍니다."
         },
         "track_b_pure_ai": {
-          "score": 73,
+          "score": 75,
           "verdict": "매수",
-          "comment": "외국인 수급 주도로 바닥권을 탈출하고 있으며 원전 테마와의 연동성이 강화되고 있습니다."
+          "comment": "20일 이동평균선을 상향 돌파하며 단기 골든크로스가 발생했고 외국인 주도의 수급 개선이 뚜렷하게 나타나고 있습니다."
         },
         "targets": {
           "target_1_conservative": 95000,
           "target_2_optimistic": 110000,
           "stop_loss_review": 75000
         },
-        "outlook": "해외 EPC 및 원전 수주 가시화에 따라 주가의 점진적인 레벨업이 기대됩니다.",
-        "risk": "국내 주택 경기 둔화에 따른 매출 역성장 리스크가 존재합니다.",
-        "risk_article_title": "현대건설 주가 상승 중 - 아시아뉴스통신",
-        "risk_article_url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFA5bllhNnVCNkhETTlCd1NGMGlSQS1PSHFPOW1TbXBxeVZDak1XRFgzZXMyRTdlSTRKSFdzQUE1LXhpZUM0ZEFMOFNBLTdDZjdHSnBYbUJSWnFJa2kt?oc=5"
+        "outlook": "외국인 수급을 바탕으로 9만원대 저항선 돌파를 시도할 것으로 보이며 해외 수주 소식이 촉매제가 될 전망입니다.",
+        "risk": "국내 주택 경기 회복 지연과 매출 역성장 기조가 지속될 경우 반등 탄력이 둔화될 수 있습니다.",
+        "risk_article_title": "",
+        "risk_article_url": ""
       },
       {
         "name": "HD현대일렉트릭",
@@ -62852,37 +62963,37 @@
         "is_structural_decline": false,
         "consensus": "강력 추천",
         "cycle_stage": "② 회복·초기 상승기",
-        "cycle_comment": "2026년 4월 고점 이후 조정을 거쳐 36개월 이평선 부근에서 반등을 시도 중이며 최근 6개월간 급격한 가격 조정을 마쳤습니다. 압도적인 ROE와 실적 성장세가 유지되는 회복 초기 국면이므로 외국인과 기관의 수급 재유입을 확인하며 적극적인 비중 확대를 추천합니다.",
+        "cycle_comment": "10년 파동은 26년 4월 역사적 고점 이후 20년 3월 저점 대비 장기 우상향 중이며, 36개월 선 위에서 6개월간 -43.7%의 가격 조정을 마무리하는 단계입니다. 외국인과 기관의 20일 쌍끌이 매수가 유입되며 기술적 반등 구간에 진입했으므로 실적 성장을 바탕으로 한 전고점 회복 전략이 필요합니다.",
         "detected_patterns": [
           {
             "type": "매수",
-            "name": "우량한 수급 구조",
-            "detail": "20일 누적 외인 +295.5억 및 기관 +153.2억의 쌍끌이 매수세 유지"
+            "name": "외인·기관 쌍끌이 매집",
+            "detail": "최근 20일간 외인 295억, 기관 153억 원의 동반 순매수가 유입되며 개인의 투매 물량을 성공적으로 소화했습니다."
           }
         ],
         "supply_forecast": {
           "direction": "상승 우세",
-          "comment": "기관의 매수세가 유입되며 단기 조정을 마무리하고 재상승 구간에 진입할 것으로 보입니다."
+          "comment": "메이저 수급의 귀환과 함께 거래량이 동반된 반등이 나타나고 있어 직전 고점 매물대까지의 회복 가능성이 높습니다."
         },
         "track_a_masters": {
-          "score": 82,
+          "score": 88,
           "verdict": "강력 매수",
-          "comment": "ROE 37.1% 및 영업이익률 25.3%의 압도적 수익성과 견고한 매출 성장이 돋보입니다."
+          "comment": "ROE 37.1%, 영업이익률 25.3%라는 압도적인 수익성과 전력기기 슈퍼사이클에 따른 이익 성장세가 독보적입니다."
         },
         "track_b_pure_ai": {
-          "score": 80,
+          "score": 85,
           "verdict": "강력 매수",
-          "comment": "전력기기 업황 호조와 함께 기술적 반등 구간에서 강력한 수급 지지를 받고 있습니다."
+          "comment": "RSI 69.1로 강한 매수 에너지가 확인되며 60일 이평선 돌파를 앞둔 전형적인 추세 반전 패턴을 보이고 있습니다."
         },
         "targets": {
           "target_1_conservative": 650000,
-          "target_2_optimistic": 780000,
+          "target_2_optimistic": 750000,
           "stop_loss_review": 480000
         },
-        "outlook": "글로벌 전력망 교체 수요와 데이터센터 확장에 따른 실적 고성장이 주가를 견인할 전망입니다.",
-        "risk": "최근 급등에 따른 밸류에이션 부담과 외인의 단기 매도세가 리스크 요인입니다.",
+        "outlook": "전력 인프라 수요 지속으로 60만원대 안착 후 내년 상반기까지 견조한 우상향 흐름을 이어갈 것으로 예상됩니다.",
+        "risk": "글로벌 데이터센터 투자 속도 조절론에 따른 밸류에이션 하향 조정 압력이 존재합니다.",
         "risk_article_title": "[오늘의 증권가 콜] 전력기기 목표주가 희비 교차 ... LS일렉트릭 美 데이터센터 수주, HD현대일렉트릭 '밸류 하향' - 한국경제",
-        "risk_article_url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE00WjgtRjJPaE5qcWFZcFhYb2R1QW00cTRpTVhCQ3h0QTQ3RlBLSkxMczF5RU91dGVrcndLYTN6MEkxdmdzLVc2N0pKcElYUmwxQTV0Mk14X3A4QQ?oc=5"
+        "risk_article_url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE00WjgtRjJPaE5qcWFZcFhYb2R1QW00cTRpTVhCQ3h0QTQ3RlBLSkxMczF5RU91dGVrcndLYTN6MEkxdmdzLVc2N0pKcElYUmwxQTV0Mk14X3A4QQ?oc=5"
       },
       {
         "name": "한미반도체",
@@ -62892,77 +63003,77 @@
         "is_structural_decline": false,
         "consensus": "선제적 관심",
         "cycle_stage": "⑤ 하락·조정기",
-        "cycle_comment": "2026년 4월 고점 이후 36개월 이평선 대비 12.7% 상단까지 내려왔으며 최근 6개월간 -33.6%의 조정 파동을 보였습니다. HBM 시장의 지배력과 높은 수익성은 여전하므로 외국인 순매수세가 유지되는 구간에서 기술적 반등을 노린 스윙 전략이 적절합니다.",
+        "cycle_comment": "10년 파동은 26년 4월 고점 이후 19년 8월 저점 대비 거대한 상승 사이클을 유지 중이며, 36개월 선 상단에서 6개월간 -33.6%의 조정을 보이고 있습니다. 외국인의 매수세가 유입되며 20일 이평선 안착을 시도하고 있어 HBM 장비 모멘텀을 활용한 스윙 전략이 적합한 시점입니다.",
         "detected_patterns": [
           {
             "type": "매수",
-            "name": "외국인 귀환",
-            "detail": "외국인이 3일 연속 순매수하며 20일 누적 862억 원의 매수 우위를 기록함"
+            "name": "외국인 3일 연속 순매수",
+            "detail": "최근 20일간 외국인이 862억 원을 집중 매수하며 기관의 매도세를 압도하고 하방 경직성을 확보했습니다."
           }
         ],
         "supply_forecast": {
           "direction": "상승 우세",
-          "comment": "기관의 매도세가 진정되고 외인의 매수세가 강화되며 주가 하방 경직성이 확보되었습니다."
+          "comment": "외국인 주도의 수급 개선이 뚜렷하며 주봉상 120선 지지를 확인한 후 저점을 높여가는 우호적인 환경입니다."
         },
         "track_a_masters": {
           "score": 78,
           "verdict": "매수",
-          "comment": "45%에 달하는 독보적인 영업이익률과 ROE 33.3%로 반도체 장비주 내 최상위 경쟁력을 보유했습니다."
+          "comment": "PBR 20배로 밸류에이션은 높으나 45%에 달하는 영업이익률과 독보적인 TC 본더 경쟁력이 프리미엄을 정당화합니다."
         },
         "track_b_pure_ai": {
-          "score": 75,
+          "score": 76,
           "verdict": "매수",
-          "comment": "과매도 구간 탈출 후 외인 수급을 바탕으로 한 기술적 반등 에너지가 축적되고 있습니다."
+          "comment": "단기 낙폭 과대 이후 20일선 회복에 성공했으며 외국인 수급이 뒷받침되는 기술적 반등 국면에 진입했습니다."
         },
         "targets": {
-          "target_1_conservative": 200000,
-          "target_2_optimistic": 230000,
+          "target_1_conservative": 190000,
+          "target_2_optimistic": 220000,
           "stop_loss_review": 155000
         },
-        "outlook": "직원 성과급 지급 등 내부 결속과 HBM 공급 확대 모멘텀이 연말 주가 반등의 촉매가 될 전망입니다.",
-        "risk": "높은 PER(84배)에 따른 밸류에이션 부담과 반도체 업황 피크아웃 우려가 상존합니다.",
+        "outlook": "HBM 공급 확대 기대감으로 19만원대 저항선 돌파를 시도할 것이며 반도체 업황 회복 속도에 동행할 전망입니다.",
+        "risk": "고평가 논란과 함께 기관의 지속적인 차익 실현 매물이 상단 저항으로 작용할 수 있습니다.",
         "risk_article_title": "한미반도체 주가 하락 중 - 아시아뉴스통신",
         "risk_article_url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE91S2wyNDBPYU5lQlFITC1femlwdHpmc0pRYVZtaDk3QUd1NDBVNXAtVWtxMjRMZnBZRU91Mk94a1A0YmZvdlhjTzU5Z0ltQnRyM0lTQU9HbGFNcV9h?oc=5"
       },
       {
         "name": "리노공업",
         "ticker": "058470.KQ",
-        "sector": "반도체",
+        "sector": "반0체",
         "is_my_stock": false,
         "is_structural_decline": false,
-        "consensus": "매수",
+        "consensus": "강력 추천",
         "cycle_stage": "⑤ 하락·조정기",
-        "cycle_comment": "2026년 4월 고점 이후 36개월 장기추세선 하회하며 조정 중이나, 최근 6개월 파동 기울기가 완화되며 바닥권 반등을 시도하고 있습니다. 현재 구간은 43,000원대 지지력을 확인하며 분할 매수로 접근하여 기술적 반등을 노리는 전략이 유효합니다.",
+        "cycle_comment": "10년 파동상 26년 4월 고점 이후 17년 1월 저점 대비 장기 성장세를 유지 중이나, 현재 36개월 선을 하회하며 6개월간 -35.8%의 하락 파동을 겪고 있습니다. 압도적인 영업이익률과 외국인 수급 개선을 고려할 때 과매도 구간에서의 중장기 비중 확대가 유리한 시점입니다.",
         "detected_patterns": [
           {
             "type": "매수",
-            "name": "외국인 수급 유입",
-            "detail": "20일 누적 외국인 순매수 196.5억 원으로 수급 개선세가 뚜렷합니다."
+            "name": "바닥권 거래량 동반 반등",
+            "detail": "최근 3%대 상승과 함께 외국인이 20일간 196억 원을 순매수하며 하락 추세 진정을 주도하고 있습니다."
           }
         ],
         "supply_forecast": {
           "direction": "상승 우세",
-          "comment": "외국인 중심의 매수세가 유입되고 있어 단기 수급 환경이 긍정적으로 전환되고 있습니다."
+          "comment": "기관의 매도세가 잦아들고 외국인의 저가 매수세가 유입되고 있어 수급 균형이 매수 우위로 전환되는 과정입니다."
         },
         "track_a_masters": {
-          "score": 78,
-          "verdict": "매수",
-          "comment": "48%대의 높은 영업이익률과 22% 수준의 ROE를 유지하며 밸류에이션 매력이 회복되고 있습니다."
+          "score": 82,
+          "verdict": "강력 매수",
+          "comment": "48.6%의 경이로운 영업이익률과 8.3%의 극도로 낮은 부채비율을 보유한 초우량주로 현재 PER 24배는 매력적인 구간입니다."
         },
         "track_b_pure_ai": {
-          "score": 75,
-          "verdict": "매수",
-          "comment": "외국인 수급 주도 하에 단기 바닥권에서 반등 신호가 포착되어 기술적 반등 가능성이 높습니다."
+          "score": 81,
+          "verdict": "강력 매수",
+          "comment": "RSI가 바닥권에서 탈출하며 상승 다이버전스를 형성 중이고 20일선 안착을 통해 단기 추세 반전을 확정 짓고 있습니다."
         },
         "targets": {
-          "target_1_conservative": 64000,
-          "target_2_optimistic": 75000,
-          "stop_loss_review": 43000
+          "target_1_conservative": 63000,
+          "target_2_optimistic": 72000,
+          "stop_loss_review": 49000
         },
-        "outlook": "반도체 업황 회복과 함께 6만원대 저항선 돌파를 시도하는 완만한 우상향 흐름이 예상됩니다.",
-        "risk": "반도체 전방 산업의 수요 둔화가 지속될 경우 수익성 회복 속도가 지연될 수 있습니다.",
-        "risk_article_title": "대한민국 대표 가치투자포털 - 아이투자",
-        "risk_article_url": "https://news.google.com/rss/articles/CBMiR0FVX3lxTE1QdmtFZjN0NUpsNjRHWUpnWGpGb1o2WlJucnA4WFdyTEpSYUVfVkVTTVB0X1ltM2dxM1dnTXktMUk4VHhqU2JB?oc=5"
+        "outlook": "AI 반도체 테스트 소켓 수요 회복과 함께 6만원대 회복을 1차 목표로 점진적인 우상향이 기대됩니다.",
+        "risk": "반도체 업황 전반의 회복 지연 시 중소형주 특유의 변동성이 확대될 수 있습니다.",
+        "risk_article_title": "리노공업, 주가 조정 끝내고 반등 준비...AI 반도체가 다시 모멘텀 - 증권일보",
+        "risk_article_url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5OR25lQUdfckZQSExYM0ROb3lvRGtuMjJTZ21VTjdjdmZTUTZHN2UxS0FhOEhDR3lqUE9JNEZDVVhlWVZnWkZuV3FXQUlNWktPWjd1ZFY0Y0JGem9FZ0kxcg?oc=5"
       },
       {
         "name": "기아",
@@ -62970,37 +63081,37 @@
         "sector": "자동차",
         "is_my_stock": false,
         "is_structural_decline": false,
-        "consensus": "매수",
+        "consensus": "관망",
         "cycle_stage": "⑤ 하락·조정기",
-        "cycle_comment": "2026년 2월 고점 이후 장기 하락 추세에 있으나, 36개월 장기추세선 근처에서 지지력을 확보하며 반등을 모색 중입니다. 저PBR 매력이 부각되는 구간으로, 외국인과 기관의 쌍끌이 매수를 활용한 중장기 분할 매수 전략이 적절합니다.",
+        "cycle_comment": "10년 파동상 26년 2월 고점 형성 후 하락 중이며 현재 36개월 이평선 대비 -8.5% 위치에서 6개월간 -27.4%의 가파른 하락세를 보이고 있습니다. 실전 전략으로는 83,800원에서 98,770원 사이의 지지 매물대 진입 시 분할 매수로 대응하며 영업이익률 반등 여부를 확인해야 합니다.",
         "detected_patterns": [
           {
             "type": "매수",
-            "name": "저PBR 메리트",
-            "detail": "PBR 0.63배 수준의 저평가 구간으로 밸류에이션 매력이 극대화되어 있습니다."
+            "name": "저PBR 및 수급 개선",
+            "detail": "PBR 0.63배의 저평가 구간에서 최근 20일간 외국인과 기관의 308억 원 규모 쌍끌이 매수가 포착되었습니다."
           }
         ],
         "supply_forecast": {
-          "direction": "상승 우세",
-          "comment": "외국인과 기관의 동반 매수세가 유입되며 수급 주체가 견고해지고 있습니다."
+          "direction": "횡보·탐색",
+          "comment": "최근 5일간 외국인의 강한 매수세가 유입되었으나 기관의 매도세와 섞이며 단기 방향성을 탐색하는 국면입니다."
         },
         "track_a_masters": {
-          "score": 79,
-          "verdict": "매수",
-          "comment": "영업이익률은 다소 하락했으나 여전히 견조한 실적과 높은 배당수익률이 하방을 지지합니다."
+          "score": 65,
+          "verdict": "관망",
+          "comment": "저PBR과 높은 배당수익률은 매력적이나 영업이익률이 11.8%에서 6.8%로 하락 추세에 있어 수익성 둔화 경계가 필요합니다."
         },
         "track_b_pure_ai": {
-          "score": 76,
-          "verdict": "매수",
-          "comment": "수급 개선과 저평가 매력이 결합되어 기술적 반등 국면에 진입한 것으로 판단됩니다."
+          "score": 68,
+          "verdict": "관망",
+          "comment": "200일 이평선 아래에서의 역배열 상태이며 6개월간의 급격한 하락 기울기가 완만해지는 바닥 다지기 확인이 우선입니다."
         },
         "targets": {
-          "target_1_conservative": 140000,
-          "target_2_optimistic": 158000,
-          "stop_loss_review": 83000
+          "target_1_conservative": 115000,
+          "target_2_optimistic": 135000,
+          "stop_loss_review": 90000
         },
-        "outlook": "자동차 업종 전반의 투자 심리 개선과 함께 점진적인 주가 회복이 기대됩니다.",
-        "risk": "전기차 시장 경쟁 심화에 따른 영업이익률 추가 하락 가능성이 존재합니다.",
+        "outlook": "단기적으로는 10만 원 선 안착을 시도하겠으나 본격적인 추세 전환에는 시간이 소요될 것으로 보입니다.",
+        "risk": "피크 아웃 우려에 따른 영업이익률의 지속적인 하락세가 주가 상단을 제한할 수 있습니다.",
         "risk_article_title": "형보다 낫다는데…돈 잘 버는 기아, 주가 웃지 못하는 이유 - 연합인포맥스",
         "risk_article_url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5pMkFNMFlUNXlfS3NGZ3d6UjR1bnhKSUdjOXRvVXhzUjlYSDVRc1ZDcE1zbG9ydTZUdzR3T19CTGRqODFTcVR6Nk9MM1FFYWdZVUZLRVFfVG9oYi1jSHNWc2h5V1N4Z0FuLUJQd1JxVnE?oc=5"
       },
@@ -63012,35 +63123,35 @@
         "is_structural_decline": false,
         "consensus": "관망",
         "cycle_stage": "⑤ 하락·조정기",
-        "cycle_comment": "2026년 5월 고점 이후 하락세를 보이고 있으며, 36개월 장기추세선 대비 소폭 상회하나 최근 6개월 파동 기울기가 하향하고 있습니다. 현재는 뚜렷한 지지선이 부재하여 수급 개선 확인 전까지 관망하며 바닥을 다지는 과정을 지켜봐야 합니다.",
+        "cycle_comment": "26년 5월 고점 이후 36개월 이평선 대비 8.6% 상단에 위치해 있으나 최근 6개월간 -30.8%의 급격한 하락 파동을 겪고 있습니다. 현재 20일 이평선 부근에서 단기 반등을 시도 중이므로 34만 원 선의 지지력을 확인하며 보수적으로 접근하는 전략이 유효합니다.",
         "detected_patterns": [
           {
-            "type": "관망",
-            "name": "수급 혼조",
-            "detail": "개인 순매수 우위로 외국인과 기관의 매수세가 일관되지 않아 추세 전환이 불확실합니다."
+            "type": "매수",
+            "name": "저PBR 자산가치",
+            "detail": "PBR 0.62배 수준으로 역사적 하단 영역에 진입하여 하방 경직성을 확보하려는 움직임이 나타납니다."
           }
         ],
         "supply_forecast": {
-          "direction": "횡보·탐색",
-          "comment": "수급 주체 간의 매매 공방이 이어지며 당분간 횡보 흐름이 예상됩니다."
+          "direction": "하락 압력",
+          "comment": "20일 누적 외국인 1,016억 원 순매도로 수급 주도권이 개인에게 넘어가 있어 상단 매물 소화에 시간이 필요합니다."
         },
         "track_a_masters": {
-          "score": 65,
+          "score": 62,
           "verdict": "관망",
-          "comment": "저PBR 매력은 있으나 ROE와 영업이익률이 정체되어 있어 강력한 모멘텀이 부족합니다."
+          "comment": "매출과 영업이익은 완만하게 성장 중이나 ROE가 7%대에 머물러 있어 자본 효율성 개선이 주가 상승의 핵심 열쇠입니다."
         },
         "track_b_pure_ai": {
           "score": 60,
           "verdict": "관망",
-          "comment": "차트상 단기 반등 시도 중이나 매물대 저항이 강해 추세적 상승으로 이어지기 어렵습니다."
+          "comment": "장기 이평선인 200일선과의 괴리가 크고 하단 지지 매물대가 얇아 추가 변동성에 유의해야 하는 구간입니다."
         },
         "targets": {
-          "target_1_conservative": 420000,
-          "target_2_optimistic": 490000,
-          "stop_loss_review": 300000
+          "target_1_conservative": 380000,
+          "target_2_optimistic": 420000,
+          "stop_loss_review": 320000
         },
-        "outlook": "당분간 박스권 내에서 등락을 반복하며 바닥을 다지는 흐름이 지속될 것입니다.",
-        "risk": "램프 사업부 매각 등 지배구조 관련 변동성이 주가에 부담으로 작용할 수 있습니다.",
+        "outlook": "수급 불균형 해소 전까지는 34만 원에서 36만 원 사이의 박스권 흐름이 예상됩니다.",
+        "risk": "외국인의 지속적인 이탈과 램프 사업부 매각 등 지배구조 관련 불확실성이 리스크 요인입니다.",
         "risk_article_title": "현대모비스 주가 하락 중 - 아시아뉴스통신",
         "risk_article_url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFAzSXF3emRGNGY1TWpwOGtYM0lpMDlNUGViN3FGU3dGTE10bm45NTNBcWxYQ01Ya3pKWEFIemZuNFF5bkVLWTZKNHJSTHVnVnE3dGV5cE11WWNVbnZy?oc=5"
       },
@@ -63050,39 +63161,39 @@
         "sector": "방산",
         "is_my_stock": false,
         "is_structural_decline": false,
-        "consensus": "관망",
+        "consensus": "선제적 관심",
         "cycle_stage": "⑤ 하락·조정기",
-        "cycle_comment": "2026년 4월 고점 이후 급격한 조정 국면에 진입했으며, 36개월 장기추세선 근처에서 지지력을 테스트하고 있습니다. 최근 6개월 파동 기울기가 가파르게 하락하여 기술적 반등은 가능하나, 부채비율 부담으로 인해 보수적인 접근이 필요합니다.",
+        "cycle_comment": "26년 4월 역사적 고점 형성 후 36개월 이평선 수준까지 내려왔으며 최근 6개월간 -28.1% 조정받으며 과열을 해소했습니다. 70만 원 초반대에서 바닥권 단기 반등을 시도하고 있어 20일 이평선 회복 시 공격적인 비중 확대가 가능한 국면입니다.",
         "detected_patterns": [
           {
-            "type": "관망",
-            "name": "부채비율 부담",
-            "detail": "221.4%의 높은 부채비율이 재무적 리스크로 작용하여 주가 상승을 제한하고 있습니다."
+            "type": "매수",
+            "name": "외국인 귀환",
+            "detail": "최근 5일간 외국인이 267억 원을 순매수하며 3일 연속 매수 우위를 보이고 있어 수급 반전이 기대됩니다."
           }
         ],
         "supply_forecast": {
-          "direction": "횡보·탐색",
-          "comment": "외국인 매수세가 유입되고 있으나 기관의 매도세와 충돌하며 방향성을 탐색 중입니다."
+          "direction": "상승 우세",
+          "comment": "외국인의 매수세가 다시 유입되기 시작했으며 기관의 매도세가 진정되면서 수급 개선 신호가 포착됩니다."
         },
         "track_a_masters": {
-          "score": 62,
-          "verdict": "관망",
-          "comment": "방산 수출 호조로 매출은 성장 중이나 과도한 부채비율이 밸류에이션 확장을 저해합니다."
+          "score": 72,
+          "verdict": "매수",
+          "comment": "26년 예상 매출액이 31조 원으로 급증하며 ROE 15.1%를 유지하는 등 펀더멘털 성장세가 매우 강력합니다."
         },
         "track_b_pure_ai": {
-          "score": 60,
-          "verdict": "관망",
-          "comment": "차트상 하락 추세가 완화되고 있으나 강력한 매물대 저항이 상단에 위치해 있습니다."
+          "score": 74,
+          "verdict": "매수",
+          "comment": "고점 대비 반토막 수준까지 조정받은 후 RSI 64.3으로 반등 에너지를 응축하고 있어 기술적 반등 가능성이 높습니다."
         },
         "targets": {
-          "target_1_conservative": 1100000,
-          "target_2_optimistic": 1240000,
-          "stop_loss_review": 560000
+          "target_1_conservative": 850000,
+          "target_2_optimistic": 1000000,
+          "stop_loss_review": 650000
         },
-        "outlook": "단기 반등 후 매물대 소화 과정을 거치며 박스권 등락이 예상됩니다.",
-        "risk": "높은 부채비율과 신규 수주 속도 둔화가 주가 상승의 발목을 잡을 수 있습니다.",
-        "risk_article_title": "한화에어로스페이스 주가 하락 중 - 아시아뉴스통신",
-        "risk_article_url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE16Ri1QdlBtMEtuRi1UUUxVT3ZMU21IY3lsY2pmVVEtRGJ0SWFCaEhLZzAxcWdRRHRYVy1uWEIwZHVJeFhwVUJlWXZhTTREMEoydkVxVzN6SjZ1N2dS?oc=5"
+        "outlook": "수주 잔고 기반의 실적 가시성을 바탕으로 전고점 회복을 위한 계단식 상승이 전망됩니다.",
+        "risk": "221.4%에 달하는 높은 부채비율과 방산 수출 관련 법적·정치적 변수가 잠재적 리스크입니다.",
+        "risk_article_title": "165만원 넘던 한화에어로 70만원대로 추락…증권가가 아직 포기하지 못한 ‘35조원’ - 데일리25",
+        "risk_article_url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE00UVZIWXBkWGpVV3NvZkZLSFNyR21aaGdVaXdlNnBOT3dXZGt2eXl5Xzh3T1JSWGpMWkpJT2lLc0F2Y2dqemtJTDlPY0VtMTZqMkgyNkxjeVBNWGluSjQ1bnhiNG41eS1xNnRPRg?oc=5"
       },
       {
         "name": "LIG넥스원",
@@ -63090,39 +63201,39 @@
         "sector": "방산",
         "is_my_stock": false,
         "is_structural_decline": false,
-        "consensus": "매수",
+        "consensus": "선제적 관심",
         "cycle_stage": "⑤ 하락·조정기",
-        "cycle_comment": "2026년 4월 고점 이후 조정 중이나 36개월 장기추세선 상단에서 견조한 지지를 받고 있습니다. 외국인과 기관의 쌍끌이 매수가 강하게 유입되고 있어, 조정 마무리 후 재상승 가능성이 높은 구간으로 판단됩니다.",
+        "cycle_comment": "26년 4월 고점 이후 6개월간 -40.8% 급락했으나 36개월 이평선 대비 5% 상단에서 지지력을 확보하고 있습니다. 외국인의 9일 연속 순매수세가 유입되며 강력한 V자 반등을 준비 중이므로 40만 원 초반 가격대에서 적극적인 매수 전략이 유효합니다.",
         "detected_patterns": [
           {
             "type": "매수",
-            "name": "외국인 연속 순매수",
-            "detail": "외국인이 9일 연속 순매수를 기록하며 강력한 수급 모멘텀을 형성하고 있습니다."
+            "name": "수급 골든크로스",
+            "detail": "외국인과 기관이 20일간 1,235억 원을 동반 순매수하며 개인의 물량을 완벽히 소화하고 있습니다."
           }
         ],
         "supply_forecast": {
           "direction": "상승 우세",
-          "comment": "외국인과 기관의 동반 매수세가 주가를 견인하며 상승 탄력을 높이고 있습니다."
+          "comment": "외국인의 9일 연속 매수 행진은 강력한 저점 매수 의지로 풀이되며 기관의 가세로 상승 탄력이 강화될 전망입니다."
         },
         "track_a_masters": {
-          "score": 76,
+          "score": 75,
           "verdict": "매수",
-          "comment": "수출 모멘텀이 지속되며 영업이익이 꾸준히 성장하고 있어 밸류에이션 정당화가 가능합니다."
+          "comment": "영업이익이 매년 20% 이상 성장하고 있으며 ROE 17.4%의 우수한 수익성을 바탕으로 고성장세를 유지하고 있습니다."
         },
         "track_b_pure_ai": {
-          "score": 78,
+          "score": 79,
           "verdict": "매수",
-          "comment": "수급과 차트 모두 긍정적이며 단기 조정 후 재상승을 위한 에너지를 응축하고 있습니다."
+          "comment": "RSI 62.9로 상승 모멘텀이 살아나고 있으며 20일 이평선을 돌파하는 강한 양봉 출현이 기대되는 차트입니다."
         },
         "targets": {
-          "target_1_conservative": 690000,
-          "target_2_optimistic": 800000,
-          "stop_loss_review": 280000
+          "target_1_conservative": 520000,
+          "target_2_optimistic": 650000,
+          "stop_loss_review": 380000
         },
-        "outlook": "방산 수출 확대 기대감으로 전고점 돌파를 향한 상승 흐름이 예상됩니다.",
-        "risk": "부채비율이 매우 높아 금리 환경 변화에 따른 재무적 부담이 존재합니다.",
-        "risk_article_title": "LIG넥스원, 천궁-II 수요증가 전망에 주가 '급등' - CNews",
-        "risk_article_url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFB5SXhfM3FwUnZPVDFraHBnSTFfUks1WEVCUjF6SS1fTHB0c0Fwd1FfZXdFWEF2YkhKZW16RVUtT1FaOU9LWkNOU0I3eGtDS1l5Q3FvOGdjM1RnbzNuWkVhY1EyZzVPVE45bkJqUXVrd19GZEZPRzNF?oc=5"
+        "outlook": "강력한 수급 주도권을 바탕으로 60일 이평선인 51만 원 선까지의 빠른 회복이 예상됩니다.",
+        "risk": "446.4%의 매우 높은 부채비율은 금리 변동 시 재무적 부담으로 작용할 수 있습니다.",
+        "risk_article_title": "",
+        "risk_article_url": ""
       },
       {
         "name": "현대로템",
@@ -63130,37 +63241,37 @@
         "sector": "방산",
         "is_my_stock": false,
         "is_structural_decline": false,
-        "consensus": "주의",
+        "consensus": "선제적 관심",
         "cycle_stage": "① 침체·바닥기",
-        "cycle_comment": "2026년 4월 고점 이후 급락하여 10년 하단 부근까지 밀려난 상태로, 36개월 장기추세선을 크게 하회하고 있습니다. 수급 이탈이 심화되고 있어 기술적 반등을 노리기보다는 추세 전환의 확실한 신호가 나올 때까지 보수적으로 접근해야 합니다.",
+        "cycle_comment": "26년 4월 고점 대비 -64.3% 하락하며 10년 파동의 하단 영역이자 36개월 이평선 대비 -42% 지점까지 추락했습니다. 극심한 과매도 구간에서 기관의 7일 연속 매수세와 함께 바닥 탈출 신호가 포착되고 있어 기술적 반등을 노린 선제적 진입이 가능한 시점입니다.",
         "detected_patterns": [
           {
-            "type": "주의",
-            "name": "장기 역배열",
-            "detail": "이동평균선이 역배열 상태로 장기 하락 추세가 고착화되어 있습니다."
+            "type": "매수",
+            "name": "기관의 저가 매수",
+            "detail": "주가 급락에도 불구하고 기관이 최근 7일 연속 순매수를 기록하며 하방 경직성을 확보하고 있습니다."
           }
         ],
         "supply_forecast": {
-          "direction": "하락 압력",
-          "comment": "외국인 이탈이 지속되고 있어 수급 측면에서 하방 압력이 강합니다."
+          "direction": "상승 우세",
+          "comment": "외국인의 매도세가 진정되고 기관의 매수세가 강화되면서 수급 주체가 개인에서 기관으로 이동하고 있습니다."
         },
         "track_a_masters": {
-          "score": 50,
-          "verdict": "주의",
-          "comment": "수익성은 개선되었으나 높은 부채비율과 신규 수주 급감 우려가 주가에 부정적입니다."
+          "score": 70,
+          "verdict": "매수",
+          "comment": "ROE 23%와 PER 9.6배는 방산 업종 내에서 독보적인 밸류에이션 매력을 보유하고 있음을 시사합니다."
         },
         "track_b_pure_ai": {
-          "score": 45,
-          "verdict": "주의",
-          "comment": "차트상 바닥권이나 수급 주체의 이탈로 인해 반등 탄력이 매우 약한 상태입니다."
+          "score": 71,
+          "verdict": "매수",
+          "comment": "6개월간 -60% 하락한 폭락 장세 이후 20일 이평선을 상향 돌파하며 단기 추세 전환의 초입에 위치해 있습니다."
         },
         "targets": {
-          "target_1_conservative": 190000,
-          "target_2_optimistic": 220000,
-          "stop_loss_review": 50000
+          "target_1_conservative": 95000,
+          "target_2_optimistic": 140000,
+          "stop_loss_review": 60000
         },
-        "outlook": "바닥권에서 지루한 횡보 혹은 추가 조정 가능성이 높은 구간입니다.",
-        "risk": "신규 수주 공백과 높은 부채비율이 주가 회복을 가로막는 핵심 리스크입니다.",
+        "outlook": "과매도 해소 과정에서 1차 저항선인 8.8만 원 선까지의 강한 기술적 반등이 전망됩니다.",
+        "risk": "신규 수주 급감에 따른 증권가의 목표가 하향 조정과 206.4%의 부채비율이 부담 요인입니다.",
         "risk_article_title": "현대로템, 29조 일감 쌓였는데 신규수주 급감···증권가 눈높이 또 낮췄다 - 시사저널e",
         "risk_article_url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5TLXJmd1hXblNwRm5tQXdUcEhSUUJoZVU4czVqWnVKbnk2bm9oQUNiNUZJZnNHczVObkZSd29yVjMyZ3Q1bEdCMUlYYUROWnlscEMtakN4d3c1WEVzdUpjN0VEWlVnRUxDRWlmN2dxeDZCQdIBdkFVX3lxTE1tNkZaQWRDdmFFRE1QazlHc09LVHF4ZzNsUXZuTXkyTHpKQkQzRDc4ZkFIX01QUWFRdE56dm1MNVY0RXJ4aUNvM1JyVjAtTkFsMlpGTmF0eGp5MmdsOTdfYmNaR1NTZVlhOXl4RDBfTl9VVlh1SEE?oc=5"
       },
@@ -63170,37 +63281,42 @@
         "sector": "바이오",
         "is_my_stock": false,
         "is_structural_decline": false,
-        "consensus": "관망",
+        "consensus": "선제적 관심",
         "cycle_stage": "⑤ 하락·조정기",
-        "cycle_comment": "2025년 10월 고점 이후 조정 국면이 이어지고 있으며, 36개월 장기추세선 하단에서 지지력을 확인 중입니다. 최근 6개월 파동 기울기는 완만해졌으나, 기관의 매도세가 강해 추세적 상승 전환까지는 시간이 필요해 보입니다.",
+        "cycle_comment": "10년 파동상 2016년 12월 저점과 2025년 10월 고점 이후 36개월 장기 추세선 대비 -8.7% 하회하며 최근 6개월 파동 기울기가 -2.4%로 단기 하락 조정 구간에 위치해 있습니다. 현재 115만~125만원 지지대에서 바닥 확인 후 135만~146만원 저항대 돌파 시 분할 매수로 접근하는 전략이 유효합니다.",
         "detected_patterns": [
           {
             "type": "관망",
-            "name": "기관 매도 우위",
-            "detail": "기관의 20일 누적 순매도가 -474.8억 원으로 수급 부담이 존재합니다."
+            "name": "36개월 이평선 하회",
+            "detail": "36개월 장기 이평선 대비 -8.7% 이격되어 중장기 기술적 조정 국면 지속"
+          },
+          {
+            "type": "매수",
+            "name": "고수익성 실적 성장",
+            "detail": "2026년 예상 영업이익률 44.4% 및 ROE 20.7%로 우수한 캐시카우 역량 유지"
           }
         ],
         "supply_forecast": {
           "direction": "횡보·탐색",
-          "comment": "개인 매수세가 유입되나 기관 매도세와 상쇄되며 횡보 흐름을 보이고 있습니다."
+          "comment": "최근 20일간 외국인이 191억 원 순매수하고 있으나 기관이 474억 원 순매도하며 기관 매물 소화 과정이 진행 중입니다."
         },
         "track_a_masters": {
-          "score": 68,
-          "verdict": "관망",
-          "comment": "매출과 영업이익은 성장세이나 높은 PER 등 밸류에이션 부담이 여전히 존재합니다."
+          "score": 76,
+          "verdict": "매수",
+          "comment": "매출(YoY +21.3%)과 영업이익(YoY +18.6%)의 견조한 성장세와 44.4%의 우수한 영업이익률을 바탕으로 거장 기준에서 펀더멘털 매력도가 높습니다."
         },
         "track_b_pure_ai": {
-          "score": 65,
+          "score": 62,
           "verdict": "관망",
-          "comment": "차트상 바닥권 반등 시도 중이나 매물대 저항이 강해 추세 전환 확인이 필요합니다."
+          "comment": "RSI 49.7로 중립 구간이며 매물대 poc(141.1만원) 부근 저항 소화가 필요해 추세 전환 확인 후 진입이 유리합니다."
         },
         "targets": {
-          "target_1_conservative": 1350000,
-          "target_2_optimistic": 1460000,
-          "stop_loss_review": 1150000
+          "target_1_conservative": 1460000,
+          "target_2_optimistic": 1600000,
+          "stop_loss_review": 1200000
         },
-        "outlook": "박스권 내에서 등락을 거듭하며 매물 소화 과정을 거칠 것으로 예상됩니다.",
-        "risk": "바이오 업종 전반의 투자 심리 위축과 파업 등 내부적 리스크가 존재합니다.",
+        "outlook": "단기적으로 135만~146만원 저항선 소화 시도가 이어지며 지지선 확보 후 계단식 반등을 모색할 전망입니다.",
+        "risk": "글로벌 CDMO 경쟁 심화 및 노사 갈등 가능성에 따른 영업 차질 우려가 리스크 요인입니다.",
         "risk_article_title": "‘바이오 황제주’ 삼성바이오로직스, 1년새 70만원↓…파업 예고에 전망 먹구름 - 매일일보",
         "risk_article_url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5vaHpsd3E1czlfbmxLZGdNcXNhVnNzRWdXNF9PdHNjQUxuZ1gxOUEzQi1XaDkwUHZVUFA5N2Q4TU52TDk1SjJmRlUtZzJQY0I2X3hOMWhRYjZfaHNOb2JiR2NQNHY?oc=5"
       },
@@ -63210,39 +63326,44 @@
         "sector": "바이오",
         "is_my_stock": false,
         "is_structural_decline": false,
-        "consensus": "강력 매수",
+        "consensus": "강력 추천",
         "cycle_stage": "③ 본격 확장기",
-        "cycle_comment": "장기 정배열 상태를 유지하며 상승 추세를 이어가고 있습니다. 36개월 장기추세선 대비 견조한 위치에 있으며, 최근 6개월 파동 기울기가 우상향하고 있어 추가 상승 여력이 충분한 구간입니다.",
+        "cycle_comment": "10년 파동상 2017년 4월 저점과 2020년 12월 고점 형성 이후 36개월 추세선 대비 +26.6% 상회하고 있으며 최근 6개월 파동 기울기 +26.7%의 우상향 정배열 강세를 보이고 있습니다. 20일·60일·200일 이동평균선 정배열 하에서 눌림목 발생 시 지속적인 적극 매수 관점으로 대응이 필요합니다.",
         "detected_patterns": [
           {
             "type": "매수",
-            "name": "장기 정배열",
-            "detail": "이동평균선이 정배열을 이루며 강력한 상승 추세를 형성하고 있습니다."
+            "name": "외인·기관 20일 쌍끌이 매수",
+            "detail": "20일 누적 외국인 +2,378억 원, 기관 +638억 원 동시 순매수로 수급 유입 강력"
+          },
+          {
+            "type": "매수",
+            "name": "이평선 장기 정배열",
+            "detail": "MA20 > MA60 > MA200 정배열로 강한 상승 추세 진입"
           }
         ],
         "supply_forecast": {
           "direction": "상승 우세",
-          "comment": "외국인과 기관의 쌍끌이 매수가 지속되며 수급 환경이 매우 우호적입니다."
+          "comment": "외국인의 8일 연속 순매수와 기관의 동반 매수세가 가세하며 주가 상방 압력을 지속적으로 높이고 있습니다."
         },
         "track_a_masters": {
-          "score": 85,
+          "score": 84,
           "verdict": "강력 매수",
-          "comment": "바이오시밀러 시장 확대와 함께 매출 및 영업이익이 급성장하고 있어 펀더멘털이 매우 강력합니다."
+          "comment": "2026년 예상 매출 YoY +38.7%, 영업이익 YoY +63.0%의 괄목할 성장성과 바이오시밀러 팽창 수혜가 가치평가를 정당화합니다."
         },
         "track_b_pure_ai": {
-          "score": 88,
+          "score": 86,
           "verdict": "강력 매수",
-          "comment": "수급, 차트, 모멘텀 모두 최상위 수준으로 추세적 상승이 기대되는 종목입니다."
+          "comment": "RSI 61.8로 건강한 상승 모멘텀을 나타내고 있으며 수급과 차트 전반에 걸쳐 강력한 상승 신호가 포착됩니다."
         },
         "targets": {
-          "target_1_conservative": 230000,
-          "target_2_optimistic": 240000,
-          "stop_loss_review": 188000
+          "target_1_conservative": 239000,
+          "target_2_optimistic": 265000,
+          "stop_loss_review": 195000
         },
-        "outlook": "강한 수급을 바탕으로 전고점 돌파 및 추가 상승이 기대되는 흐름입니다.",
-        "risk": "글로벌 제약사와의 경쟁 심화 및 특허 관련 소송 리스크가 상존합니다.",
-        "risk_article_title": "글로벌 제약사 '특허 절벽'에 웃는 셀트리온… '바이오시밀러 황금기 온다' - 한국경제",
-        "risk_article_url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1NU2lYS0h6M3VfMGhRNkFVU3E1bUEtdHVmUEVMVHhsTGQzUlZoanhVSS1iWGVDekVsNVhYV0puSC0zZjNnVldTSEgwZnJwMmhBcHBxV2F3ZWd0QQ?oc=5"
+        "outlook": "외국인·기관 쌍끌이 매수세를 발판 삼아 상단 저항선(23.9만원) 돌파 후 우상향 추세를 이어나갈 것으로 예상됩니다.",
+        "risk": "신규 바이오시밀러 승인 지연 및 단기 주가 급등에 따른 차익실현 물량 출회가 리스크 요인입니다.",
+        "risk_article_title": "셀트리온 주가 하락 중 - 아시아뉴스통신",
+        "risk_article_url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1SUFR3bnJ4TTB5X0xiU2lYVVNxeWl2d2l1Umt3VEdlcUw3Z2dhRTdfOE5rSGJvTXcwbmpaMnhrWmR2a2tZaEZaSUJhYkpicTd3OVNIZDZYc2FXanJi?oc=5"
       },
       {
         "name": "알테오젠",
@@ -63252,42 +63373,42 @@
         "is_structural_decline": false,
         "consensus": "선제적 관심",
         "cycle_stage": "⑤ 하락·조정기",
-        "cycle_comment": "2017년 7월 저점 이후 장기 상승해 2025년 11월 고점을 기록했으나, 최근 6개월 기울기 -34.2%의 급락으로 36개월 장기추세선 대비 -29.1% 아래로 내려온 상태입니다. 단기 20일선(178,465원) 회복을 시도 중이므로 추세 전환이 확인되기 전까지는 17만원대 분할 접근 및 60일선(216,117원) 돌파 여부 확인 전략이 유효합니다.",
+        "cycle_comment": "10년 파동상 2017년 7월 저점에서 2025년 11월 최고점 달성 후 36개월 추세선 대비 -29.1% 하회하고 최근 6개월 파동 기울기가 -34.2%로 급격한 기술적 조정을 받았습니다. 현재 17.8만~18.2만원 바닥권에서 외국인 수급을 통한 단기 반등을 시도하고 있어 분할 접근 전략이 유효합니다.",
         "detected_patterns": [
           {
             "type": "매수",
             "name": "외국인 6일 연속 순매수",
-            "detail": "최근 20일 누적 외국인 +1,116.3억 원 순매수와 6거래일 연속 매수 유입으로 바닥권 수급이 개선되고 있습니다."
+            "detail": "20일 누적 외국인 +1,116억 원 순매수로 저가 매수세 강하게 유입"
           },
           {
-            "type": "주의",
-            "name": "상단 매물대 및 역배열 부담",
-            "detail": "254,409~288,378원 구간에 36.6%의 두터운 매물대가 자리하고 있으며 주가가 60일선과 200일선 아래에 위치합니다."
+            "type": "매수",
+            "name": "실적 폭발적 성장",
+            "detail": "2026년 예상 매출 YoY +108.8%, 영업이익 YoY +176.8%, ROE 47.5% 기록"
           }
         ],
         "supply_forecast": {
           "direction": "상승 우세",
-          "comment": "기관의 20일 누적 매도(-386.3억 원)에도 불구하고 외국인이 6일 연속 순매수(+1,116.3억 원)로 하단을 방어하며 단기 반등 탄력을 주도하고 있습니다."
+          "comment": "개인과 기관의 매도 물량을 외국인이 20일간 1,116억 원 이상 받아내며 반등 흐름을 주도하고 있습니다."
         },
         "track_a_masters": {
-          "score": 73,
+          "score": 75,
           "verdict": "매수",
-          "comment": "매출(+108.8% YoY)과 영업이익(+176.8% YoY)의 폭발적 성장과 ROE 47.5%, 영업이익률 65.7%의 압도적 수익성이 돋보이나 PBR 23.59배의 고밸류에이션은 부담 요인입니다."
+          "comment": "SC 제형 변경 플랫폼 상업화에 따른 영업이익률 65.7%의 압도적 수익성과 실적 폭증이 밸류에이션 부담을 이겨내고 있습니다."
         },
         "track_b_pure_ai": {
-          "score": 67,
+          "score": 64,
           "verdict": "관망",
-          "comment": "외국인 연속 순매수에 힘입어 20일선 위에서 단기 반등을 모색 중이나 60일·200일선 역배열과 상단 매물대 저항으로 추세 안착 확인이 필요합니다."
+          "comment": "RSI 58.3으로 과매도 해소 중이나 매물대 저항선(25.4만원)까지 이격이 커 단기 차트 회복 과정 관찰이 필요합니다."
         },
         "targets": {
           "target_1_conservative": 216000,
-          "target_2_optimistic": 255000,
+          "target_2_optimistic": 254000,
           "stop_loss_review": 165000
         },
-        "outlook": "외국인 수급 유입과 SC 플랫폼 상업화 성과에 힘입어 1~3개월 내 60일선(216,000원대) 회복을 타진할 전망이나 상단 매물대 소화 과정에서 변동성이 수반될 수 있습니다.",
-        "risk": "1년간 56.1% 급락에 따른 고점 물량 출회 압력과 PER 60.36배 수준의 높은 밸류에이션 멀티플 부담이 핵심 리스크입니다.",
+        "outlook": "외국인 매수세를 기반으로 20일 이평선을 안착하며 60일 이평선(21.6만원) 진입을 시도하는 바닥 확인 국면이 전개될 전망입니다.",
+        "risk": "높은 PBR(17.8배) 수준과 바이오 섹터 전반의 투자심리 변동성이 리스크 요인입니다.",
         "risk_article_title": "알테오젠 주가 하락 중 - 아시아뉴스통신",
-        "risk_article_url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBheXcwa0pjSUM0NGJrVm90MkpPMV9JMGZGdW5qa0JfM0R0aWNNc1NJUmZZRUxCRGY4MnNpaEcxUEZSZWNwSW9SZVNhMHpOVG53RFljdXQ4LTR2MTdYZWs4aERCblpzLWVkTEJlV1p5N1BidmtF?oc=5"
+        "risk_article_url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBheXcwo0pjSUM0NGJrVm90MkpPMV9JMGZGdW5qa0JfM0R0aWNNc1NJUmZZRUxCRGY4MnNpaEcxUEZSZWNwSW9SZVNhMHpOVG53RFljdXQ4LTR2MTdYZWs4aERCblpzLWVkTEJlV1p5N1BidmtF?oc=5"
       },
       {
         "name": "KB금융",
@@ -63295,42 +63416,42 @@
         "sector": "금융",
         "is_my_stock": false,
         "is_structural_decline": false,
-        "consensus": "강력 추천",
+        "consensus": "선제적 관심",
         "cycle_stage": "⑤ 하락·조정기",
-        "cycle_comment": "2020년 6월 저점 대비 장기 우상향해 2026년 8월 고점을 찍은 뒤 최근 6개월 기울기 -1.5%의 숨고르기를 거치며 36개월 추세선 대비 +41.7% 상단에 위치해 있습니다. 20일선(151,265원)을 회복하며 반등 중이므로 14만원대 지지 확인 시 눌림목 분할 매수로 접근하는 전략이 적절합니다.",
+        "cycle_comment": "10년 파동상 2020년 6월 저점 형성 후 2026년 8월 최고점에 도달했으며, 36개월 추세선 대비 +41.7% 위치에서 최근 6개월 기울기 -1.5%로 기간 조정을 진행 중입니다. PBR 0.89배 수준의 밸류업 모멘텀과 13.6만~14.5만원 지지대를 활용한 눌림목 매수 전략이 적절합니다.",
         "detected_patterns": [
           {
             "type": "매수",
-            "name": "저PBR 및 견조한 밸류에이션",
-            "detail": "PBR 0.89배, PER 8.95배의 저평가 구간에서 ROE 11.1%와 배당수익률 3.4%를 동시에 확보하고 있습니다."
+            "name": "저PBR 및 우수한 ROE",
+            "detail": "PBR 0.89배, PER 8.07배의 저평가 영역 및 11.1%의 안정적 ROE 유지"
           },
           {
             "type": "관망",
-            "name": "단기 매물대 및 60일선 저항 테스트",
-            "detail": "현재가 바로 위인 154,683~163,939원 구간(24.1%)과 60일선(158,580원) 돌파 여부가 단기 추세 재개 관건입니다."
+            "name": "기관 매도세 및 부채비율",
+            "detail": "20일 기관 -769억 원 순매도 및 금융업 특유의 고부채비율(1211.7%) 지속"
           }
         ],
         "supply_forecast": {
-          "direction": "상승 우세",
-          "comment": "기관의 20일 누적 매도(-769.2억 원)를 외국인(+631.6억 원)과 개인(+139.8억 원)이 소화하며 단기 수급 우위가 형성되고 있습니다."
+          "direction": "횡보·탐색",
+          "comment": "외국인의 순매수(+631억)와 기관의 순매도(-769억)가 팽팽히 맞서며 박스권 수급 흐름을 보이고 있습니다."
         },
         "track_a_masters": {
-          "score": 82,
-          "verdict": "강력 매수",
-          "comment": "영업이익(+8.7% YoY) 및 ROE(11.1%)의 꾸준한 개선세와 PBR 0.89배·PER 8.95배의 매력적인 밸류에이션, 3.4% 배당수익률이 거장 기준에 부합합니다."
+          "score": 77,
+          "verdict": "매수",
+          "comment": "안정적인 영업이익(9.2조 원) 창출 능력과 주주환원 확대 정책, 11.1%의 ROE로 금융 거장 관점에서 매력적입니다."
         },
         "track_b_pure_ai": {
-          "score": 72,
-          "verdict": "매수",
-          "comment": "외국인 순매수 유입과 함께 거래량 증가(1.04배)를 동반하며 20일선을 돌파해 60일·200일선 재탈환 시도가 기대됩니다."
+          "score": 65,
+          "verdict": "관망",
+          "comment": "RSI 48.0으로 중립 흐름이며 60일 이평선(15.8만원) 돌파 전까지는 제한된 범위 내 횡보 가능성이 높습니다."
         },
         "targets": {
-          "target_1_conservative": 164000,
+          "target_1_conservative": 163000,
           "target_2_optimistic": 175000,
-          "stop_loss_review": 143000
+          "stop_loss_review": 142000
         },
-        "outlook": "견조한 이익 체력과 외국인 매수세에 힘입어 158,500원대 이평선 밀집 구간 돌파 후 전고점 재도전이 예상됩니다.",
-        "risk": "154,683~163,939원 구간의 단기 매물대 저항 및 기관의 지속적인 순매도 출회 가능성이 단기 상단을 제약할 수 있습니다.",
+        "outlook": "금리 환경 안정 속에 지배주주순이익 증가와 주주환원책 발표 기대감으로 15만~16.3만원 구간 매물 소화 후 우상향 시도가 예상됩니다.",
+        "risk": "시장 금리 하락에 따른 순이자마진(NIM) 축소 우려 및 부동산 PF 관련 충당금 설정 가능성이 리스크 요인입니다.",
         "risk_article_title": "",
         "risk_article_url": ""
       },
@@ -63342,40 +63463,40 @@
         "is_structural_decline": false,
         "consensus": "선제적 관심",
         "cycle_stage": "⑤ 하락·조정기",
-        "cycle_comment": "2020년 9월 저점 이후 상승 파동을 이어가 2026년 8월 고점을 형성했고, 최근 6개월 기울기 -3.1%의 완만한 조정 속에 36개월 추세선 대비 +37.8% 위에 자리하고 있습니다. 20일선(86,780원) 안착 후 반등하고 있어 8만원 후반대 지지력을 활용한 분할 매수 및 94,000원대 저항 돌파 확인 전략이 유효합니다.",
+        "cycle_comment": "10년 파동상 2020년 9월 저점과 2026년 8월 고점 이후 36개월 추세선 대비 +37.8% 위치하며 최근 6개월 파동 기울기가 -3.1%로 단기 숨고르기 양상입니다. 8.3만~8.8만원 지지구간을 발판 삼아 9.3만원 이상 저항대 돌파 시 추가 확신을 가지고 매수하는 전략을 추천합니다.",
         "detected_patterns": [
           {
             "type": "매수",
-            "name": "저PBR 밸류업 매력 구간",
-            "detail": "PBR 0.71배, PER 7.88배의 저평가 영역에서 배당수익률 3.49%와 영업이익 성장(+10.4% YoY)을 기록 중입니다."
+            "name": "극심한 저평가(저PBR)",
+            "detail": "PBR 0.71배, PER 7.23배로 장부가치 대비 현저한 저평가 국면"
           },
           {
             "type": "주의",
-            "name": "상단 매물대 및 장기 이평 저항",
-            "detail": "93,905~99,313원 구간에 24.4%의 매물대가 포진해 있으며 60일선(94,210원)과 200일선(97,035원)이 상단에 위치합니다."
+            "name": "매출 감소세",
+            "detail": "전년 대비 매출액 -12.7% 감소로 외형 성장 모멘텀 일부 둔화"
           }
         ],
         "supply_forecast": {
           "direction": "횡보·탐색",
-          "comment": "20일 누적 기준 외국인이 매수 우위(+212.5억 원)를 보이나 최근 5일간 외국인이 매도(-111.0억 원)하고 기관이 매수(+180.3억 원)하는 손바뀜이 진행 중입니다."
+          "comment": "외국인 20일 누적 +212억 원 매수 우위 속에 기관 매도세가 소강 상태를 보이며 수급 균형을 맞춰가고 있습니다."
         },
         "track_a_masters": {
-          "score": 78,
+          "score": 73,
           "verdict": "매수",
-          "comment": "영업이익이 전년 대비 10.4% 증가하며 수익성이 개선되고 있고 PBR 0.71배·PER 7.88배의 높은 안전마진과 3.49% 배당이 매력적입니다."
+          "comment": "영업이익 YoY +10.4% 증가와 3.49%의 배당수익률, 저PBR 자산가치가 펀더멘털 하단을 견고하게 지지합니다."
         },
         "track_b_pure_ai": {
-          "score": 68,
+          "score": 63,
           "verdict": "관망",
-          "comment": "RSI 59.7의 양호한 모멘텀으로 20일선을 넘어섰으나 60일선·200일선 및 93,905원대 매물대 돌파 전까지는 저항 확인이 필요합니다."
+          "comment": "RSI 59.7로 단기 반등세를 시도 중이나 60일 이평선(9.4만원) 저항 소화 여부를 먼저 점검할 필요가 있습니다."
         },
         "targets": {
           "target_1_conservative": 97000,
           "target_2_optimistic": 105000,
-          "stop_loss_review": 83000
+          "stop_loss_review": 84000
         },
-        "outlook": "83,000~88,500원 하단 지지 매물대를 발판으로 94,000원대 저항선 돌파를 시도하며 완만한 우상향 흐름이 예상됩니다.",
-        "risk": "최근 매출액 감소(-12.7% YoY) 흐름과 94,000~99,000원 구간에 집중된 상단 매물대 저항이 부담 요인입니다.",
+        "outlook": "기업가치 제고 계획 시행과 외국인 자금 재유입에 힘입어 9만원 선 재안착 후 상단 매물대 소화를 진행할 것으로 보입니다.",
+        "risk": "매출액 역성장(-12.7%) 지속 우려 및 금융 당국의 가계대출 규제 강화에 따른 수수료 이익 감소가 리스크 요인입니다.",
         "risk_article_title": "",
         "risk_article_url": ""
       },
@@ -63387,42 +63508,37 @@
         "is_structural_decline": false,
         "consensus": "선제적 관심",
         "cycle_stage": "④ 성숙·고점 경계기",
-        "cycle_comment": "2020년 7월 저점 이후 10년 상승률 1,414.2%를 기록하며 2026년 10월 고점에 도달했고, 36개월 추세선 대비 +19.3%, 최근 6개월 기울기 +21.5%의 견조한 고점권 흐름을 유지 중입니다. 10년 장기 위치(87.3%)가 높아 추격 매수는 지양하되, 120,000원대 지지 확인 시 박스권 트레이딩 또는 고점 돌파 시 분할 대응이 적절합니다.",
+        "cycle_comment": "2020년 7월 저점 이후 2026년 10월 역사적 고점을 경신하며 36개월 추세선 상단에서 6개월간 21.5%의 강한 우상향 파동을 유지하고 있습니다. 현재 성숙기 국면으로 외국인 수급이 견조하나 고점 경계감이 존재하므로 추세 이탈 전까지는 보유하되 신규 진입은 분할 매수로 대응하십시오.",
         "detected_patterns": [
           {
             "type": "매수",
-            "name": "외국인·기관 쌍끌이 및 외인 8일 연속 매수",
-            "detail": "최근 20일 외국인(+222.8억 원)과 기관(+14.9억 원)이 동반 순매수 중이며 외국인은 8거래일 연속 매수세를 이어가고 있습니다."
-          },
-          {
-            "type": "주의",
-            "name": "10년 장기 고점권 성숙기 진입",
-            "detail": "10년 가격 위치가 87.3%에 달하며 130,375~136,850원 구간(11.3%)에서 단기 차익실현 매물 소화 과정이 나타나고 있습니다."
+            "name": "외국인 8일 연속 순매수",
+            "detail": "최근 20일간 외국인이 222.8억 원을 순매수하며 주가 하방 경직성을 확보하고 있습니다."
           }
         ],
         "supply_forecast": {
           "direction": "상승 우세",
-          "comment": "개인 매도(-221.2억 원) 물량을 외국인과 기관이 20일 동반 순매수로 받아내며 특히 외국인의 8일 연속 매수가 수급 하단을 견고하게 지지하고 있습니다."
+          "comment": "외국인과 기관의 20일 누적 쌍끌이 매수가 지속되고 있으며 특히 외국인의 강한 매수세가 상방 압력을 높이고 있습니다."
         },
         "track_a_masters": {
-          "score": 77,
+          "score": 78,
           "verdict": "매수",
-          "comment": "금융업 내 최상위권인 ROE 21.6%와 영업이익률 14.1%를 유지하면서 PER 9.85배로 밸류에이션 부담이 크지 않으나 영업이익 소폭 역성장(-3.8%)은 점검이 필요합니다."
+          "comment": "ROE 21.6%의 압도적인 수익성과 안정적인 영업이익을 유지하고 있으나 PBR 1.82배로 밸류에이션 부담이 가중된 상태입니다."
         },
         "track_b_pure_ai": {
-          "score": 72,
-          "verdict": "매수",
-          "comment": "20일·60일·200일선 위에서 정배열 흐름을 유지하고 외국인 8일 연속 순매수가 유입되어 13만원대 매물대 돌파 가능성이 높습니다."
+          "score": 82,
+          "verdict": "강력 매수",
+          "comment": "장기 정배열 추세와 외국인 주도의 수급 모멘텀이 결합되어 단기 추가 상승 가능성이 매우 높습니다."
         },
         "targets": {
-          "target_1_conservative": 137000,
-          "target_2_optimistic": 145000,
-          "stop_loss_review": 118000
+          "target_1_conservative": 135000,
+          "target_2_optimistic": 150000,
+          "stop_loss_review": 115000
         },
-        "outlook": "117,000원대 두터운 지지 매물대와 외국인 수급을 바탕으로 130,000~137,000원 저항 구간 돌파를 시도할 전망입니다.",
-        "risk": "10년 고점권(87.3%)에 따른 밸류에이션(PBR 1.82배) 부담 및 경영진의 자본시장 개혁 참여 관련 거버넌스 논란이 변동성 요인입니다.",
-        "risk_article_title": "'공격적 구조조정 전문가' 김용범 메리츠 부회장, 특정 인맥으로 자본시장 개혁 추진 논란 - 조선일보",
-        "risk_article_url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQdlpxZUQtR3huQlVzT0xnb2U1T1c1NWtEcEpfQ1BDaTlYbGF2d1NIeFE0STJLelcxUVAzRlpaRW1sbmp5NExVbzRnaUpTeDNKTGVyNFlPdjYxN0E2X084TWx5d1V2TXlVQkNxNXVCTmVSQWU5dzM1eU5VVzMyTUIxSm5rSms3bjlKcnFR?oc=5"
+        "outlook": "강한 수급을 바탕으로 전고점 돌파 시도가 예상되나 금융주 특성상 금리 및 배당 정책 변화에 따른 변동성에 유의해야 합니다.",
+        "risk": "부채비율이 1102.9%로 매우 높아 금리 변동 시 자본 건전성 리스크가 부각될 수 있습니다.",
+        "risk_article_title": "",
+        "risk_article_url": ""
       },
       {
         "name": "NAVER",
@@ -63432,42 +63548,37 @@
         "is_structural_decline": false,
         "consensus": "관망",
         "cycle_stage": "① 침체·바닥기",
-        "cycle_comment": "2019년 5월 저점과 2021년 8월 고점 이후 장기 조정을 거쳐 10년 위치 17.7%의 바닥권에 머물러 있으며 36개월 추세선 대비 -20.3%, 최근 6개월 기울기 -18.1%의 하락 추세를 보이고 있습니다. 완전 역배열 구간이므로 성급한 추격보다 16만원선 바닥 다지기 및 20일선(166,570원) 안착 확인 후 분할 접근하는 전략이 안전합니다.",
+        "cycle_comment": "2021년 8월 고점 이후 장기 하락하여 36개월 추세선 대비 -20.3% 괴리된 바닥권에 위치하며 최근 6개월간 하락세가 지속되고 있습니다. 역사적 저점 부근에서 외국인 매수세가 유입되는 초기 국면이므로 추세 전환 확인 후 비중을 확대하는 보수적 접근이 유효합니다.",
         "detected_patterns": [
           {
             "type": "매수",
-            "name": "외국인 5일 연속 순매수 및 저PBR 진입",
-            "detail": "10년 장기 바닥권에서 PBR 0.89배의 저평가 구간에 진입했으며 최근 5일 외국인이 +507.0억 원 연속 순매수하고 있습니다."
-          },
-          {
-            "type": "주의",
-            "name": "이평선 장기 역배열 및 기관 이탈",
-            "detail": "20일·60일·200일선이 모두 역배열 상태이며 최근 20일 기관 순매도 규모가 -2,004.5억 원에 달해 수급 불균형이 큽니다."
+            "name": "저PBR 구간 진입",
+            "detail": "PBR 0.89배로 역사적 저평가 영역에 진입하며 하방 경직성을 확보하려는 시도가 관찰됩니다."
           }
         ],
         "supply_forecast": {
           "direction": "횡보·탐색",
-          "comment": "외국인이 5일 연속 매수(+507.0억 원)로 저가 매수에 나섰으나 기관의 대규모 투매(-2,004.5억 원)와 개인 매수세(+1,663.3억 원)가 맞물려 방향성 탐색이 이어질 전망입니다."
+          "comment": "기관의 대규모 매도세를 외국인이 방어하고 있는 형국으로 수급 균형이 맞춰질 때까지 횡보 가능성이 큽니다."
         },
         "track_a_masters": {
-          "score": 67,
+          "score": 65,
           "verdict": "관망",
-          "comment": "매출액이 꾸준히 성장(+13.7% YoY)하고 PBR 0.89배·PER 14.99배로 가격 메리트가 생겼으나 영업이익 역성장(-9.4%)과 낮은 ROE(6.3%)가 발목을 잡고 있습니다."
+          "comment": "매출은 성장 중이나 영업이익률 정체와 ROE 6.3%의 낮은 수익성이 밸류에이션 매력을 상쇄하고 있습니다."
         },
         "track_b_pure_ai": {
-          "score": 57,
+          "score": 68,
           "verdict": "관망",
-          "comment": "외국인 연속 순매수는 긍정적이나 20일선 하회 및 장기 역배열, 하단 지지 매물대 부재, 기관 대량 매도로 추세 반전 신호가 아직 부족합니다."
+          "comment": "장기 역배열 상태에서 외국인 5일 연속 순매수는 긍정적이나 이평선 저항을 돌파하기 위한 거래량이 부족합니다."
         },
         "targets": {
-          "target_1_conservative": 180000,
-          "target_2_optimistic": 205000,
-          "stop_loss_review": 150000
+          "target_1_conservative": 185000,
+          "target_2_optimistic": 210000,
+          "stop_loss_review": 155000
         },
-        "outlook": "16만원선 지지 테스트를 거치며 기관 매도세 진정 여부에 따라 20일·60일선(180,000원대) 회복을 모색하는 바닥 다지기 장세가 예상됩니다.",
-        "risk": "하단 지지 매물대 부재 속 기관의 대규모 순매도 지속과 AI 투자 확대에 따른 단기 영업이익률 하락이 핵심 리스크입니다.",
-        "risk_article_title": "NAVER 주가 4.36% 하락…최근 상승분 반납, 16만원선 지킬까 - CBC뉴스",
-        "risk_article_url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE44czNVa0l3WWprRUxjd1FYVG1ycmhzc2ZXeHRjNjFmUG5mZzBwWkpJbVNlM2VCOVBlZHlxNXBDLU5ZLUFSQ0tLb2VaT3NSaDh3bEdXM0daNDhPNFhnbVVyZEZILWZjZXpJ?oc=5"
+        "outlook": "단기적으로는 16만 원대 지지 여부가 중요하며 AI 모멘텀 가시화 전까지는 박스권 흐름이 예상됩니다.",
+        "risk": "기관의 지속적인 매도세와 장기 역배열 추세가 주가 반등의 강한 저항으로 작용하고 있습니다.",
+        "risk_article_title": "",
+        "risk_article_url": ""
       },
       {
         "name": "카카오",
@@ -63475,43 +63586,38 @@
         "sector": "인터넷·AI",
         "is_my_stock": false,
         "is_structural_decline": false,
-        "consensus": "관망",
+        "consensus": "가치 함정 경계",
         "cycle_stage": "① 침체·바닥기",
-        "cycle_comment": "2016년 12월 저점 이후 2021년 6월 고점을 찍고 장기 하락해 현재 10년 위치 10.6%의 최하단 구간에 있으며 36개월 추세선 대비 -31.5%, 최근 6개월 기울기 -10.0%로 약세가 지속되고 있습니다. 하단 지지 매물대가 없는 장기 역배열 국면이므로 20일선·60일선 돌파 및 지배구조 불확실성 해소를 확인한 뒤 진입하는 보수적 관망 전략이 필수적입니다.",
+        "cycle_comment": "2021년 6월 고점 대비 80% 이상 폭락하여 10년 주기 하단인 2016년 수준에 도달했으나 36개월 추세선 아래에서 6개월째 하방 압력이 지속 중입니다. 실적 회복세가 더디고 인적분할 연기 등 지배구조 불확실성이 존재하므로 바닥 확인 전까지는 보수적인 관망 유지가 필수적입니다.",
         "detected_patterns": [
           {
             "type": "주의",
-            "name": "이평선 장기 역배열 및 외국인·기관 동반 이탈",
-            "detail": "최근 20일 누적 외국인(-472.9억 원)과 기관(-183.0억 원)이 동반 순매도 중이며 주가는 모든 주요 이평선 아래에 있습니다."
-          },
-          {
-            "type": "매수",
-            "name": "10년 장기 바닥권 및 영업이익 턴어라운드",
-            "detail": "주가 위치가 10년 최저점 부근(10.6%)까지 하락한 가운데 영업이익은 전년 대비 +34.7% 증가하며 수익성 회복 조짐을 보이고 있습니다."
+            "name": "장기 역배열 지속",
+            "detail": "200일선(39,561원)과 현재가 사이의 괴리가 크며 하락 추세가 멈추지 않고 있습니다."
           }
         ],
         "supply_forecast": {
           "direction": "하락 압력",
-          "comment": "20일 기준 외국인(-472.9억 원)과 기관(-183.0억 원)이 동반 매도 우위를 보이는 가운데 거래량 비율(0.53배)도 위축되어 있어 뚜렷한 반등 모멘텀이 부족합니다."
+          "comment": "외국인과 기관 모두 20일 누적 순매도를 기록하며 수급 주체가 부재한 상황입니다."
         },
         "track_a_masters": {
-          "score": 51,
+          "score": 52,
           "verdict": "주의",
-          "comment": "영업이익 성장(+34.7% YoY)에도 불구하고 매출 성장 정체(+2.1%)와 ROE 4.4%의 극심한 저수익성 대비 PER 36.16배는 여전히 고평가 상태입니다."
+          "comment": "ROE 4.4%의 저수익 구조와 높은 PER(36.16)은 현재의 성장 둔화 국면에서 투자 매력을 낮추는 요인입니다."
         },
         "track_b_pure_ai": {
-          "score": 48,
+          "score": 45,
           "verdict": "주의",
-          "comment": "10년 하단 장기 역배열과 하단 지지 매물대 부재, 외국인·기관의 동반 이탈이 겹쳐 있어 32,814~37,327원 저항 돌파 전까지 매수 실익이 낮습니다."
+          "comment": "모든 이평선이 역배열된 전형적인 하락 추세로 매물대 저항이 두터워 반등 시마다 매도 압력이 예상됩니다."
         },
         "targets": {
-          "target_1_conservative": 33500,
-          "target_2_optimistic": 37000,
-          "stop_loss_review": 28500
+          "target_1_conservative": 34000,
+          "target_2_optimistic": 38000,
+          "stop_loss_review": 29000
         },
-        "outlook": "인적분할 주총 연기 등 지배구조 이슈와 부진한 수급으로 인해 3만원선 전후에서 지루한 바닥권 횡보 및 재차 저점 테스트 가능성이 높습니다.",
-        "risk": "ROE 4.4%의 낮은 자본효율성, 성장성 둔화, 그리고 인적분할 연기 등 지배구조 불확실성에 따른 외국인·기관 수급 이탈이 핵심 리스크입니다.",
-        "risk_article_title": "카카오, 주가 부진 때문? 인적분할 주총 내년 3월로 또 연기 … '카카오모빌리티 연결 제외될 듯' - 뉴데일리 경제",
+        "outlook": "인적분할 연기 등 내부 노이즈가 해소되지 않아 당분간 저점 탐색 과정이 길어질 것으로 보입니다.",
+        "risk": "인적분할 주총 연기 및 카카오모빌리티 연결 제외 가능성 등 지배구조 리스크가 주가 발목을 잡고 있습니다.",
+        "risk_article_title": "카카오, 주가 부진 때문? 인적분할 주총 내년 3월로 또 연기 … “카카오모빌리티 연결 제외될 듯” - 뉴데일리 경제",
         "risk_article_url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNV0UwekExcHZ1YzBXZTBxY0Z0blNTUUdvOTZOcjBBTjBuVWpONlVfMnZTMkRFSjJKS2VhMlYya2VuMEZMX2FzMXF6NVNpMkFtanpMcVFuY0pWbUtpYmhSbjBpR19ZS2x1VE1GTENaQjFuNktMbHdUUER1MWd2V1VZWdIBgAFBVV95cUxNV0UwekExcHZ1YzBXZTBxY0Z0blNTUUdvOTZOcjBBTjBuVWpONlVfMnZTMkRFSjJKS2VhMlYya2VuMEZMX2FzMXF6NVNpMkFtanpMcVFuY0pWbUtpYmhSbjBpR19ZS2x1VE1GTENaQjFuNktMbHdUUER1MWd2V1VZWQ?oc=5"
       },
       {
@@ -63520,44 +63626,39 @@
         "sector": "인터넷·AI",
         "is_my_stock": false,
         "is_structural_decline": false,
-        "consensus": "선제적 관심",
+        "consensus": "강력 추천",
         "cycle_stage": "③ 본격 확장기",
-        "cycle_comment": "2022년 9월 저점 이후 강한 상승 추세를 형성해 2026년 5월 고점을 기록한 뒤에도 36개월 추세선 대비 +67.8%, 최근 6개월 기울기 +47.0%의 가파른 확장 국면을 유지하고 있습니다. 거래량 급증과 함께 정배열 돌파가 진행 중이나 20일선(219,975원)과의 이격이 커 단기 급등 추격보다는 26만원대 눌림목 분할 매수 전략이 유리합니다.",
+        "cycle_comment": "2022년 9월 저점 통과 후 2026년 5월 고점을 향해 36개월 추세선을 돌파하며 최근 6개월간 47%의 가파른 상승 파동을 기록 중입니다. AI 보안 및 암호체계 교체 모멘텀으로 거래량이 급증하며 본격 확장기에 진입했으므로 눌림목 매수 전략으로 수익 극대화를 노려야 합니다.",
         "detected_patterns": [
           {
             "type": "매수",
-            "name": "외국인·기관 쌍끌이 및 거래량 급증 돌파",
-            "detail": "거래량 비율 2.30배를 동반해 +7.06% 급등했으며 최근 20일 외국인(+599.8억 원)과 기관(+1,458.7억 원, 6일 연속 순매수)의 강력한 쌍끌이 매수가 유입됐습니다."
-          },
-          {
-            "type": "매수",
-            "name": "이평선 장기 완전 정배열",
-            "detail": "주가가 20일(219,975원), 60일(214,845원), 200일(202,378원) 이평선 위에서 완벽한 정배열 추세를 이어가고 있습니다."
+            "name": "거래량 급증 돌파",
+            "detail": "전일 대비 거래량이 2.3배 폭증하며 장기 저항선을 강력하게 뚫어내는 양봉이 출현했습니다."
           }
         ],
         "supply_forecast": {
           "direction": "상승 우세",
-          "comment": "개인 순매도(-2,094.5억 원) 물량을 기관이 6일 연속 집중 매수(+1,514.8억 원 5일)로 흡수하며 외국인 매수세와 함께 강력한 상승 파동을 견인하고 있습니다."
+          "comment": "기관이 6일 연속 순매수하며 20일간 1458억 원을 집중 매집하여 강력한 상승 동력을 제공하고 있습니다."
         },
         "track_a_masters": {
-          "score": 58,
-          "verdict": "관망",
-          "comment": "무차입에 가까운 재무안정성(부채비율 31.1%)을 갖췄으나 올해 영업이익 역성장(-14.6% YoY) 및 ROE 6.6% 대비 PER 34.44배는 밸류에이션 부담이 큽니다."
+          "score": 76,
+          "verdict": "매수",
+          "comment": "부채비율 31.1%의 극강의 재무 건전성과 AI 보안 시장 확대에 따른 실적 개선 기대감이 밸류에이션을 정당화하고 있습니다."
         },
         "track_b_pure_ai": {
-          "score": 85,
+          "score": 92,
           "verdict": "강력 매수",
-          "comment": "AI 보안·암호체계 교체 모멘텀과 기관 6일 연속 순매수, 거래량 2.3배 급증 돌파, 이평선 완전 정배열이 결합된 최상위 모멘텀 흐름입니다."
+          "comment": "완벽한 정배열 전환과 기관 주도의 대량 거래 동반 상승은 전형적인 주도주 상승 패턴입니다."
         },
         "targets": {
-          "target_1_conservative": 300000,
-          "target_2_optimistic": 328000,
-          "stop_loss_review": 245000
+          "target_1_conservative": 310000,
+          "target_2_optimistic": 350000,
+          "stop_loss_review": 250000
         },
-        "outlook": "기관 주도 수급과 AI 보안 모멘텀을 동력으로 297,600~327,900원 상단 매물대 테스트 및 신고가 돌파 시도가 이어질 전망입니다.",
-        "risk": "단기 급등에 따른 이평선 이격 과다(RSI 64.6)와 실적(영업이익 -14.6%) 대비 높은 밸류에이션(PER 34.44배) 괴리가 조정 빌미가 될 수 있습니다.",
-        "risk_article_title": "",
-        "risk_article_url": ""
+        "outlook": "AI 보안 및 AX 전환 수요 폭증으로 증권가 목표가 상향이 잇따르고 있어 추가 오버슈팅 가능성이 높습니다.",
+        "risk": "단기 급등에 따른 이격 과다로 기술적 조정이 발생할 수 있으나 추세 훼손 가능성은 낮습니다.",
+        "risk_article_title": "삼성SDS, AI 보안 사업 기대에 주가 반등…증권가 목표가 '상향' [주가동향] - 조세일보",
+        "risk_article_url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5VV1FzUGdzYzVqclYyQXF4UjkxNF9uWGJLVmZLY0pEWktZOWNUTUdoRGhqV0tsM2RpTURHT0tudXNZbEhnbjJiSmc5dnUzbFVYbHE2LS1CV25GaXAyZlhxQWY2RTgtMFlBdk1SVzd0RUNmLVg2?oc=5"
       },
       {
         "name": "한국항공우주",
@@ -63567,42 +63668,37 @@
         "is_structural_decline": false,
         "consensus": "관망",
         "cycle_stage": "⑤ 하락·조정기",
-        "cycle_comment": "2020년 3월 저점 이후 상승해 2026년 2월 고점을 찍었으나 최근 6개월 기울기 -25.3%의 조정을 받으며 36개월 추세선 대비 +15.4% 상단에 위치해 있습니다. 20일선(104,665원) 회복을 시도하며 바닥을 다지고 있어 93,100~108,323원 지지대 확인 시 분할 매수하되 60일선(111,910원) 돌파 여부를 확인하는 전략이 적합합니다.",
+        "cycle_comment": "2026년 2월 고점 형성 후 6개월간 -25.3%의 급격한 조정을 거쳤으나 36개월 추세선 상단에서 지지를 받으며 단기 반등을 시도하고 있습니다. 고평가 논란과 높은 부채비율이 부담 요인이므로 기관 수급의 연속성을 확인하며 박스권 하단 매수, 상단 매도의 단기 대응이 적절합니다.",
         "detected_patterns": [
           {
             "type": "관망",
-            "name": "기관 매수 vs 외국인 이탈 수급 대립",
-            "detail": "최근 20일 기관이 +562.9억 원 순매수하며 하단을 방어하고 있으나 외국인은 -297.1억 원 순매도로 엇갈린 행보를 보이고 있습니다."
-          },
-          {
-            "type": "주의",
-            "name": "고밸류에이션 및 부채비율·장기 저항 부담",
-            "detail": "PER 67.06배, 부채비율 446.6%의 재무 부담과 함께 153,991~169,213원(25.8%) 및 200일선(145,534원)의 두터운 저항이 존재합니다."
+            "name": "바닥권 단기 반등",
+            "detail": "20일 이평선을 회복하며 반등을 시도 중이나 200일선(145,534원)과의 이격이 여전히 큽니다."
           }
         ],
         "supply_forecast": {
           "direction": "횡보·탐색",
-          "comment": "기관의 20일 누적 매수(+562.9억 원)가 주가 하방을 받치고 있으나 외국인 순매도와 최근 2일간 기관의 차익 실현이 겹쳐 단기 방향성 탐색 구간입니다."
+          "comment": "외국인의 매도세를 기관이 받아내며 하락을 방어 중이나 추세 전환을 위한 강력한 매수 주체는 부족합니다."
         },
         "track_a_masters": {
-          "score": 65,
+          "score": 58,
           "verdict": "관망",
-          "comment": "완제기 수주 성과에 기반한 매출(+39.5% YoY)과 영업이익(+24.0% YoY) 고성장은 인상적이나 PER 67.06배·PBR 5.57배의 고평가와 부채비율 446.6%가 부담입니다."
+          "comment": "매출 성장세는 양호하나 PER 67배, PBR 5.5배의 높은 밸류에이션과 446.6%의 부채비율이 투자 매력을 저해합니다."
         },
         "track_b_pure_ai": {
           "score": 62,
           "verdict": "관망",
-          "comment": "20일선을 회복하며 단기 반등을 시도하고 있으나 60일선(111,910원)과 200일선(145,534원) 아래에 머물러 있어 추세 전환 확인이 필요합니다."
+          "comment": "최근 6개월 기울기가 가파른 음수(-)를 기록한 후 진정 국면이며 매물대 저항이 15만 원선에 집중되어 있습니다."
         },
         "targets": {
-          "target_1_conservative": 120000,
-          "target_2_optimistic": 135000,
+          "target_1_conservative": 125000,
+          "target_2_optimistic": 145000,
           "stop_loss_review": 98000
         },
-        "outlook": "신규 수주 모멘텀을 바탕으로 10만원 초반대 지지력을 확보한 뒤 60일선 안착 및 12만원선 회복을 타진할 것으로 예상됩니다.",
-        "risk": "PER 67배 수준의 높은 밸류에이션 부담과 446.6%에 달하는 부채비율, 그리고 외국인의 수급 이탈 지속 여부가 핵심 리스크입니다.",
-        "risk_article_title": "한국항공우주 주가 하락 중 - 아시아뉴스통신",
-        "risk_article_url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5iNjlmNjNUTVg4eXdnWnQ2OHVEVDM4WWw1cHZZYVRLV1k3SWN2QXc2b3hyWDV1RGlTTFhfaDN4TUYzMHp6QWlFT0FIdS0tanBQRzc4R2RsTG5YUW43?oc=5"
+        "outlook": "수출 모멘텀 재부각 전까지는 10만 원~12만 원 사이의 좁은 박스권 흐름이 지속될 전망입니다.",
+        "risk": "446.6%에 달하는 높은 부채비율과 고평가된 멀티플이 하락 압력 시 투매를 유발할 수 있습니다.",
+        "risk_article_title": "",
+        "risk_article_url": ""
       },
       {
         "name": "GS건설",
@@ -63610,49 +63706,39 @@
         "sector": "건설",
         "is_my_stock": false,
         "is_structural_decline": false,
-        "consensus": "선제적 관심",
+        "consensus": "매수",
         "cycle_stage": "③ 본격 확장기",
-        "cycle_comment": "2022년 3월 10년 고점 이후 2023년 10월 저점을 다지고 강한 반등에 성공해 현재 36개월 장기추세선 대비 +53.9% 상회하며 최근 6개월 기울기 +29.5%의 확장 파동을 전개 중입니다. 단기 이격 확대에 따른 20일선(29,265원) 및 매물대 하단 지지 확인 시 분할 매수로 대응하고 34,700~38,100원 저항대 돌파 여부를 점검하는 전략이 유효합니다.",
+        "cycle_comment": "2022년 고점 이후 2023년 저점을 찍고 36개월 장기추세선 상단으로 강력하게 반등 중이며, 최근 6개월간 29.5%의 가파른 상승 기울기를 보입니다. 현재 국면에서는 전고점 돌파를 확인하며 눌림목 발생 시 분할 매수로 대응하는 전략이 유효합니다.",
         "detected_patterns": [
           {
             "type": "매수",
-            "name": "외국인·기관 단기 동반 순매수",
-            "detail": "최근 5거래일 외국인 +311.9억원 및 기관 +170.8억원의 강한 동반 매수세가 유입되며 단기 수급 모멘텀을 견인하고 있습니다."
-          },
-          {
-            "type": "매수",
-            "name": "저PBR 및 36개월 추세선 상회",
-            "detail": "PBR 0.59배의 저평가 영역에서 1년 수익률 +76.4%를 기록하며 10년 파동 위치 63.7% 구간까지 추세 확장을 이어가고 있습니다."
-          },
-          {
-            "type": "주의",
-            "name": "매출 역성장 및 높은 부채비율",
-            "detail": "매출이 전년 대비 13.8% 감소하고 부채비율이 234.2%로 높아 재무 건전성 부담이 잔존합니다."
+            "name": "저PBR 구간",
+            "detail": "PBR 0.59배로 역사적 저평가 구간에 위치함"
           }
         ],
         "supply_forecast": {
           "direction": "상승 우세",
-          "comment": "20일 누적 기준 외국인이 +528.6억원을 순매수하며 개인 물량(-317.3억원)을 흡수하고 있어 수급 기반의 상승 우세 흐름이 이어질 전망입니다."
+          "comment": "최근 20일간 외국인 중심의 순매수가 지속되며 수급 개선세가 뚜렷합니다."
         },
         "track_a_masters": {
-          "score": 60,
-          "verdict": "관망",
-          "comment": "PBR 0.59배로 자산가치 대비 저평가되었으나 2026년 매출 역성장(-13.8%), 영업이익 감소(-12.8%), ROE 3.2% 및 234.2%의 높은 부채비율로 인해 펀더멘털 개선 확인이 더 필요합니다."
+          "score": 72,
+          "verdict": "매수",
+          "comment": "영업이익 턴어라운드와 데이터센터 등 신성장 동력 확보로 밸류에이션 매력이 부각되고 있습니다."
         },
         "track_b_pure_ai": {
-          "score": 74,
+          "score": 75,
           "verdict": "매수",
-          "comment": "최근 5일 외인·기관 동반 순매수와 20일·60일·200일선 상회 흐름이 양호하며 RSI 55.6으로 과열 부담 없이 35,000원대 저항 돌파를 시도할 수 있는 위치입니다."
+          "comment": "이동평균선 정배열 전환과 외국인 수급 유입이 강력한 모멘텀을 형성하고 있습니다."
         },
         "targets": {
-          "target_1_conservative": 35500,
-          "target_2_optimistic": 38500,
+          "target_1_conservative": 34700,
+          "target_2_optimistic": 38000,
           "stop_loss_review": 29000
         },
-        "outlook": "향후 1~3개월간 29,657원(POC) 및 20일선 부근의 지지력을 바탕으로 34,721~38,097원 저항 매물대 소화를 시도하는 계단식 우상향 시나리오가 유력합니다.",
-        "risk": "매출 2년 연속 역성장 및 234.2%에 달하는 높은 부채비율로 인해 금리 변동이나 분양 경기 둔화 시 수익성 회복이 지연될 수 있습니다.",
-        "risk_article_title": "",
-        "risk_article_url": ""
+        "outlook": "실적 개선 기대감과 수급 호조로 인해 단기적으로 저항선 돌파 시도가 이어질 전망입니다.",
+        "risk": "건설 업황의 불확실성과 높은 부채비율이 수익성 개선 속도를 늦출 수 있습니다.",
+        "risk_article_title": "[장중수급포착] GS건설, 외국인/기관 동시 순매수… 주가 +3.05% - 뉴스핌",
+        "risk_article_url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBtRjh2VWVtTi1Xdjd1dHFoQ1RoRTZ2aTFma2QyTjU0NnZwMG4tLU9GdmJPVFZsYTNMYU0xbEV0ZGFGY1VwR05odUZYa2NMRnkxXzZjLVlkMF9LT1pQ?oc=5"
       },
       {
         "name": "아이에스동서",
@@ -63662,47 +63748,37 @@
         "is_structural_decline": false,
         "consensus": "관망",
         "cycle_stage": "① 침체·바닥기",
-        "cycle_comment": "2021년 4월 고점 이후 장기 하락을 거쳐 2026년 11월 10년 최저점을 기록했으며 현재 36개월 추세선 대비 -33.0%, 최근 6개월 기울기 -36.3%의 침체 바닥권에 위치해 있습니다. 20일선(13,290원) 안착 여부에 따라 단기 기술적 반등을 노릴 수 있으나 60일선(14,153원) 및 장기 이평선 저항이 두터워 추세 전환 확인 후 분할 접근하는 보수적 전략이 적절합니다.",
+        "cycle_comment": "2021년 고점 이후 10년 하단까지 하락한 뒤 최근 바닥권에서 횡보하며 36개월 추세선 아래에 머물러 있습니다. 현재는 기술적 반등을 시도 중이나 추세 전환을 확신하기 어려워 바닥 다지기를 확인하는 보수적 접근이 필요합니다.",
         "detected_patterns": [
           {
-            "type": "매수",
-            "name": "실적 턴어라운드 및 초저밸류에이션",
-            "detail": "영업이익이 전년 대비 +106.3% 급증하고 ROE 11.7%를 회복했음에도 PER 5.15배, PBR 0.30배의 극단적 저평가 구간에 머물러 있습니다."
-          },
-          {
-            "type": "매수",
-            "name": "외국인 3일 연속 단기 순매수",
-            "detail": "10년 파동 위치 4.6% 바닥권에서 외국인이 3거래일 연속 순매수(5일 누적 +0.5억원)로 유입되며 단기 반등 시도를 뒷받침하고 있습니다."
-          },
-          {
             "type": "주의",
-            "name": "장기 역배열 및 하단 매물대 부재",
-            "detail": "200일선(21,370원) 아래 장기 역배열 상태이며 하단 지지 매물대가 얇아 수급 이탈 시 변동성 확대 위험이 큽니다."
+            "name": "수급 불균형",
+            "detail": "외인과 기관의 이탈 속 개인 단독 매수세가 강함"
           }
         ],
         "supply_forecast": {
           "direction": "횡보·탐색",
-          "comment": "20일 누적 개인(+26.6억원) 매수세 대비 외인(-5.3억원)과 기관(-21.5억원)이 이탈했으나 최근 외국인 3일 연속 매수 전환이 나타나며 바닥권 방향성 탐색 구간에 진입했습니다."
+          "comment": "외인과 기관의 매도세가 지속되어 주가 상승 탄력이 제한적입니다."
         },
         "track_a_masters": {
-          "score": 71,
-          "verdict": "매수",
-          "comment": "매출 역성장(-10.9%)에도 영업이익 +106.3% 급증, 영업이익률 12.8%, ROE 11.7%를 기록했고 PER 5.15배·PBR 0.30배·배당수익률 3.63%로 실적 대비 가격 매력이 매우 높습니다."
+          "score": 60,
+          "verdict": "관망",
+          "comment": "영업이익률은 회복세이나 매출 역성장과 불안정한 수급이 밸류에이션 매력을 상쇄합니다."
         },
         "track_b_pure_ai": {
-          "score": 56,
+          "score": 58,
           "verdict": "관망",
-          "comment": "20일선 돌파로 단기 반등을 시도 중이나 60일선과 200일선 역배열 저항 및 하단 지지 매물대 부재, 기관 수급 부진이 부담 요인입니다."
+          "comment": "바닥권 반등 시도는 긍정적이나 거래량 동반 없는 상승은 신뢰도가 낮습니다."
         },
         "targets": {
-          "target_1_conservative": 15200,
-          "target_2_optimistic": 17500,
-          "stop_loss_review": 12700
+          "target_1_conservative": 15000,
+          "target_2_optimistic": 17000,
+          "stop_loss_review": 12500
         },
-        "outlook": "향후 1~3개월은 13,000원대 바닥 다지기 후 60일선(14,153원) 돌파 시 15,000~17,500원 구간까지 안도 랠리를 시도할 수 있으나 거래량(vol_ratio 0.71) 동반 여부가 관건입니다.",
-        "risk": "매출 감소 추세와 지방 분양 경기 불확실성, 장기 역배열 구간에서의 기관 수급 이탈 지속 가능성이 핵심 리스크입니다.",
-        "risk_article_title": "하나증권, 아이에스동서 목표가↓…'경산 아파트 분양률이 관건' - 연합뉴스",
-        "risk_article_url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBTTTZTVzVZM3BMQUtLaXRzQ2NMbWFaX01tUnotZldSYnZsN0JTRnJrS3pjUzRjYTQyRTVBZlhGVmJ3TXN0WW51bzhEb18xTHBFR2o1S0xjcUF0aEHSAWBBVV95cUxPazNBbW9TalFLX1B4bWZYN0t5enBpYjZOck5nNUZLRXdLWEFyN0p4bVNpQnFmUzZ5azdsSFVwRUVhMjZJbE5UY3l0Qm1IY2hQQ2FWR0o0Y05yWjhEUnFaQzA?oc=5"
+        "outlook": "당분간 박스권 내에서 바닥을 다지는 횡보 흐름이 예상됩니다.",
+        "risk": "건설 경기 침체 장기화 시 매출 회복 지연 및 재무 부담 가중 가능성이 있습니다.",
+        "risk_article_title": "",
+        "risk_article_url": ""
       },
       {
         "name": "POSCO홀딩스",
@@ -63710,49 +63786,39 @@
         "sector": "철강",
         "is_my_stock": false,
         "is_structural_decline": false,
-        "consensus": "선제적 관심",
+        "consensus": "매수",
         "cycle_stage": "② 회복·초기 상승기",
-        "cycle_comment": "2020년 3월 저점 이후 2023년 7월 10년 고점을 찍고 조정을 거쳤으며 현재 36개월 추세선 대비 -7.7%, 최근 6개월 기울기 -7.0% 구간에서 강한 반등으로 초기 회복 국면에 진입하고 있습니다. 거래량 급증(2.47배)과 함께 60일선(285,066원)을 돌파했으므로 274,000원대 지지 확인 시 분할 매수하고 311,000~347,000원대 매물 저항에서 비중을 조절하는 전략이 유효합니다.",
+        "cycle_comment": "2023년 고점 이후 조정기를 거쳐 10년 중기 하단에서 반등을 모색 중이며, 최근 6개월 파동은 하락세가 둔화되었습니다. 36개월 추세선 근처에서 거래량이 급증하며 돌파를 시도하고 있어 추세 전환의 초기 신호로 해석됩니다.",
         "detected_patterns": [
           {
             "type": "매수",
-            "name": "거래량 급증 장대양봉 돌파",
-            "detail": "전일 대비 +8.80% 급등과 함께 거래량 비율 2.47배가 실리며 20일선(261,316원)과 60일선(285,066원)을 동시 상향 돌파했습니다."
-          },
-          {
-            "type": "매수",
-            "name": "실적 반등 및 저PBR 밸류에이션",
-            "detail": "2026년 매출 +7.8%, 영업이익 +69.4% 회복세가 예상되는 가운데 PBR 0.39배, 배당수익률 3.18%, 부채비율 68.6%의 견조한 재무를 유지하고 있습니다."
-          },
-          {
-            "type": "관망",
-            "name": "상단 두터운 저항 매물대",
-            "detail": "311,156~347,947원 구간에 전체 거래량의 30.6%가 집중되어 있어 추세적 안착을 위해서는 추가 매물 소화가 필요합니다."
+            "name": "거래량 돌파",
+            "detail": "거래량 급증과 함께 주요 저항선 돌파 시도 중"
           }
         ],
         "supply_forecast": {
           "direction": "상승 우세",
-          "comment": "20일 누적 기준 외국인이 소폭 매도(-150.6억원)였으나 최근 5일 기관(+210.0억원) 순매수 유입과 장중 외인·기관 동반 매수세 전환으로 단기 상승 우세 흐름이 기대됩니다."
+          "comment": "개인 매도 물량을 기관이 흡수하며 수급 주체가 변화하고 있습니다."
         },
         "track_a_masters": {
-          "score": 68,
-          "verdict": "관망",
-          "comment": "PBR 0.39배의 저평가와 영업이익 +69.4% 회복, 낮은 부채비율(68.6%)은 긍정적이나 ROE가 3.0%로 낮고 PER이 19.91배 수준이어서 수익성 레벨업 확인이 필요합니다."
+          "score": 75,
+          "verdict": "매수",
+          "comment": "영업이익의 큰 폭 개선과 저PBR 매력이 결합되어 중장기적 상승 여력이 충분합니다."
         },
         "track_b_pure_ai": {
-          "score": 76,
+          "score": 72,
           "verdict": "매수",
-          "comment": "거래량 2.47배를 동반한 +8.8% 급등으로 60일선을 돌파했고 기관 수급(5일 +210억원)이 강하게 유입되어 모멘텀 개선이 뚜렷합니다."
+          "comment": "거래량 급증을 동반한 단기 반등은 강력한 추세 전환의 신호로 판단됩니다."
         },
         "targets": {
-          "target_1_conservative": 315000,
+          "target_1_conservative": 310000,
           "target_2_optimistic": 345000,
-          "stop_loss_review": 265000
+          "stop_loss_review": 260000
         },
-        "outlook": "향후 1~3개월간 275,000~285,000원 지지 확인 후 POC(329,552원) 및 200일선(336,134원) 구간 테스트를 시도하는 반등 추세가 예상됩니다.",
-        "risk": "글로벌 철강 업황 및 관세 정책 변동성과 자회사 지분 매각에 따른 배당수입 감소, 저조한 ROE(3.0%)가 주가 상단을 제한할 수 있습니다.",
-        "risk_article_title": "[IB토마토]포스코홀딩스, 지분 팔아 2.5조 확보…연 배당수입 700억 줄 듯 - 뉴스토마토",
-        "risk_article_url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE03QWtZNmZ2Q0w2Y250eUtrYjRYZTM5QnpNUXBMbEJrLXRsM2tkc2tjSDZreTRCWjFURzF1ZjN6T1luVGstMzhVVWVIWVNZTkxMYjB2aTFOZW9hWlQtSHMzVA?oc=5"
+        "outlook": "철강 업황 회복과 함께 점진적인 우상향 흐름이 기대됩니다.",
+        "risk": "글로벌 경기 둔화에 따른 철강 수요 감소가 실적 회복의 발목을 잡을 수 있습니다.",
+        "risk_article_title": "",
+        "risk_article_url": ""
       },
       {
         "name": "세아베스틸지주",
@@ -63760,49 +63826,39 @@
         "sector": "철강",
         "is_my_stock": false,
         "is_structural_decline": false,
-        "consensus": "관망",
+        "consensus": "매수",
         "cycle_stage": "② 회복·초기 상승기",
-        "cycle_comment": "2020년 3월 저점 이후 2026년 4월 10년 고점까지 급등했다가 조정을 거친 뒤 현재 36개월 추세선 대비 +24.7%, 최근 6개월 기울기 +13.8%로 반등 초기 국면을 통과 중입니다. 다만 RSI가 71.1로 단기 과열권에 진입했고 200일선(48,408원) 저항이 남아 있으므로 추격 매수를 자제하고 20일선(33,350원)~60일선(36,608원) 눌림목 시 분할 접근하는 전략이 유리합니다.",
+        "cycle_comment": "2026년 고점 이후 조정을 받았으나 36개월 추세선 위에서 지지를 받으며 최근 6개월간 13.8%의 완만한 상승세를 보입니다. 현재는 단기 과열권에 진입했으나 추세적 상승 국면의 초입으로 판단되어 눌림목 매수가 유효합니다.",
         "detected_patterns": [
           {
             "type": "주의",
-            "name": "RSI 단기 과열 및 외국인 연속 순매도",
-            "detail": "RSI(14)가 71.1로 과열권에 도달한 가운데 외국인이 5거래일 연속 순매도(20일 누적 -183.9억원)를 이어가고 있습니다."
-          },
-          {
-            "type": "매수",
-            "name": "기관 5일 연속 순매수 주도",
-            "detail": "기관이 5거래일 연속 순매수(20일 누적 +213.2억원)를 지속하며 주가의 60일선(36,608원) 회복을 견인했습니다."
-          },
-          {
-            "type": "매수",
-            "name": "매출·영업이익 동반 개선 및 저PBR",
-            "detail": "매출(+14.0%)과 영업이익(+30.3%)이 동반 성장하고 PBR 0.74배·배당수익률 3.19%를 기록 중입니다."
+            "name": "단기 과열",
+            "detail": "RSI 71.1로 단기적인 기술적 과열 구간에 진입함"
           }
         ],
         "supply_forecast": {
-          "direction": "횡보·탐색",
-          "comment": "기관의 5일 연속 강한 매수세(+74.1억원)에도 외국인 5일 연속 매도(-70.8억원)가 맞물려 있어 단기 급등 후 매물 소화 및 수급 방향 탐색 과정이 예상됩니다."
+          "direction": "상승 우세",
+          "comment": "기관의 연속 순매수가 주가 상승을 견인하고 있습니다."
         },
         "track_a_masters": {
-          "score": 59,
-          "verdict": "관망",
-          "comment": "매출(+14.0%)·영업이익(+30.3%) 성장과 PBR 0.74배는 무난하나 PER 33.9배로 이익 대비 밸류에이션 부담이 크고 ROE도 3.2%에 머물러 있습니다."
+          "score": 70,
+          "verdict": "매수",
+          "comment": "영업이익 증가세와 반덤핑 효과 기대감이 주가 상승의 근거가 되고 있습니다."
         },
         "track_b_pure_ai": {
-          "score": 66,
+          "score": 68,
           "verdict": "관망",
-          "comment": "기관 수급과 60일선 돌파 모멘텀은 양호하나 RSI 71.1 단기 과열과 외국인 5일 연속 순매도가 단기 탄력을 둔화시킬 수 있습니다."
+          "comment": "기관 수급은 양호하나 단기 급등에 따른 RSI 과열로 조정 가능성을 염두에 두어야 합니다."
         },
         "targets": {
-          "target_1_conservative": 43000,
-          "target_2_optimistic": 48000,
-          "stop_loss_review": 35000
+          "target_1_conservative": 42000,
+          "target_2_optimistic": 45000,
+          "stop_loss_review": 36000
         },
-        "outlook": "향후 1~3개월간 단기 과열 해소 과정에서 36,000~38,000원 지지 확인 후 내년 반덤핑 효과 기대감을 바탕으로 43,000~48,000원대 회복을 시도할 전망입니다.",
-        "risk": "단기 급등에 따른 밸류에이션 부담(PER 33.9배), 외국인 연속 이탈, 그리고 66,000원 이상에 포진한 과거 고점 매물 압박이 리스크 요인입니다.",
-        "risk_article_title": "",
-        "risk_article_url": ""
+        "outlook": "단기 조정 후 상승 추세를 이어갈 가능성이 높습니다.",
+        "risk": "철강 제품의 반덤핑 관세 영향이 예상보다 길어질 경우 수익성 회복이 지연될 수 있습니다.",
+        "risk_article_title": "[장중수급포착] 세아베스틸지주, 외국인/기관 동시 순매수… 주가 +7.31% - 뉴스핌",
+        "risk_article_url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1aeGFhQ3JmSU5pRTdXLWNldVFIeUYzNmZvSGtGc3JRU3lCMTNVQ0xsVUZfYXlPVEVjTC05S0hYSVdnam9JalNVcFNGbUFPX3NLVUk4enpFYllqUC0t?oc=5"
       },
       {
         "name": "LG화학",
@@ -63810,49 +63866,39 @@
         "sector": "석유화학",
         "is_my_stock": false,
         "is_structural_decline": false,
-        "consensus": "관망",
+        "consensus": "매수",
         "cycle_stage": "② 회복·초기 상승기",
-        "cycle_comment": "2021년 4월 10년 고점 이후 2025년 5월 저점을 형성하고 현재 10년 파동 위치 8.2%, 36개월 추세선 대비 -19.9%, 최근 6개월 기울기 -12.1%의 바닥 탈출 초기 국면에 있습니다. +9.33% 급등으로 60일선(242,910원)을 막 돌파했으나 200일선(294,466원) 저항과 적자 지속 부담이 있어 22만원대 지지 확인 시 소액 분할 매수로 접근하는 신중한 전략이 필요합니다.",
+        "cycle_comment": "2025년 저점 이후 10년 하단에서 반등을 시도 중이며, 36개월 추세선 대비 낮은 위치에 있어 가격 메리트가 큽니다. 최근 6개월 파동은 하락세가 멈추고 바닥을 다지는 과정에 있어 중장기적 분할 매수 관점이 유효합니다.",
         "detected_patterns": [
           {
             "type": "매수",
-            "name": "10년 장기 바닥권 거래량 동반 반등",
-            "detail": "10년 파동 하위 8.2% 및 PBR 0.61배 구간에서 거래량 1.64배가 실리며 +9.33% 급등해 60일선(242,910원)을 상향 돌파했습니다."
-          },
-          {
-            "type": "매수",
-            "name": "외국인·기관 단기 동반 순매수 전환",
-            "detail": "최근 5거래일 외국인 +91.1억원, 기관 +155.5억원이 동시 유입되며 20일 누적 기준 외국인 매수 우위(+190.1억원)를 유지하고 있습니다."
-          },
-          {
-            "type": "주의",
-            "name": "당기순손실 지속 및 마이너스 ROE",
-            "detail": "매출(+24.4%)과 영업이익(+17.7%)이 증가했으나 당기순손실(-8,195억원)과 ROE -2.0%로 수익성 정상화가 아직 완료되지 않았습니다."
+            "name": "저PBR 구간",
+            "detail": "PBR 0.61배로 역사적 저점 부근에 위치함"
           }
         ],
         "supply_forecast": {
           "direction": "상승 우세",
-          "comment": "20일 누적 외국인(+190.1억원) 매수 기조에 최근 5일 기관(+155.5억원) 순매수가 가세하며 바닥권 탈피를 위한 상승 우세 수급이 형성되고 있습니다."
+          "comment": "외국인의 매수세가 유입되며 수급 환경이 개선되고 있습니다."
         },
         "track_a_masters": {
-          "score": 52,
-          "verdict": "주의",
-          "comment": "PBR 0.61배로 자산가치 대비 저평가되었고 매출·영업이익이 반등 중이나, 3년 연속 순손실 추정과 ROE -2.0%, 낮은 영업이익률(2.4%)로 수익성 검증이 시급합니다."
+          "score": 65,
+          "verdict": "관망",
+          "comment": "영업이익은 소폭 개선 중이나 순이익 적자가 지속되어 펀더멘털 회복 확인이 필요합니다."
         },
         "track_b_pure_ai": {
           "score": 70,
           "verdict": "매수",
-          "comment": "10년 바닥권에서 거래량 1.64배를 동반해 60일선을 돌파했고 외인·기관 5일 동반 순매수가 확인되어 단기 기술적 반등 모멘텀이 강합니다."
+          "comment": "10년 장기 바닥권에서의 외국인 수급 유입은 강력한 반등 신호로 해석됩니다."
         },
         "targets": {
-          "target_1_conservative": 265000,
-          "target_2_optimistic": 295000,
-          "stop_loss_review": 220000
+          "target_1_conservative": 280000,
+          "target_2_optimistic": 310000,
+          "stop_loss_review": 210000
         },
-        "outlook": "향후 1~3개월간 220,000~240,000원대 안착 테스트 후 200일선(294,466원) 및 상단 매물대(312,650원) 하단까지 기술적 반등을 이어갈 가능성이 있습니다.",
-        "risk": "핵심 자회사 LG에너지솔루션의 해킹에 따른 공장 가동 중단 리스크가 모회사 실적과 자금조달 여건에 부정적 파급을 줄 수 있습니다.",
-        "risk_article_title": "LG에너지솔루션 해킹에 공장 멈추자 LG화학 '비상' : 김동춘 실적과 자금조달에 불똥 튈까 촉각 - 허프포스트코리아",
-        "risk_article_url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9xbWJ6N3lfVGpaNmktcmc4ZmJ4RU5YSVg1QXpJOFhOd19tb3FOMzlFX1UyWHc1WVItbHZVdXhoeGtOckpWY0VldXNlTVlfV0R2SDJGLXZxSQ?oc=5"
+        "outlook": "석유화학 업황의 완만한 회복과 함께 점진적인 주가 상승이 예상됩니다.",
+        "risk": "자회사 LG에너지솔루션의 주가 변동성이 모회사인 LG화학의 기업가치에 큰 영향을 미치고 있습니다.",
+        "risk_article_title": "LS증권 “LG엔솔 주가 1% 움직이면 LG화학 기업가치 2.1% ‘출렁’”…목표가 하향 - 매일경제",
+        "risk_article_url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE15OFJBa2xkcGhHOWhsYnFha3FXZ0x4Z1l6eDN1VE11RERmZkNrMEtGeVhwUlVpcVBKVm9kSm05a19uNDNBa0FxRlgzbXpyT2d6Z2c?oc=5"
       },
       {
         "name": "롯데케미칼",
@@ -63860,49 +63906,39 @@
         "sector": "석유화학",
         "is_my_stock": false,
         "is_structural_decline": false,
-        "consensus": "관망",
+        "consensus": "선제적 관심",
         "cycle_stage": "① 침체·바닥기",
-        "cycle_comment": "2018년 2월 고점 이후 장기 침체를 거쳐 2026년 11월 10년 최저점을 기록했으며 현재 36개월 추세선 대비 -35.0%, 최근 6개월 기울기 -21.7%의 깊은 침체 바닥 구간입니다. 거래량 2.66배 급증과 함께 +9.23% 반등했으나 60일선(52,372원)과 200일선(67,616원) 저항이 겹쳐 있으므로 바닥 확인 전 성급한 추격 매수는 지양하고 45,000원 지지 및 흑자 전환 가시화 여부를 살피는 전략이 안전합니다.",
+        "cycle_comment": "10년 파동은 2018년 고점 이후 2026년 11월 역사적 저점에 도달했으며, 36개월 이평선 대비 -35% 괴리된 과매도 국면에서 최근 6개월 하락세를 멈추고 반등을 시도 중입니다. PBR 0.17배의 극심한 저평가 구간이나 업황 회복 확인 전까지는 분할 매수로 대응하며 장기 호흡을 유지해야 합니다.",
         "detected_patterns": [
           {
             "type": "매수",
-            "name": "거래량 급증 바닥권 단기 돌파",
-            "detail": "10년 파동 2.1% 최하단에서 거래량 2.66배를 동반하며 +9.23% 급등해 20일선(45,485원)을 상향 돌파했습니다."
-          },
-          {
-            "type": "매수",
-            "name": "극단적 저PBR 밸류에이션",
-            "detail": "PBR이 0.17배까지 하락한 가운데 2026년 매출 +12.0%, 영업적자 폭 70.5% 축소가 전망되며 구조조정 기대감이 유입되고 있습니다."
-          },
-          {
-            "type": "주의",
-            "name": "연속 영업적자 및 하단 지지 부재",
-            "detail": "2023년부터 4년 연속 영업적자(-2,780억원 추정)와 마이너스 ROE(-3.4%)가 고착화되었고 하단 지지 매물대가 없습니다."
+            "name": "역사적 저PBR 바닥권",
+            "detail": "PBR 0.17배로 자산 가치 대비 극심한 저평가 상태이며 10년래 최저점 부근에서 거래량이 급증했습니다."
           }
         ],
         "supply_forecast": {
           "direction": "횡보·탐색",
-          "comment": "최근 5일 외인(+23.2억원)·기관(+22.1억원) 동반 순매수로 단기 급등했으나 20일 누적 기관(-27.7억원) 매도 우위가 남아 있어 바닥 확인용 탐색 국면이 이어질 전망입니다."
+          "comment": "최근 5일간 외인과 기관의 동시 순매수가 유입되며 단기 수급 개선 신호가 포착되었으나 장기 추세 전환을 위한 연속성 확인이 필요합니다."
         },
         "track_a_masters": {
-          "score": 45,
+          "score": 48,
           "verdict": "주의",
-          "comment": "PBR 0.17배는 청산가치 이하이나 4년 연속 영업적자·순손실과 ROE -3.4%가 지속되고 있어 실적 턴어라운드 전까지는 보수적 접근이 필수입니다."
+          "comment": "연속적인 영업적자와 마이너스 ROE(-3.4%) 등 수익성 지표가 매우 악화되어 있어 재무적 안정성 회복이 최우선 과제입니다."
         },
         "track_b_pure_ai": {
-          "score": 63,
+          "score": 56,
           "verdict": "관망",
-          "comment": "거래량 2.66배 급증과 외인·기관 5일 동반 순매수로 단기 반등 탄력이 강하나 60일선·200일선 역배열 및 7만원대 두터운 매물 저항이 부담입니다."
+          "comment": "장기 역배열 상태에서 거래량을 동반한 단기 반등이 나타났으나 상단 매물대 저항이 두터워 추세적 상승에는 시간이 소요될 전망입니다."
         },
         "targets": {
-          "target_1_conservative": 53000,
-          "target_2_optimistic": 60000,
-          "stop_loss_review": 44500
+          "target_1_conservative": 62000,
+          "target_2_optimistic": 75000,
+          "stop_loss_review": 44000
         },
-        "outlook": "향후 1~3개월간 45,000원대 안착 테스트 후 60일선(52,372원) 돌파 시 구조조정 성과 기대감에 따른 55,000~60,000원대 기술적 반등을 시도할 수 있습니다.",
-        "risk": "연속 영업적자 고착화와 글로벌 석유화학 공급 과잉 장기화, 장기 역배열 상단의 막대한 대기 매물 압력이 핵심 리스크입니다.",
-        "risk_article_title": "",
-        "risk_article_url": ""
+        "outlook": "업황 바닥론에 따른 기술적 반등이 예상되나 실적 턴어라운드 확인 전까지는 변동성이 큰 박스권 흐름을 보일 것입니다.",
+        "risk": "글로벌 공급 과잉 지속에 따른 수익성 개선 지연 및 신용등급 하향 압력.",
+        "risk_article_title": "신평 3사 일제히 '경고음'…롯데케미칼 주가 반등은 언제 - 매일신문",
+        "risk_article_url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9pZncwT2FQbjNpbnpjMFpyME9ZTzJxSEtnMnZCSnc1blFaMDJ0U1RVNm8tdVhCYlpERWtCRzB4UnJodjlUWU1xbGFaY3MwOVd5Y2JybDJqc2d weDk1aU1lRklR?oc=5"
       },
       {
         "name": "금호석유",
@@ -63912,45 +63948,35 @@
         "is_structural_decline": false,
         "consensus": "선제적 관심",
         "cycle_stage": "⑤ 하락·조정기",
-        "cycle_comment": "2020년 2월 저점 이후 2021년 3월 10년 고점을 찍고 장기 조정 중이며 현재 36개월 추세선 대비 -16.5%, 최근 6개월 기울기 -10.5%의 하락·조정기 후반 구간에 있습니다. 거래량 1.86배가 실리며 20일선(95,050원)을 돌파해 반등을 시도하고 있으므로 95,000원대 지지 확인 시 분할 매수하고 60일선(107,275원) 및 115,000원대 저항에서 분할 대응하는 전략이 유효합니다.",
+        "cycle_comment": "2021년 고점 형성 후 하락하여 10년 파동의 하단 30% 부근에 위치하며, 36개월 이평선 아래에서 최근 6개월간 완만한 하락세를 보이다 거래량을 동반한 단기 반등이 나타나고 있습니다. 실적 방어력이 돋보이는 저PBR 종목으로 9만원대 지지 확인 시 기술적 반등을 노린 스윙 전략이 유효합니다.",
         "detected_patterns": [
           {
             "type": "매수",
-            "name": "거래량 증가 기반 바닥권 반등",
-            "detail": "거래량 비율 1.86배가 유입되며 +5.63% 상승해 20일선(95,050원)과 하단 지지 매물대(87,600~96,938원) 상단을 돌파했습니다."
-          },
-          {
-            "type": "매수",
-            "name": "업황 내 차별화된 흑자·저평가 지표",
-            "detail": "매출 +13.7%, 영업이익 +51.4% 성장 및 부채비율 35.7%의 우량 재무를 유지하며 PER 7.71배, PBR 0.38배로 저평가되어 있습니다."
-          },
-          {
-            "type": "매수",
-            "name": "기관 4일 연속 순매수",
-            "detail": "외국인 매도(20일 -79.3억원)에도 기관이 4거래일 연속 순매수(20일 +72.7억원)를 기록하며 주가 하방을 지지하고 있습니다."
+            "name": "거래량 급증 돌파",
+            "detail": "최근 하락 추세를 멈추는 거래량 실린 양봉이 발생하며 단기 이평선 회복을 시도하고 있습니다."
           }
         ],
         "supply_forecast": {
-          "direction": "횡보·탐색",
-          "comment": "기관의 4일 연속 순매수(+42.0억원)가 긍정적이나 외국인 20일 누적 순매도(-79.3억원)가 지속되고 있어 외인 수급 전환 여부에 따라 반등 폭이 결정될 전망입니다."
+          "direction": "상승 우세",
+          "comment": "기관이 4일 연속 순매수를 기록하며 수급을 주도하고 있으며 외인의 매도세가 진정되는 국면입니다."
         },
         "track_a_masters": {
-          "score": 76,
-          "verdict": "매수",
-          "comment": "석유화학 불황 속에서도 영업이익 +51.4% 성장, ROE 6.5%, 부채비율 35.7%의 탄탄한 펀더멘털을 바탕으로 PER 7.71배·PBR 0.38배의 높은 가치 매력을 보유하고 있습니다."
-        },
-        "track_b_pure_ai": {
           "score": 68,
           "verdict": "관망",
-          "comment": "거래량 1.86배 반등과 기관 수급 유입은 긍정적이나 60일선(107,275원)과 200일선(121,954원) 역배열 저항 및 외국인 순매도 지속이 단기 부담입니다."
+          "comment": "ROE 6.5%와 PBR 0.38배로 밸류에이션 매력은 충분하나 전년 대비 영업이익 성장세가 둔화된 점은 고려해야 합니다."
+        },
+        "track_b_pure_ai": {
+          "score": 75,
+          "verdict": "매수",
+          "comment": "바닥권에서 강력한 수급 유입과 함께 RSI 반등이 시작되어 단기적으로 11만원선 회복 가능성이 높습니다."
         },
         "targets": {
-          "target_1_conservative": 108000,
-          "target_2_optimistic": 120000,
-          "stop_loss_review": 93000
+          "target_1_conservative": 115000,
+          "target_2_optimistic": 125000,
+          "stop_loss_review": 92000
         },
-        "outlook": "향후 1~3개월간 95,000원선 지지력을 확보한 뒤 60일선(107,275원) 돌파 시 POC(120,281원) 부근까지 점진적 회복세를 보일 전망입니다.",
-        "risk": "단기 실적 고점 우려와 외국인 수급 이탈 지속, 115,612~124,950원 구간에 쌓인 약 29.8%의 저항 매물대가 상승 속도를 늦출 수 있습니다.",
+        "outlook": "업황 불황에도 불구하고 상대적으로 견조한 실적을 바탕으로 주주환원 정책 기대감이 반영되며 점진적 우상향이 기대됩니다.",
+        "risk": "합성고무 등 주력 제품의 글로벌 수요 회복 지연 및 원재료 가격 변동성.",
         "risk_article_title": "실적 고점 우려에 눌린 금호석유화학…배당·소각이 주가 반등 이끌까 - 아시아투데이",
         "risk_article_url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5ZSUlkbXFrenZvSnhoM2VpX2pwX1FIN08tZ3R3WHRpcHVWTE0tVWNhQV9UeHZOdEFNZ1llVTZ1WjY5clFUNFR4UXZVWWJDRkRaVkwyZXN5akdfSmxfaTN0MGJYc01vSmlSaTBmcGxn?oc=5"
       },
@@ -63962,45 +63988,35 @@
         "is_structural_decline": false,
         "consensus": "관망",
         "cycle_stage": "⑤ 하락·조정기",
-        "cycle_comment": "2020년 3월 저점 이후 2026년 5월 10년 고점을 기록한 뒤 조정을 받으며 현재 36개월 추세선 대비 +19.3% 상단에 있으나 최근 6개월 기울기 -16.4%의 하락·조정 파동을 진행 중입니다. RSI 36.6으로 과매도권에 근접했고 61,579~72,289원 지지 매물대 하단에 도달했으므로 20일선(72,664원) 회복과 외국인 수급 안정 확인 후 분할 매수로 대응하는 전략이 적절합니다.",
+        "cycle_comment": "2026년 5월 역사적 고점 경신 후 36개월 이평선 상단에서 최근 6개월간 가파른 조정을 보이고 있으며, 장기 역배열 초입 단계에 진입한 상태입니다. 견조한 펀더멘털에도 불구하고 수급 이탈이 지속되고 있어 7만원선 지지 여부를 확인하며 보수적으로 접근할 필요가 있습니다.",
         "detected_patterns": [
           {
             "type": "주의",
-            "name": "이평선 장기 역배열 및 외국인 이탈",
-            "detail": "주가가 20일·60일·200일선 아래에 위치한 역배열 추세이며 최근 20일 외국인 누적 순매도가 -474.8억원에 달합니다."
-          },
-          {
-            "type": "매수",
-            "name": "기관 연속 매수 및 RSI 과매도 근접",
-            "detail": "기관이 최근 5일 +448.3억원(3일 연속 순매수)을 유입시키며 RSI 36.6 구간에서 72,000원대 지지 매물 방어에 나서고 있습니다."
-          },
-          {
-            "type": "매수",
-            "name": "실적 정상화 및 양호한 ROE",
-            "detail": "2026년 영업이익이 +84.0% 반등하고 영업이익률 11.2%, ROE 10.4%, PER 11.78배로 펀더멘털 안정성이 견고합니다."
+            "name": "장기 역배열 진행",
+            "detail": "20일, 60일, 200일 이평선이 모두 역배열 상태로 하락 압력이 지속되고 있습니다."
           }
         ],
         "supply_forecast": {
-          "direction": "횡보·탐색",
-          "comment": "20일 기준 외국인 매도(-474.8억원)와 개인 매수(+459.4억원)가 대립했으나 최근 5일 기관(+448.3억원)의 대규모 매수 유입과 외국인 1일 매수 전환이 나타나며 하락 진정 탐색 국면에 진입했습니다."
+          "direction": "하락 압력",
+          "comment": "20일 누적 외인 매도가 474억 원에 달하며 개인 위주의 매수세만 유입되고 있어 수급 질이 저하된 상태입니다."
         },
         "track_a_masters": {
-          "score": 74,
+          "score": 76,
           "verdict": "매수",
-          "comment": "2026년 영업이익 +84.0% 회복과 ROE 10.4%, 영업이익률 11.2%, PER 11.78배·PBR 1.0배의 안정적인 실적과 합리적 밸류에이션을 갖추고 있습니다."
+          "comment": "ROE 10.4%와 안정적인 영업이익률(11.2%)을 유지하고 있어 배당주로서의 가치는 여전히 높습니다."
         },
         "track_b_pure_ai": {
-          "score": 57,
-          "verdict": "관망",
-          "comment": "기관의 단기 매수 유입과 RSI 36.6 지지대 도달은 긍정적이나 이동평균선 역배열과 거래량 위축(0.64배), 20일 누적 외국인 대량 매도 부담이 남아 있습니다."
+          "score": 52,
+          "verdict": "주의",
+          "comment": "추세 지표가 하향 곡선을 그리고 있으며 의미 있는 지지선 구축 전까지는 추가 낙폭 가능성을 열어두어야 합니다."
         },
         "targets": {
-          "target_1_conservative": 77500,
-          "target_2_optimistic": 83000,
+          "target_1_conservative": 78000,
+          "target_2_optimistic": 85000,
           "stop_loss_review": 68000
         },
-        "outlook": "향후 1~3개월간 70,000~72,000원 매물대에서 바닥을 다진 뒤 기관 수급 유지 시 60일선 및 POC(77,644원) 부근까지 완만한 반등을 모색할 전망입니다.",
-        "risk": "외국인 순매도 지속 시 주봉 120주선(64,935원) 부근까지 추가 가격 조정이 연장될 수 있는 수급 및 추세 약화가 리스크입니다.",
+        "outlook": "단기적으로는 수급 불균형에 따른 약세가 지속될 것이나 7만원 초반대에서 하방 경직성을 확보할 것으로 보입니다.",
+        "risk": "통신 규제 리스크 및 외국인 지분율 축소에 따른 수급 공백.",
         "risk_article_title": "",
         "risk_article_url": ""
       },
@@ -64010,49 +64026,39 @@
         "sector": "통신",
         "is_my_stock": false,
         "is_structural_decline": false,
-        "consensus": "관망",
+        "consensus": "선제적 관심",
         "cycle_stage": "⑤ 하락·조정기",
-        "cycle_comment": "2020년 3월 저점 이후 상승해 2026년 2월 10년 고점을 기록한 뒤 조정을 거치며 현재 36개월 장기추세선 대비 +0.3% 부근에 걸쳐 있고 최근 6개월 파동 기울기는 -11.8%로 하락 압력이 이어지고 있습니다. 장기 역배열 구간이므로 성급한 저가 매수보다는 36개월선 안착 및 20일 이동평균선(46,668원) 돌파 여부를 확인한 뒤 분할 접근하는 전략이 유효합니다.",
+        "cycle_comment": "2026년 초 고점 이후 하락 조정기로 진입하여 36개월 이평선 부근까지 내려왔으며, 최근 6개월간 우하향 곡선을 그리다 RSI 과매도권에서 기술적 반등을 모색 중입니다. 높은 배당 수익률과 저PBR 매력이 존재하므로 장기 이평선 회복 전까지는 낙폭 과대에 따른 단기 트레이딩에 집중하십시오.",
         "detected_patterns": [
           {
-            "type": "주의",
-            "name": "이평선 장기 역배열",
-            "detail": "현재가(45,550원)가 20일선(46,668원), 60일선(48,902원), 200일선(53,494원) 아래에 위치하며 하단 지지 매물대도 확인되지 않습니다."
-          },
-          {
             "type": "매수",
-            "name": "RSI 과매도 근접 및 저PBR",
-            "detail": "RSI14가 32.8로 단기 과매도 반등권에 진입했고 PBR 0.59배 및 배당수익률 5.35%로 밸류에이션 하방 경직성이 존재합니다."
-          },
-          {
-            "type": "주의",
-            "name": "상단 두터운 매물대 저항",
-            "detail": "49,115~51,998원 구간에 전체 거래량의 29.1%가 집중되어 있어 반등 시 매물 소화 과정이 필요합니다."
+            "name": "RSI 과매도 반등권",
+            "detail": "RSI14 지표가 32.8로 과매도 영역에 진입하여 단기 기술적 반등 가능성이 매우 높은 구간입니다."
           }
         ],
         "supply_forecast": {
           "direction": "횡보·탐색",
-          "comment": "기관이 최근 4거래일 연속 순매수(5일 누적 +269.6억원)로 저가 매수에 나섰으나 외국인이 20일 누적 -684.5억원 순매도로 상단을 누르고 있어 당분간 바닥 다지기 흐름이 예상됩니다."
+          "comment": "외인의 지속적인 매도세가 부담이나 기관이 4일 연속 순매수하며 방어에 나서고 있어 하락 속도는 둔화될 전망입니다."
         },
         "track_a_masters": {
-          "score": 65,
-          "verdict": "관망",
-          "comment": "PBR 0.59배, PER 9.37배, 배당수익률 5.35%로 자산가치 및 배당 매력은 높으나, 2026년 기준 매출(-3.0%)과 영업이익(-17.4%) 역성장 및 ROE 하락(10.2%→7.7%)이 실적 모멘텀을 제한합니다."
+          "score": 73,
+          "verdict": "매수",
+          "comment": "PBR 0.59배의 저평가 상태와 5%대의 높은 배당수익률은 하방 지지력을 제공하는 핵심 요소입니다."
         },
         "track_b_pure_ai": {
-          "score": 52,
-          "verdict": "주의",
-          "comment": "단기 과매도권(RSI 32.8)과 기관 수급 유입에도 불구하고 장기 역배열 추세와 외국인 이탈(-684.5억원), 5만원선 부근 29.1%의 강한 매물 저항이 단기 탄력을 제약하고 있습니다."
+          "score": 62,
+          "verdict": "관망",
+          "comment": "장기 이평선 역배열로 인해 상승 시마다 매물 저항이 예상되나 낙폭 과대에 따른 가격 메리트는 충분합니다."
         },
         "targets": {
-          "target_1_conservative": 48900,
-          "target_2_optimistic": 51500,
-          "stop_loss_review": 43000
+          "target_1_conservative": 49000,
+          "target_2_optimistic": 52000,
+          "stop_loss_review": 42500
         },
-        "outlook": "향후 1~3개월간 43,000~49,000원 박스권에서 외국인 매도세 진정 여부를 테스트하며 완만한 바닥 확인 과정을 거칠 것으로 전망됩니다. 20일선(46,668원) 안착 시 60일선(48,902원) 및 매물대 하단까지 기술적 반등 시도가 가능합니다.",
-        "risk": "비용 변수에 따른 실적 둔화 우려와 외국인 수급 이탈 지속 시 하단 매물대 부재로 인한 추가 조정 가능성입니다.",
-        "risk_article_title": "[증시다트] 통신주 7월 승부처는 2분기 실적…SKT·LG유플러스 ‘맑음’, KT ‘비용 변수’ - :: 위즈경제 ::",
-        "risk_article_url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1YNW1lOWJDTExtWFQyTTEtdjUyWmtlbWhNSEs1SVBqVHlZRUdKZG1LYlVwWnV1V21PRTgwcFBiTGNyYVF4M3lpMjFNSU9jTjdWN3pENA?oc=5"
+        "outlook": "과매도 해소를 위한 단기 반등이 예상되며 4만 8천 원선 돌파 여부가 향후 추세 결정의 분수령이 될 것입니다.",
+        "risk": "영업이익 역성장(-17.4%)에 따른 실적 모멘텀 약화 및 비용 증가 우려.",
+        "risk_article_title": "",
+        "risk_article_url": ""
       },
       {
         "name": "LG유플러스",
@@ -64060,49 +64066,39 @@
         "sector": "통신",
         "is_my_stock": false,
         "is_structural_decline": false,
-        "consensus": "선제적 관심",
+        "consensus": "관망",
         "cycle_stage": "④ 성숙·고점 경계기",
-        "cycle_comment": "2017년 1월 저점 이후 완만히 우상향해 2026년 12월 10년 최고점권(백분위 86.7%)에 도달했으며 36개월 장기추세선 대비 +30.3% 이격과 최근 6개월 +15.6%의 견조한 상승 기울기를 유지하고 있습니다. 장기 고점권 이격 부담이 존재하므로 추격 매수보다는 16,000원대 저항 돌파 확인 후 분할 매수하거나 20일선(15,078원) 부근 눌림목을 활용하는 전략이 적합합니다.",
+        "cycle_comment": "10년 파동의 86% 수준인 고점권에 위치하며 36개월 이평선을 크게 상회하고 있으나, 최근 6개월간 상승 탄력이 둔화되며 횡보 혼조세를 보이고 있습니다. 기관의 매수세가 유입되고 있으나 역사적 고점 부근의 매물 부담이 크므로 추격 매수보다는 눌림목 지지 확인 후 진입하는 것이 안전합니다.",
         "detected_patterns": [
           {
-            "type": "매수",
-            "name": "하단 두터운 매물 지지 및 단기 이평선 돌파",
-            "detail": "14,158~14,775원 구간에 31.7%의 강한 지지 매물대가 형성된 가운데 현재가(15,910원)가 20일·60일·200일선을 모두 상회하고 있습니다."
-          },
-          {
-            "type": "매수",
-            "name": "저PBR 및 수익성 개선",
-            "detail": "PBR 0.74배의 저평가 상태에서 영업이익이 전년 대비 +28.8% 증가하며 ROE가 6.0%에서 8.1%로 개선되었습니다."
-          },
-          {
-            "type": "주의",
-            "name": "10년 장기 고점권 진입",
-            "detail": "10년 주가 위치 백분위가 86.7%이고 36개월 추세선 이격이 +30.3%로 중장기 과열 경계 구간에 진입했습니다."
+            "type": "관망",
+            "name": "고점권 횡보 혼조",
+            "detail": "주가가 10년 최고점 부근에서 방향성 없이 횡보하며 에너지를 응축하고 있는 단계입니다."
           }
         ],
         "supply_forecast": {
           "direction": "상승 우세",
-          "comment": "기관이 5거래일 연속 순매수(5일 누적 +129.9억원, 20일 누적 +65.7억원)를 기록하며 수급을 주도하고 있고 최근 5일 외국인도 +29.7억원 순매수로 가세해 점진적 상방 시도가 유리합니다."
+          "comment": "기관이 5일 연속 순매수하며 수급 주도권을 쥐고 있어 전고점 돌파를 위한 시도가 이어질 것으로 보입니다."
         },
         "track_a_masters": {
-          "score": 73,
+          "score": 74,
           "verdict": "매수",
-          "comment": "매출 정체(-0.1%)에도 영업이익 +28.8% 급증과 영업이익률 개선(5.8%→7.4%), 부채비율 축소(117.1%)가 돋보이며 PBR 0.74배·배당수익률 4.32%의 밸류에이션 매력을 겸비했습니다."
+          "comment": "ROE 8.1%와 영업이익 성장세(28.8%)가 통신 3사 중 가장 돋보이며 재무 건전성도 개선 추세입니다."
         },
         "track_b_pure_ai": {
-          "score": 72,
-          "verdict": "매수",
-          "comment": "상단 16,008~16,624원 구간의 매물 비중이 5.8%로 비교적 얇고 기관 5일 연속 매수세와 RSI 56.0의 건전한 모멘텀이 결합되어 추세 연장 가능성이 높습니다."
+          "score": 65,
+          "verdict": "관망",
+          "comment": "추세는 살아있으나 10년 장기 고점권이라는 심리적 저항과 RSI 중립 수준으로 인해 탄력적인 상승은 제한적일 수 있습니다."
         },
         "targets": {
-          "target_1_conservative": 16600,
+          "target_1_conservative": 16500,
           "target_2_optimistic": 17500,
-          "stop_loss_review": 14700
+          "stop_loss_review": 14800
         },
-        "outlook": "향후 1~3개월간 기관 순매수와 실적 개선 모멘텀을 바탕으로 16,008~16,624원 얇은 저항대 돌파를 시도하며 17,000원대 안착을 노릴 것으로 예상됩니다. 단, 10년 고점권 차익실현 매물 출회 시 20일선(15,078원) 부근에서 지지력을 재확인할 수 있습니다.",
-        "risk": "10년 장기 고점권(백분위 86.7%) 및 36개월 이격 확대(+30.3%)에 따른 차익실현 매물 출회와 내수 통신 매출 성장 정체 리스크입니다.",
-        "risk_article_title": "",
-        "risk_article_url": ""
+        "outlook": "기관 수급을 바탕으로 한 완만한 우상향이 예상되나 1만 6천 원대 저항 매물을 소화하는 과정이 필요합니다.",
+        "risk": "역사적 고점 부근에서의 차익 실현 매물 출회 가능성.",
+        "risk_article_title": "[증시다트] 통신주 7월 승부처는 2분기 실적…SKT·LG유플러스 ‘맑음’, KT ‘비용 변수’ - :: 위즈경제 ::",
+        "risk_article_url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1YNW1lOWJDTExtWFQyTTEtdjUyWmtlbWhNSEs1SVBqVHlZRUdKZG1LYlVwWnV1V21PRTgwcFBiTGNyYVF4M3lpMjFNSU9jTjdWN3pENA?oc=5"
       }
     ]
   }
