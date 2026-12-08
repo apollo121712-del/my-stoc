@@ -1,5 +1,20 @@
 [
   {
+    "id": "2026-12-09_0701_pre_market",
+    "filename": "2026-12-09_0701_pre_market.md",
+    "created_at": "2026-12-09 07:01 KST",
+    "mode": "pre_market",
+    "mode_label": "장전 브리핑",
+    "title": "[12/09 07:01] 장전 브리핑",
+    "market_mode": "공격",
+    "top_picks": [
+      "풍산",
+      "HD현대일렉트릭",
+      "한화오션"
+    ],
+    "stock_count": 50
+  },
+  {
     "id": "2026-12-08_2201_post_market",
     "filename": "2026-12-08_2201_post_market.md",
     "created_at": "2026-12-08 22:01 KST",
