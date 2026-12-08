@@ -1,5 +1,20 @@
 [
   {
+    "id": "2026-12-08_1754_post_market",
+    "filename": "2026-12-08_1754_post_market.md",
+    "created_at": "2026-12-08 17:54 KST",
+    "mode": "post_market",
+    "mode_label": "장마감 심층 리포트",
+    "title": "[12/08 17:54] 장마감 심층 리포트",
+    "market_mode": "중립",
+    "top_picks": [
+      "SK하이닉스",
+      "HD현대일렉트릭",
+      "삼성SDS"
+    ],
+    "stock_count": 50
+  },
+  {
     "id": "2026-12-08_1719_post_market",
     "filename": "2026-12-08_1719_post_market.md",
     "created_at": "2026-12-08 17:19 KST",
