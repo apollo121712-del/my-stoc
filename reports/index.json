@@ -1,5 +1,20 @@
 [
   {
+    "id": "2026-12-08_1300_intraday_pm",
+    "filename": "2026-12-08_1300_intraday_pm.md",
+    "created_at": "2026-12-08 13:00 KST",
+    "mode": "intraday_pm",
+    "mode_label": "장중 오후 점검",
+    "title": "[12/08 13:00] 장중 오후 점검",
+    "market_mode": "중립",
+    "top_picks": [
+      "HD현대중공업",
+      "HD현대일렉트릭",
+      "LS ELECTRIC"
+    ],
+    "stock_count": 15
+  },
+  {
     "id": "2026-12-08_1114_intraday_am",
     "filename": "2026-12-08_1114_intraday_am.md",
     "created_at": "2026-12-08 11:14 KST",
