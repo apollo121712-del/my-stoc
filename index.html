@@ -1442,10 +1442,17 @@ jobs:
       if (!tickers.length) return;
       try {
         if (!silent) showToast('🔄 실시간 주가만 빠르게 갱신 중...');
-        const url = `${proxyUrl}?tickers=${encodeURIComponent(tickers.join(','))}&macro=1&t=${Date.now()}`;
-        const res = await fetch(url, { cache: 'no-store' });
+        const sep = proxyUrl.includes('?') ? '&' : '?';
+        const url = `${proxyUrl}${sep}tickers=${encodeURIComponent(tickers.join(','))}&macro=1&t=${Date.now()}`;
+        const res = await fetch(url, { method: 'GET', redirect: 'follow' });
         if (!res.ok) throw new Error('HTTP ' + res.status);
-        const data = await res.json();
+        const rawTxt = await res.text();
+        let data;
+        try {
+          data = JSON.parse(rawTxt);
+        } catch (parseErr) {
+          throw new Error('Apps Script 권한 승인 또는 [모든 사용자] 배포 확인 필요');
+        }
         let updatedCnt = 0;
         Object.entries(data.stocks || {}).forEach(([tk, s]) => {
           if (globalData.raw_metrics[tk] && s.price) {
@@ -1472,7 +1479,7 @@ jobs:
         render();
         if (!silent) showToast(`✅ ${updatedCnt}개 종목 실시간 시세 갱신 완료 (${livePriceStamp})`);
       } catch (e) {
-        if (!silent) showToast('실시간 시세 갱신 실패: Apps Script URL을 확인하세요.', true);
+        if (!silent) showToast(`실시간 시세 갱신 실패: ${e.message || 'Apps Script URL/권한 확인'}`, true);
       }
     }
 
