@@ -1080,10 +1080,10 @@ jobs:
         tip: '일반 제조업 기준 부채비율 100~150% 이하는 안정적이며, 배당수익률 3~4% 이상은 하락장 방어력이 높습니다.'
       },
       PER: {
-        title: 'PER (주가수익비율)',
-        formula: 'PER(배) = 현재 주가 ÷ 주당순이익(EPS)  [= 시가총액 ÷ 당기순이익]',
-        desc: '현재 주가가 1년 순이익의 몇 배에 거래되고 있는지 나타냅니다.',
-        tip: '업종 평균 대비 낮으면 저평가. 단, 경기민감주 고점(피크아웃)에서는 PER이 일시적으로 낮아 보이는 함정에 주의하세요.'
+        title: 'PER (주가수익비율) & 업종별 적정 기준표',
+        formula: 'PER(배) = 현재 주가 ÷ 주당순이익(EPS) | PEG = PER ÷ 연간 이익성장률(%)',
+        desc: 'PER은 산업 성장성과 진입장벽에 따라 적정 기준이 다릅니다.<br>• <strong>바이오·로봇·AI (30~55배)</strong>: 고마진·고성장 프리미엄 반영<br>• <strong>반도체·조선·항공우주·원전 (15~28배)</strong>: 수주·사이클 확장 반영<br>• <strong>철강·석유화학·건설·자동차 (6~12배)</strong>: 경기민감 장치산업<br>• <strong>금융·통신 (5~11배)</strong>: 저성장·고배당 규제산업',
+        tip: 'PER이 높더라도 PEG(PER ÷ 이익성장률)가 1.25 이하이면 성장으로 정당화됩니다. 반대로 경기민감주는 실적 역성장 중 저PER(피크아웃)을 주의하세요.'
       },
       PBR: {
         title: 'PBR (주가순자산비율)',
@@ -1614,7 +1614,7 @@ jobs:
 
       // ===== 시트 1: 시황 · 섹터 · 추천 TOP =====
       if (currentSheet === 'overview') {
-        const macroOrder = ['KOSPI', 'S&P500', 'NASDAQ', 'SOX_반도체', 'USD_KRW'];
+        const macroOrder = ['KOSPI', 'KOSDAQ', 'S&P500', 'NASDAQ', 'SOX_반도체', 'USD_KRW'];
         const macroObj = d.macro || {};
         const macroKeys = [
           ...macroOrder.filter(k => k in macroObj),
@@ -1696,7 +1696,7 @@ jobs:
           <div class="macro-grid">${macroHtml}</div>
           <div class="card">
             <div style="display:flex; justify-content:space-between; align-items:center;">
-              <strong>🌏 코스피 & 거시 사이클 브리핑</strong>
+              <strong>🌏 코스피·코스닥 & 거시 사이클 브리핑</strong>
               <span class="badge ${badgeClass(ms.market_mode)}">시장 모드: ${ms.market_mode || '-'}</span>
             </div>
             <div class="outlook-text">${ms.kospi_outlook || ''}</div>
@@ -1863,8 +1863,16 @@ jobs:
               </div>
             </div>
 
-            <div class="metrics-strip">
-              <span class="metric-pill" onclick="openGlossary('PER')">PER <strong>${m.per ?? '-'}</strong> <span class="help-q">?</span></span>
+            ${(() => {
+              const pSt = m.per_status || '';
+              const pClr = (pSt.includes('저평가') || pSt.includes('정당화')) ? 'var(--green)'
+                : (pSt.includes('적정') ? 'var(--accent)'
+                : ((pSt.includes('부담') || pSt.includes('경계')) ? '#f2cc60' : 'var(--muted)'));
+              const pTag = pSt && pSt !== '정보 없음'
+                ? ` <span style="color:${pClr};font-weight:700;">(${pSt})</span>` : '';
+              return `<div class="metrics-strip">
+              <span class="metric-pill" onclick="openGlossary('PER')" title="업종 적정 PER: ${m.sector_per_band || '-'}">PER <strong>${m.per ?? '-'}</strong>${pTag} <span class="help-q">?</span></span>`;
+            })()}
               <span class="metric-pill" onclick="openGlossary('PBR')">PBR <strong>${m.pbr ?? '-'}</strong> <span class="help-q">?</span></span>
               <span class="metric-pill" onclick="openGlossary('ROE')">ROE <strong>${m.roe_pct ?? '-'}%</strong> <span class="help-q">?</span></span>
               <span class="metric-pill" onclick="openGlossary('FIN')">영익률 <strong>${m.op_margin_pct != null ? m.op_margin_pct + '%' : '-'}</strong> <span class="help-q">?</span></span>
@@ -2023,7 +2031,7 @@ jobs:
       const patText = (s.detected_patterns || []).map(p => `- [${p.type}] ${p.name}: ${p.detail}`).join('\n') || '- 없음';
       const text = `[Gemini Pro 최종 매수 검증 요청]
 ■ 종목: ${s.name} (${s.ticker}) | 섹터: ${s.sector || '-'} | 기준일: ${globalData.updated_at}
-■ 현재가: ${fmtNum(m.price)}원 (${m.change_pct}%, 전일종가 ${fmtNum(m.prev_close)}원) | PER ${m.per ?? '-'} / PBR ${m.pbr ?? '-'} / ROE ${m.roe_pct ?? '-'}% / 영익률 ${m.op_margin_pct ?? '-'}% / 부채비율 ${m.debt_ratio_pct ?? '-'}% / RSI ${m.rsi14 ?? '-'}
+■ 현재가: ${fmtNum(m.price)}원 (${m.change_pct}%, 전일종가 ${fmtNum(m.prev_close)}원) | PER ${m.per ?? '-'} (업종기준 ${m.sector_per_band || '-'} · ${m.per_status || '-'}${m.peg ? ', PEG ' + m.peg : ''}) / PBR ${m.pbr ?? '-'} / ROE ${m.roe_pct ?? '-'}% / 영익률 ${m.op_margin_pct ?? '-'}% / 부채비율 ${m.debt_ratio_pct ?? '-'}% / RSI ${m.rsi14 ?? '-'}
 ■ ${m.period_years || 10}년 장기 사이클: ${s.cycle_stage || m.cycle_stage_auto || '-'} | 위치 ${m.pos_10y_pct ?? '-'}% (고점대비 ${m.mdd_10y_pct ?? '-'}%)
 ■ 수급: ${sup.summary || '-'}
 ■ 매물대: 지지(${vp.support_zone || '-'}) / 저항(${vp.resistance_zone || '-'})

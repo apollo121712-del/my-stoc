@@ -123,6 +123,68 @@ def normalize_verdict(score):
         return "관망"
     return "주의"
 
+SECTOR_PER_BANDS = {
+    "바이오": (30.0, 55.0),
+    "로봇": (30.0, 55.0),
+    "인터넷·AI": (25.0, 50.0),
+    "인터넷": (25.0, 50.0),
+    "AI": (25.0, 50.0),
+    "2차전지": (25.0, 45.0),
+    "반도체": (15.0, 28.0),
+    "조선": (15.0, 28.0),
+    "항공우주": (18.0, 32.0),
+    "방산": (18.0, 32.0),
+    "원전·에너지": (15.0, 28.0),
+    "원전": (15.0, 28.0),
+    "전력기기": (15.0, 28.0),
+    "기계": (12.0, 22.0),
+    "철강": (6.0, 12.0),
+    "석유화학": (6.0, 12.0),
+    "건설": (6.0, 12.0),
+    "자동차": (6.0, 12.0),
+    "금융": (5.0, 10.0),
+    "통신": (6.0, 11.0),
+    "유틸리티": (6.0, 11.0),
+}
+CYCLICAL_LOW_PER_SECTORS = {"철강", "석유화학", "건설", "자동차"}
+
+def evaluate_sector_per(sector, per, op_yoy_pct=None, rev_yoy_pct=None):
+    """업종별 적정 PER 밴드 및 PEG(이익성장률 대비 주가수준) 평가"""
+    sec = str(sector or "").strip()
+    low, high = SECTOR_PER_BANDS.get(sec, (8.0, 16.0))
+    if sec not in SECTOR_PER_BANDS:
+        for k, band in SECTOR_PER_BANDS.items():
+            if k in sec or sec in k:
+                low, high = band
+                break
+    band_str = f"{int(low)}~{int(high)}배"
+    if per is None:
+        return {"sector_per_band": band_str, "per_status": "정보 없음", "peg": None}
+    if per <= 0:
+        return {"sector_per_band": band_str, "per_status": "적자(N/A)", "peg": None}
+
+    growth = op_yoy_pct if (op_yoy_pct is not None and op_yoy_pct > 5.0) else (
+        rev_yoy_pct if (rev_yoy_pct is not None and rev_yoy_pct > 5.0) else None
+    )
+    peg = round(per / growth, 2) if growth else None
+
+    if sec in CYCLICAL_LOW_PER_SECTORS and per < low and (op_yoy_pct is not None and op_yoy_pct <= -15.0):
+        status = "피크아웃 경계"
+    elif per < low:
+        status = "업종 저평가"
+    elif per <= high:
+        status = "업종 적정"
+    elif peg is not None and peg <= 1.25:
+        status = "성장 정당화"
+    else:
+        status = "업종 대비 부담"
+
+    return {
+        "sector_per_band": band_str,
+        "per_status": status,
+        "peg": peg
+    }
+
 def fetch_naver_index_basic(index_code="KOSPI"):
     """네이버 증권 지수 API로 KOSPI 등 국내 지수 실시간/마감 종가 우선 조회"""
     for _ in range(2):
@@ -161,6 +223,7 @@ def fetch_naver_index_basic(index_code="KOSPI"):
 def get_macro_data():
     symbols = {
         "KOSPI": "^KS11",
+        "KOSDAQ": "^KQ11",
         "S&P500": "^GSPC",
         "NASDAQ": "^IXIC",
         "SOX_반도체": "^SOX",
@@ -191,8 +254,8 @@ def get_macro_data():
         return {"error": last_err}
 
     def _fetch_one(label, sym):
-        if label == "KOSPI":
-            nv = fetch_naver_index_basic("KOSPI")
+        if label in ("KOSPI", "KOSDAQ"):
+            nv = fetch_naver_index_basic(label)
             yf_res = _fetch_yf_one(sym)
             if nv:
                 if isinstance(yf_res, dict) and yf_res.get("pos_52w_pct") is not None:
@@ -832,6 +895,7 @@ def collect_stock_metrics(item):
             "high_10y": round(high_10y, 0), "low_10y": round(low_10y, 0),
             "yearly_returns": yearly_returns, "rsi14": rsi, "vol_ratio": vol_ratio,
             "per": per, "pbr": pbr, "roe_pct": roe_pct,
+            **evaluate_sector_per(item.get("sector", ""), per, naver_fin.get("op_yoy_pct"), naver_fin.get("rev_yoy_pct")),
             "op_margin_pct": naver_fin.get("op_margin_pct"),
             "debt_ratio_pct": naver_fin.get("debt_ratio_pct"),
             "div_yield_pct": naver_fin.get("div_yield_pct"),
@@ -940,7 +1004,9 @@ def compact_metrics_for_prompt(metrics_list):
             "decline_risk_score": m.get("decline_risk_score", 0),
             "decline_reasons": m.get("decline_reasons", []),
             "rsi14": m["rsi14"], "vol_ratio": m["vol_ratio"],
-            "per": m["per"], "pbr": m["pbr"], "roe_pct": m["roe_pct"],
+            "per": m["per"], "sector_per_band": m.get("sector_per_band"),
+            "per_status": m.get("per_status"), "peg": m.get("peg"),
+            "pbr": m["pbr"], "roe_pct": m["roe_pct"],
             "op_margin_pct": m.get("op_margin_pct"), "debt_ratio_pct": m.get("debt_ratio_pct"),
             "div_yield_pct": m.get("div_yield_pct"), "rev_yoy_pct": m.get("rev_yoy_pct"),
             "op_yoy_pct": m.get("op_yoy_pct"),
@@ -974,6 +1040,10 @@ def build_batch_stock_prompt(mode, macro, batch_compact):
    - 주가가 장기 하락(⑤단계) 후 10년 하단에 도달했더라도 무조건 ①단계로 분류하지 마세요.
    - 철강·석유화학·건설·해운 등 경기민감(시클리컬) 업종처럼 업황 사이클상 일시적으로 실적이 악화된 경우는 '① 침체·바닥기'로 분류합니다.
    - 반면 기술 대체·시장 소멸·수요의 비되돌림 축소와 다년간 매출·수익성 역성장(decline_risk_score 참고)이 겹친 산업/기업은 반드시 '⑥ 사양·구조적 쇠퇴기' 및 is_structural_decline: true로 판정하고, Track A/B 점수를 모두 54점 이하('주의'), consensus를 '가치 함정 경계'로 제한하세요.
+8. [업종별 적정 PER & PEG 기준 평가 (Track A 필수)]
+   - 절대 PER 숫자 하나만으로 고평가·저평가를 단정하지 말고, 각 종목 데이터에 제공된 업종 적정 밴드(sector_per_band), 판정(per_status), 이익성장률 대비 PER(peg)을 기준으로 평가하세요.
+   - 바이오·로봇·AI 등 고성장·고해자 업종은 PER 30~55배가 정상 범위이며, PER이 40배대라도 매출·영업이익 YoY가 15~20% 이상 성장 중이면 '업종 적정' 또는 '성장 정당화'로 긍정 반영하세요.
+   - 반대로 철강·석유화학·건설·자동차 등 경기민감 업종은 PER 6~12배가 적정 기준이며, 실적 역성장 중 PER만 낮아 보이는 경우(피크아웃 경계)는 보수적으로 평가하세요.
 
 [실행 시점]: {NOW_KST.strftime('%Y-%m-%d %H:%M KST')} / 모드: {mode}
 [거시 참고]: {json.dumps(macro, ensure_ascii=False)}
@@ -1019,7 +1089,7 @@ def build_summary_prompt(mode, macro, selected_sectors, stock_summaries):
 
 {{
   "market_summary": {{
-    "kospi_outlook": "코스피 향후 흐름 요약 (2~3문장)",
+    "kospi_outlook": "코스피 및 코스닥 시장 향후 흐름 요약 (2~3문장)",
     "market_mode": "공격 / 중립 / 방어 중 택1",
     "cycle_diagnosis": "장기 사이클 진단 1~2문장",
     "key_drivers": ["변수 1", "변수 2", "변수 3"]
@@ -1196,13 +1266,15 @@ def send_kakao_notification(output, report_entry):
 
         ms = output.get("analysis", {}).get("market_summary", {})
         kospi = output.get("macro", {}).get("KOSPI", {})
+        kosdaq = output.get("macro", {}).get("KOSDAQ", {})
         kospi_str = f"{kospi.get('price', '-')} ({kospi.get('change_pct', 0):+}%)" if not kospi.get("error") else "-"
+        kosdaq_str = f"{kosdaq.get('price', '-')} ({kosdaq.get('change_pct', 0):+}%)" if isinstance(kosdaq, dict) and not kosdaq.get("error") and kosdaq.get("price") else "-"
         picks_str = ", ".join(report_entry.get("top_picks", [])) or "없음"
 
         msg_text = (
             f"📊 {report_entry['title']}\n"
             f"• 시장 모드: {ms.get('market_mode', '-')}\n"
-            f"• KOSPI: {kospi_str}\n"
+            f"• KOSPI: {kospi_str} / KOSDAQ: {kosdaq_str}\n"
             f"• AI 추천 TOP: {picks_str}\n"
             f"• 분석 종목: {report_entry.get('stock_count', 0)}개 완료"
         )
