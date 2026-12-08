@@ -1,5 +1,20 @@
 [
   {
+    "id": "2026-12-08_1310_post_market",
+    "filename": "2026-12-08_1310_post_market.md",
+    "created_at": "2026-12-08 13:10 KST",
+    "mode": "post_market",
+    "mode_label": "장마감 심층 리포트",
+    "title": "[12/08 13:10] 장마감 심층 리포트",
+    "market_mode": "중립",
+    "top_picks": [
+      "HD현대일렉트릭",
+      "SK하이닉스",
+      "현대로템"
+    ],
+    "stock_count": 50
+  },
+  {
     "id": "2026-12-08_1300_intraday_pm",
     "filename": "2026-12-08_1300_intraday_pm.md",
     "created_at": "2026-12-08 13:00 KST",
