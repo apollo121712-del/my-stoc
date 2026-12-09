@@ -1,5 +1,20 @@
 [
   {
+    "id": "2026-12-09_1000_intraday_am",
+    "filename": "2026-12-09_1000_intraday_am.md",
+    "created_at": "2026-12-09 10:00 KST",
+    "mode": "intraday_am",
+    "mode_label": "장중 오전 점검",
+    "title": "[12/09 10:00] 장중 오전 점검",
+    "market_mode": "중립",
+    "top_picks": [
+      "삼성전자",
+      "LS ELECTRIC",
+      "셀트리온"
+    ],
+    "stock_count": 50
+  },
+  {
     "id": "2026-12-09_0743_pre_market",
     "filename": "2026-12-09_0743_pre_market.md",
     "created_at": "2026-12-09 07:43 KST",
