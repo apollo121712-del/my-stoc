@@ -109,6 +109,36 @@
       "ticker": "013030.KQ",
       "sector": "원전·에너지",
       "active": true
+    },
+    {
+      "name": "에코프로",
+      "ticker": "086520.KQ",
+      "sector": "2차전지",
+      "active": true
+    },
+    {
+      "name": "한미반도체",
+      "ticker": "042700.KS",
+      "sector": "반도체",
+      "active": true
+    },
+    {
+      "name": "알테오젠",
+      "ticker": "196170.KQ",
+      "sector": "바이오",
+      "active": true
+    },
+    {
+      "name": "두산에너빌리티",
+      "ticker": "034020.KS",
+      "sector": "원전·에너지",
+      "active": true
+    },
+    {
+      "name": "주싱엔지니어링",
+      "ticker": "036930.KQ",
+      "sector": "반도체",
+      "active": true
     }
   ],
   "sector_catalog": {
