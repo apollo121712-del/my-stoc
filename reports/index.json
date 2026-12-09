@@ -1,5 +1,20 @@
 [
   {
+    "id": "2026-12-09_1414_intraday_pm",
+    "filename": "2026-12-09_1414_intraday_pm.md",
+    "created_at": "2026-12-09 14:14 KST",
+    "mode": "intraday_pm",
+    "mode_label": "장중 오후 점검",
+    "title": "[12/09 14:14] 장중 오후 점검",
+    "market_mode": "중립",
+    "top_picks": [
+      "삼성중공업",
+      "LS ELECTRIC",
+      "한미반도체"
+    ],
+    "stock_count": 50
+  },
+  {
     "id": "2026-12-09_1300_intraday_pm",
     "filename": "2026-12-09_1300_intraday_pm.md",
     "created_at": "2026-12-09 13:00 KST",
