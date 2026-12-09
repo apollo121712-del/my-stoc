@@ -46,26 +46,99 @@
     .meta { font-size: 0.71rem; color: var(--muted); margin-top: 2px; }
     .header-btns { display: flex; gap: 5px; flex-wrap: wrap; }
 
-    /* ===== 메인 시트 전환 바 (상단 고정) ===== */
+    /* ===== 메인 3시트 전환 바 (상단 고정) ===== */
     .sheet-nav {
       position: sticky; top: 0; z-index: 40;
-      display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
-      background: rgba(13, 17, 23, 0.94);
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px;
+      background: rgba(13, 17, 23, 0.95);
       backdrop-filter: blur(8px);
-      padding: 8px 0 10px;
+      padding: 8px 0 9px;
       margin-bottom: 10px;
       border-bottom: 1px solid var(--border);
     }
     .sheet-tab {
-      padding: 10px 8px; text-align: center; border-radius: 10px;
+      padding: 9px 4px; text-align: center; border-radius: 10px;
       background: var(--card); border: 1px solid var(--border);
-      color: var(--muted); font-size: 0.84rem; font-weight: 700; cursor: pointer;
-      transition: all 0.15s;
+      color: var(--muted); font-size: 0.77rem; font-weight: 700; cursor: pointer;
+      transition: all 0.15s; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
     .sheet-tab.active {
       background: linear-gradient(135deg, #1f6feb, #388bfd);
       color: #ffffff; border-color: #58a6ff;
       box-shadow: 0 2px 10px rgba(88, 166, 255, 0.25);
+    }
+
+    /* ===== 관심종목 요약 시트 전용 스타일 ===== */
+    .kpi-grid-4 {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 8px 0 10px;
+    }
+    .kpi-box {
+      background: var(--card-sub); border: 1px solid var(--border);
+      border-radius: 8px; padding: 7px 5px; text-align: center;
+    }
+    .kpi-label { font-size: 0.67rem; color: var(--muted); }
+    .kpi-val { font-size: 0.88rem; font-weight: 700; margin-top: 2px; }
+
+    .sum-filter-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 6px; margin-bottom: 10px;
+    }
+    .sum-chip-group { display: flex; flex-wrap: wrap; gap: 4px; }
+    .sum-chip {
+      padding: 4px 9px; border-radius: 99px; font-size: 0.72rem; font-weight: 600;
+      background: var(--card); border: 1px solid var(--border); color: var(--muted); cursor: pointer;
+    }
+    .sum-chip.active { background: var(--accent); color: #0d1117; border-color: var(--accent); }
+
+    .wl-sum-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 11px; padding: 11px 12px; margin-bottom: 9px;
+      transition: border-color 0.15s;
+    }
+    .wl-sum-card:hover { border-color: #484f58; }
+    .wl-sum-top {
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;
+    }
+    .sum-stock-link {
+      font-size: 0.96rem; font-weight: 700; color: var(--text);
+      display: inline-flex; align-items: center; gap: 4px; cursor: pointer;
+    }
+    .sum-stock-link:hover { color: var(--accent); text-decoration: underline; }
+    .detail-pill-btn {
+      display: inline-flex; align-items: center; gap: 3px;
+      padding: 4px 9px; border-radius: 99px; font-size: 0.71rem; font-weight: 700;
+      background: rgba(88, 166, 255, 0.15); color: var(--accent);
+      border: 1px solid rgba(88, 166, 255, 0.42); cursor: pointer; flex-shrink: 0;
+    }
+    .detail-pill-btn:hover { background: rgba(88, 166, 255, 0.28); }
+    .wl-sum-mid {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 5px;
+      margin: 6px 0; font-size: 0.72rem;
+    }
+    .score-pill {
+      background: var(--card-sub); border: 1px solid var(--border);
+      padding: 2px 7px; border-radius: 6px; color: #c9d1d9; font-weight: 600;
+    }
+    .wl-sum-targets {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px;
+      background: var(--card-sub); border-radius: 8px; padding: 6px 8px;
+      border: 1px solid var(--border); font-size: 0.72rem; text-align: center;
+    }
+    .wl-sum-note {
+      font-size: 0.78rem; color: #c9d1d9; margin-top: 6px;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .sec-mini-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 6px;
+      padding: 8px 9px; background: var(--card-sub); border: 1px solid var(--border);
+      border-radius: 8px; margin-top: 6px;
+    }
+    .floating-back-btn {
+      position: fixed; right: 14px; bottom: 18px; z-index: 90;
+      background: linear-gradient(135deg, #1f6feb, #388bfd);
+      color: #fff; border: 1px solid #79c0ff;
+      padding: 9px 14px; border-radius: 99px; font-size: 0.76rem; font-weight: 700;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.55); cursor: pointer;
     }
 
     /* 심층분석 시트 상단 빠른 검색 & 바로가기 */
@@ -428,10 +501,11 @@
       <button class="btn-icon" style="padding:4px 8px;font-size:0.72rem;" onclick="loadAll(true)">새로고침</button>
     </div>
 
-    <!-- 메인 시트 전환 탭 -->
+    <!-- 메인 3시트 전환 탭 -->
     <div class="sheet-nav" id="sheetNav">
       <div class="sheet-tab active" id="sheetTabOverview" onclick="setSheet('overview')">🌏 시황 · 추천</div>
-      <div class="sheet-tab" id="sheetTabStocks" onclick="setSheet('stocks')">🔍 종목별 심층분석</div>
+      <div class="sheet-tab" id="sheetTabWatchlist" onclick="setSheet('watchlist')">⭐ 관심종목 요약</div>
+      <div class="sheet-tab" id="sheetTabStocks" onclick="setSheet('stocks')">🔍 심층종목 분석</div>
     </div>
 
     <div id="app">
@@ -590,8 +664,11 @@
   <script>
     let globalData = null;
     let watchlistData = null;
-    let currentSheet = 'overview'; // 'overview' | 'stocks'
+    let currentSheet = 'overview'; // 'overview' | 'watchlist' | 'stocks'
+    let returnSheetAfterDetail = null;
     let currentTab = 'all';
+    let wlFilter = 'all'; // 'all' | 'buy' | 'hold' | 'warn'
+    let wlSort = 'default'; // 'default' | 'chg' | 'score'
     let stockSearchQuery = '';
     let activeSectorView = null;
     let dataSourceLabel = '웹 캐시';
@@ -630,17 +707,54 @@
 
     // ===== 시트 전환 및 종목 바로가기 =====
     function setSheet(sheet, scrollTop = true) {
+      if (sheet !== 'stocks') returnSheetAfterDetail = null;
       currentSheet = sheet;
       render();
       if (scrollTop) window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function jumpToStockDetail(ticker) {
+    function jumpToStockDetail(ticker, fromSheet = null) {
+      returnSheetAfterDetail = fromSheet || currentSheet;
       currentSheet = 'stocks';
       currentTab = 'all';
       stockSearchQuery = '';
       render();
       setTimeout(() => scrollToStockCard(ticker), 60);
+    }
+
+    function setWlFilter(f) { wlFilter = f; render(); }
+    function setWlSort(s) { wlSort = s; render(); }
+
+    async function copyWatchlistSummary() {
+      if (!globalData) return;
+      const a = globalData.analysis || {};
+      const raw = globalData.raw_metrics || {};
+      const allStocks = a.stock_analyses || [];
+      const activeMySet = new Set(
+        ((watchlistData && watchlistData.my_stocks) || [])
+          .filter(x => x.active !== false)
+          .map(x => (x.ticker || '').trim().toUpperCase())
+      );
+      const myList = allStocks.filter(s => {
+        const tk = (s.ticker || '').trim().toUpperCase();
+        if (activeMySet.size > 0) return activeMySet.has(tk);
+        const rm = raw[s.ticker];
+        if (rm && typeof rm.is_my_stock === 'boolean') return rm.is_my_stock;
+        return s.is_my_stock === true;
+      });
+      if (!myList.length) { showToast('복사할 관심종목이 없습니다.', true); return; }
+      const lines = [`[⭐ 내 관심종목 요약 (${globalData.updated_at || '-'})]`];
+      myList.forEach((s, i) => {
+        const m = raw[s.ticker] || {};
+        const ta = s.track_a_masters || {};
+        const tb = s.track_b_pure_ai || {};
+        const tg = s.targets || {};
+        const chg = m.change_pct != null ? `${m.change_pct > 0 ? '+' : ''}${m.change_pct}%` : '-';
+        lines.push(`${i + 1}. ${s.name}(${s.ticker}) | ${fmtNum(m.price)}원(${chg}) | ${s.consensus} · ${s.cycle_stage || '-'} | 거장 ${ta.score ?? '-'}점 / AI ${tb.score ?? '-'}점 | 1차목표 ${fmtNum(tg.target_1_conservative)}원 / 손절 ${fmtNum(tg.stop_loss_review)}원`);
+      });
+      const txt = lines.join('\n');
+      try { await navigator.clipboard.writeText(txt); showToast('관심종목 요약이 복사되었습니다!'); }
+      catch { prompt('아래 요약을 복사하세요:', txt); }
     }
 
     function scrollToStockCard(ticker) {
@@ -1590,15 +1704,8 @@ jobs:
       const sectorList = a.sector_analyses || [];
       const allStocks = a.stock_analyses || [];
 
-      document.getElementById('sheetTabOverview').className = 'sheet-tab ' + (currentSheet === 'overview' ? 'active' : '');
-      document.getElementById('sheetTabStocks').className = 'sheet-tab ' + (currentSheet === 'stocks' ? 'active' : '');
-      document.getElementById('sheetTabStocks').textContent = `🔍 종목별 심층분석 (${allStocks.length})`;
-
-      const activeMySet = new Set(
-        ((watchlistData && watchlistData.my_stocks) || [])
-          .filter(x => x.active !== false)
-          .map(x => (x.ticker || '').trim().toUpperCase())
-      );
+      const activeMyArr = ((watchlistData && watchlistData.my_stocks) || []).filter(x => x.active !== false);
+      const activeMySet = new Set(activeMyArr.map(x => (x.ticker || '').trim().toUpperCase()));
 
       const isMyStockItem = (s) => {
         const tk = (s.ticker || '').trim().toUpperCase();
@@ -1607,6 +1714,13 @@ jobs:
         if (rm && typeof rm.is_my_stock === 'boolean') return rm.is_my_stock;
         return s.is_my_stock === true;
       };
+
+      const myCountTotal = allStocks.filter(isMyStockItem).length;
+      document.getElementById('sheetTabOverview').className = 'sheet-tab ' + (currentSheet === 'overview' ? 'active' : '');
+      document.getElementById('sheetTabWatchlist').className = 'sheet-tab ' + (currentSheet === 'watchlist' ? 'active' : '');
+      document.getElementById('sheetTabWatchlist').textContent = `⭐ 관심요약 (${myCountTotal || activeMyArr.length})`;
+      document.getElementById('sheetTabStocks').className = 'sheet-tab ' + (currentSheet === 'stocks' ? 'active' : '');
+      document.getElementById('sheetTabStocks').textContent = `🔍 심층분석 (${allStocks.length})`;
 
       const schedShort = schedSlots.map(slotKey).join('·');
       document.getElementById('metaInfo').textContent =
@@ -1651,7 +1765,7 @@ jobs:
                   <div class="target-box" style="background:var(--card);"><div class="target-label">1차 목표가</div><div class="target-price">${fmtNum(r.target_1)}원</div>${pctDiff(r.target_1, curr)}</div>
                   <div class="target-box" style="background:var(--card);"><div class="target-label">2차 / 손절</div><div class="target-price">${fmtNum(r.target_2)}</div><div class="target-pct down">손절 ${fmtNum(r.stop_loss)}</div></div>
                 </div>
-                <button class="btn-detail-jump" onclick="jumpToStockDetail('${r.ticker}')">🔍 ${r.name} 심층분석 시트로 바로보기 →</button>
+                <button class="btn-detail-jump" onclick="jumpToStockDetail('${r.ticker}', 'overview')">🔍 ${r.name} 심층분석 시트로 바로보기 →</button>
               </div>`;
           }).join('');
 
@@ -1688,7 +1802,7 @@ jobs:
                 <div class="target-box"><div class="target-label">1차 목표가</div><div class="target-price">${fmtNum(p.target_1)}원</div>${pctDiff(p.target_1, curr)}</div>
                 <div class="target-box"><div class="target-label">2차 / 손절</div><div class="target-price">${fmtNum(p.target_2)}</div><div class="target-pct down">손절 ${fmtNum(p.stop_loss)}</div></div>
               </div>
-              <button class="btn-detail-jump" onclick="jumpToStockDetail('${p.ticker}')">🔍 ${p.name} 심층분석 시트로 바로보기 →</button>
+              <button class="btn-detail-jump" onclick="jumpToStockDetail('${p.ticker}', 'overview')">🔍 ${p.name} 심층분석 시트로 바로보기 →</button>
             </div>`;
         }).join('');
 
@@ -1706,19 +1820,260 @@ jobs:
           ${sectorSectionHtml}
           <div class="section-title">🏆 전체 통합 추천 TOP</div>
           ${picksHtml || '<div class="card empty-state">추천 종목 없음</div>'}
-          <button class="btn-copy" style="margin-top:6px;" onclick="setSheet('stocks')">🔍 종목별 심층분석 시트로 이동 (총 ${allStocks.length}개) →</button>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:6px;"><button class="btn-copy" style="margin-top:0;" onclick="setSheet('watchlist')">⭐ 관심종목 요약 (${myCountTotal}) →</button><button class="btn-copy" style="margin-top:0;" onclick="setSheet('stocks')">🔍 심층종목 분석 (${allStocks.length}) →</button></div>
         `;
         return;
       }
 
-      // ===== 시트 2: 종목별 심층분석 =====
+      // ===== 시트 2: ⭐ 관심종목 요약 (상세링크 포함) =====
+      if (currentSheet === 'watchlist') {
+        const analyzedMap = new Map(allStocks.map(s => [(s.ticker || '').trim().toUpperCase(), s]));
+        let wlStocks = allStocks.filter(isMyStockItem);
+
+        // 아직 분석 전인 신규 관심종목도 빠짐없이 표시
+        const missingActive = activeMyArr.filter(x => !analyzedMap.has((x.ticker || '').trim().toUpperCase()));
+
+        let upCnt = 0, downCnt = 0, buyCnt = 0, warnCnt = 0;
+        wlStocks.forEach(s => {
+          const m = raw[s.ticker] || {};
+          const chg = m.change_pct || 0;
+          if (chg > 0) upCnt++; else if (chg < 0) downCnt++;
+          const taSc = (s.track_a_masters || {}).score ?? 0;
+          const tbSc = (s.track_b_pure_ai || {}).score ?? 0;
+          const avgSc = (taSc + tbSc) / 2;
+          const cStr = String(s.consensus || '');
+          const stStr = String(s.cycle_stage || '');
+          if (cStr.includes('추천') || cStr.includes('관심') || avgSc >= 70) buyCnt++;
+          if (cStr.includes('주의') || cStr.includes('함정') || stStr.includes('⑥') || avgSc < 55) warnCnt++;
+        });
+
+        let filteredWl = wlStocks.filter(s => {
+          const taSc = (s.track_a_masters || {}).score ?? 0;
+          const tbSc = (s.track_b_pure_ai || {}).score ?? 0;
+          const avgSc = (taSc + tbSc) / 2;
+          const cStr = String(s.consensus || '');
+          const stStr = String(s.cycle_stage || '');
+          if (wlFilter === 'buy') return cStr.includes('추천') || cStr.includes('관심') || avgSc >= 70;
+          if (wlFilter === 'warn') return cStr.includes('주의') || cStr.includes('함정') || stStr.includes('⑥') || avgSc < 55;
+          if (wlFilter === 'hold') return !cStr.includes('추천') && !cStr.includes('관심') && !cStr.includes('주의') && !cStr.includes('함정') && !stStr.includes('⑥') && avgSc >= 55 && avgSc < 70;
+          return true;
+        });
+
+        if (wlSort === 'chg') {
+          filteredWl = [...filteredWl].sort((a, b) => ((raw[b.ticker] || {}).change_pct ?? -999) - ((raw[a.ticker] || {}).change_pct ?? -999));
+        } else if (wlSort === 'score') {
+          filteredWl = [...filteredWl].sort((a, b) => {
+            const sa = ((a.track_a_masters || {}).score ?? 0) + ((a.track_b_pure_ai || {}).score ?? 0);
+            const sb = ((b.track_a_masters || {}).score ?? 0) + ((b.track_b_pure_ai || {}).score ?? 0);
+            return sb - sa;
+          });
+        }
+
+        const wlCardsHtml = filteredWl.map(s => {
+          const m = raw[s.ticker] || {};
+          const curr = m.price || 0;
+          const chg = m.change_pct;
+          const chgCls = (chg || 0) >= 0 ? 'up' : 'down';
+          const chgSign = (chg || 0) > 0 ? '+' : '';
+          const isLive = m.market_status === 'OPEN' || m.is_live_refreshed;
+          const ta = s.track_a_masters || {};
+          const tb = s.track_b_pure_ai || {};
+          const tg = s.targets || {};
+          const cycleStage = s.cycle_stage || m.cycle_stage_auto || '-';
+          const t1Diff = (tg.target_1_conservative && curr) ? (((tg.target_1_conservative - curr) / curr) * 100).toFixed(1) : null;
+          const t2Diff = (tg.target_2_optimistic && curr) ? (((tg.target_2_optimistic - curr) / curr) * 100).toFixed(1) : null;
+          const slDiff = (tg.stop_loss_review && curr) ? (((tg.stop_loss_review - curr) / curr) * 100).toFixed(1) : null;
+          const oneLine = s.outlook || ta.comment || '-';
+
+          return `
+            <div class="wl-sum-card">
+              <div class="wl-sum-top">
+                <div style="min-width:0;">
+                  <a href="javascript:void(0)" class="sum-stock-link" onclick="jumpToStockDetail('${s.ticker}', 'watchlist')">
+                    ${s.name} <span class="stock-ticker">${s.ticker}</span>
+                  </a>
+                  <div class="wl-sum-mid">
+                    <span class="badge ${badgeClass(s.consensus)}">${s.consensus || '-'}</span>
+                    <span class="badge ${badgeClass(cycleStage)}">${cycleStage}</span>
+                    ${s.sector ? `<span class="badge b-neutral">${s.sector}</span>` : ''}
+                  </div>
+                </div>
+                <div style="text-align:right; flex-shrink:0;">
+                  <div style="font-size:0.98rem; font-weight:700;">
+                    ${isLive ? '<span class="badge b-live" style="margin-right:3px;vertical-align:middle;">실시간</span>' : ''}${fmtNum(curr)}원
+                  </div>
+                  <div class="macro-chg ${chgCls}">${chg != null ? `${chgSign}${chg}%` : '-'}</div>
+                </div>
+              </div>
+
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:6px; flex-wrap:wrap;">
+                <div style="display:flex; gap:5px; flex-wrap:wrap;">
+                  <span class="score-pill">🏛 거장(A) <strong>${ta.score ?? '-'}점</strong></span>
+                  <span class="score-pill">🧠 AI(B) <strong>${tb.score ?? '-'}점</strong></span>
+                </div>
+                <button class="detail-pill-btn" onclick="jumpToStockDetail('${s.ticker}', 'watchlist')">🔍 심층상세 →</button>
+              </div>
+
+              <div class="wl-sum-targets">
+                <div>
+                  <div style="color:var(--muted); font-size:0.65rem;">1차 목표</div>
+                  <div><strong>${fmtNum(tg.target_1_conservative)}</strong> ${t1Diff !== null ? `<span class="${Number(t1Diff)>=0?'up':'down'}">(${Number(t1Diff)>0?'+':''}${t1Diff}%)</span>` : ''}</div>
+                </div>
+                <div>
+                  <div style="color:var(--muted); font-size:0.65rem;">2차 목표</div>
+                  <div><strong>${fmtNum(tg.target_2_optimistic)}</strong> ${t2Diff !== null ? `<span class="${Number(t2Diff)>=0?'up':'down'}">(${Number(t2Diff)>0?'+':''}${t2Diff}%)</span>` : ''}</div>
+                </div>
+                <div>
+                  <div style="color:var(--muted); font-size:0.65rem;">손절 기준</div>
+                  <div class="down"><strong>${fmtNum(tg.stop_loss_review)}</strong> ${slDiff !== null ? `(${slDiff}%)` : ''}</div>
+                </div>
+              </div>
+
+              <div class="wl-sum-note">${oneLine}</div>
+            </div>`;
+        }).join('');
+
+        const pendingHtml = missingActive.map(x => `
+          <div class="wl-sum-card" style="opacity:0.78;">
+            <div class="wl-sum-top">
+              <div>
+                <strong>${x.name}</strong> <span class="stock-ticker">${x.ticker}</span>
+                <span class="badge b-neutral" style="margin-left:4px;">${x.sector || '기타'}</span>
+              </div>
+              <span class="badge b-hold">⏳ 분석 대기 중</span>
+            </div>
+            <div style="font-size:0.74rem; color:var(--muted); margin-top:4px;">상단 <strong>⚡ 분석</strong> 버튼을 실행하면 심층 분석과 상세 링크가 생성됩니다.</div>
+          </div>`).join('');
+
+        // 섹터별 대표 3종목 요약 (상세링크 포함)
+        const secCatalog = (watchlistData && watchlistData.sector_catalog) || {};
+        const selSecs = (d.selected_sectors && d.selected_sectors.length) ? d.selected_sectors : Object.keys(secCatalog);
+        const secSummaryCardsHtml = selSecs.map(secName => {
+          const catTickers = new Set(((secCatalog[secName] || []).slice(0, 3)).map(x => (x.ticker || '').trim().toUpperCase()));
+          let secItems = allStocks.filter(s => s.sector === secName);
+          if (catTickers.size > 0) {
+            const prioritized = secItems.filter(s => catTickers.has((s.ticker || '').trim().toUpperCase()));
+            const others = secItems.filter(s => !catTickers.has((s.ticker || '').trim().toUpperCase()));
+            secItems = [...prioritized, ...others].slice(0, 3);
+          } else {
+            secItems = secItems.slice(0, 3);
+          }
+          if (!secItems.length) return '';
+          const rows = secItems.map(s => {
+            const m = raw[s.ticker] || {};
+            const chg = m.change_pct;
+            const chgCls = (chg || 0) >= 0 ? 'up' : 'down';
+            const chgSign = (chg || 0) > 0 ? '+' : '';
+            const taSc = (s.track_a_masters || {}).score ?? '-';
+            const tbSc = (s.track_b_pure_ai || {}).score ?? '-';
+            return `
+              <div class="sec-mini-row">
+                <div style="min-width:0; flex:1;">
+                  <a href="javascript:void(0)" class="sum-stock-link" style="font-size:0.86rem;" onclick="jumpToStockDetail('${s.ticker}', 'watchlist')">
+                    ${s.name}
+                  </a>
+                  <div style="font-size:0.7rem; color:var(--muted); margin-top:2px;">
+                    ${fmtNum(m.price)}원 (<span class="${chgCls}">${chg != null ? `${chgSign}${chg}%` : '-'}</span>) · 거장 ${taSc} / AI ${tbSc}
+                  </div>
+                </div>
+                <div style="display:flex; align-items:center; gap:5px; flex-shrink:0;">
+                  <span class="badge ${badgeClass(s.consensus)}">${s.consensus || '-'}</span>
+                  <button class="detail-pill-btn" onclick="jumpToStockDetail('${s.ticker}', 'watchlist')">상세 →</button>
+                </div>
+              </div>`;
+          }).join('');
+          return `
+            <div class="card" style="padding:11px 12px; margin-bottom:9px;">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <strong style="font-size:0.88rem;">🏭 ${secName} <span style="color:var(--muted); font-weight:500; font-size:0.74rem;">(심층 대표 ${secItems.length}개)</span></strong>
+                <span style="font-size:0.72rem; color:var(--accent); cursor:pointer;" onclick="activeSectorView='${secName}'; currentTab='sector'; setSheet('stocks')">섹터 심층보기 ▸</span>
+              </div>
+              ${rows}
+            </div>`;
+        }).join('');
+
+        document.getElementById('app').innerHTML = `
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
+              <strong style="font-size:0.96rem;">⭐ 내 관심종목 포트폴리오 요약</strong>
+              <div style="display:flex; gap:5px;">
+                <button class="btn-icon" style="padding:4px 8px; font-size:0.71rem;" onclick="copyWatchlistSummary()">📋 요약복사</button>
+                <button class="btn-green" style="padding:4px 8px; font-size:0.71rem;" onclick="openWatchlistModal()">⚙️ 편집</button>
+              </div>
+            </div>
+            <div class="kpi-grid-4">
+              <div class="kpi-box">
+                <div class="kpi-label">관심종목</div>
+                <div class="kpi-val">${wlStocks.length + missingActive.length}개</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-label">상승 / 하락</div>
+                <div class="kpi-val"><span class="up">▲${upCnt}</span> / <span class="down">▼${downCnt}</span></div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-label">매수 우위</div>
+                <div class="kpi-val up">${buyCnt}개</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-label">주의·경계</div>
+                <div class="kpi-val" style="color:var(--purple);">${warnCnt}개</div>
+              </div>
+            </div>
+            <div class="sum-filter-bar" style="margin-bottom:0;">
+              <div class="sum-chip-group">
+                <span class="sum-chip ${wlFilter==='all'?'active':''}" onclick="setWlFilter('all')">전체 (${wlStocks.length})</span>
+                <span class="sum-chip ${wlFilter==='buy'?'active':''}" onclick="setWlFilter('buy')">🔥 매수우위 (${buyCnt})</span>
+                <span class="sum-chip ${wlFilter==='hold'?'active':''}" onclick="setWlFilter('hold')">⏸ 관망</span>
+                <span class="sum-chip ${wlFilter==='warn'?'active':''}" onclick="setWlFilter('warn')">⚠️ 주의 (${warnCnt})</span>
+              </div>
+              <div class="sum-chip-group">
+                <span class="sum-chip ${wlSort==='default'?'active':''}" onclick="setWlSort('default')">기본순</span>
+                <span class="sum-chip ${wlSort==='chg'?'active':''}" onclick="setWlSort('chg')">등락률순</span>
+                <span class="sum-chip ${wlSort==='score'?'active':''}" onclick="setWlSort('score')">AI점수순</span>
+              </div>
+            </div>
+          </div>
+
+          ${wlCardsHtml || '<div class="card empty-state">해당 조건의 관심종목이 없습니다.</div>'}
+          ${pendingHtml}
+
+          <div class="section-title" style="margin-top:18px;">
+            <span>🏭 섹터별 심층 대표 3종목 요약 (상세링크)</span>
+            <span style="font-size:0.73rem; color:var(--accent); cursor:pointer;" onclick="currentTab='sector'; setSheet('stocks')">전체 섹터 심층 ▸</span>
+          </div>
+          ${secSummaryCardsHtml || '<div class="card empty-state">선택된 섹터 종목이 없습니다.</div>'}
+        `;
+        return;
+      }
+
+      // ===== 시트 3: 🔍 심층종목 분석 (섹터별 3개 지원) =====
       const myCount = allStocks.filter(isMyStockItem).length;
-      const secCount = allStocks.filter(x => x.sector === activeSectorView).length;
+      const secCatalogAll = (watchlistData && watchlistData.sector_catalog) || {};
+      const availableSectors = Array.from(new Set([
+        ...((d.selected_sectors || [])),
+        ...allStocks.map(x => x.sector).filter(Boolean)
+      ]));
+      if (availableSectors.length > 0 && !availableSectors.includes(activeSectorView)) {
+        activeSectorView = availableSectors[0];
+      }
+
+      const getSectorTop3Stocks = (secName) => {
+        const catTickers = new Set(((secCatalogAll[secName] || []).slice(0, 3)).map(x => (x.ticker || '').trim().toUpperCase()));
+        const matched = allStocks.filter(x => x.sector === secName);
+        if (catTickers.size > 0) {
+          const pri = matched.filter(s => catTickers.has((s.ticker || '').trim().toUpperCase()));
+          const rest = matched.filter(s => !catTickers.has((s.ticker || '').trim().toUpperCase()));
+          return [...pri, ...rest].slice(0, 3);
+        }
+        return matched.slice(0, 3);
+      };
+
+      const curSecStocks = activeSectorView ? getSectorTop3Stocks(activeSectorView) : [];
       const q = stockSearchQuery.trim().toLowerCase();
 
-      const list = allStocks.filter(s => {
+      const basePool = currentTab === 'sector' ? curSecStocks : allStocks;
+      const list = basePool.filter(s => {
         if (currentTab === 'my' && !isMyStockItem(s)) return false;
-        if (currentTab === 'sector' && s.sector !== activeSectorView) return false;
         if (q) {
           const hay = `${s.name || ''} ${s.ticker || ''} ${s.sector || ''}`.toLowerCase();
           if (!hay.includes(q)) return false;
@@ -1933,18 +2288,35 @@ jobs:
           </div>`;
       }).join('');
 
+      const sectorPickerHtml = (currentTab === 'sector' && availableSectors.length > 0) ? `
+        <div class="quick-jump-strip" style="margin-bottom:8px;">
+          ${availableSectors.map(sec => `
+            <div class="jump-chip ${sec === activeSectorView ? 'active' : ''}"
+                 style="${sec === activeSectorView ? 'background:var(--accent);color:#0d1117;border-color:var(--accent);font-weight:700;' : ''}"
+                 onclick="selectSectorView('${sec}')">
+              🏭 ${sec} (3)
+            </div>`).join('')}
+        </div>` : '';
+
+      const floatingBackHtml = returnSheetAfterDetail ? `
+        <button class="floating-back-btn" onclick="setSheet('${returnSheetAfterDetail}')">
+          ← ${returnSheetAfterDetail === 'watchlist' ? '관심종목 요약으로' : '시황·추천으로'}
+        </button>` : '';
+
       document.getElementById('app').innerHTML = `
         <div class="tabs">
           <div class="tab ${currentTab==='all'?'active':''}" onclick="setTab('all')">전체 (${allStocks.length})</div>
           <div class="tab ${currentTab==='my'?'active':''}" onclick="setTab('my')">내 관심종목 (${myCount})</div>
-          <div class="tab ${currentTab==='sector'?'active':''}" onclick="setTab('sector')">${activeSectorView || '섹터'} (${secCount})</div>
+          <div class="tab ${currentTab==='sector'?'active':''}" onclick="setTab('sector')">섹터별 3개 (${curSecStocks.length})</div>
         </div>
+        ${sectorPickerHtml}
         <div class="stock-search-row">
           <input id="stockSearchInput" class="stock-search-input" placeholder="🔎 종목명·티커·섹터 빠른 검색..." value="${stockSearchQuery.replace(/"/g, '&quot;')}" oninput="onStockSearchInput(this.value)" />
           ${stockSearchQuery ? `<button class="btn-icon" onclick="clearStockSearch()">✕</button>` : ''}
         </div>
         ${quickJumpHtml}
         ${stocksHtml || '<div class="card empty-state">표시할 종목이 없습니다.</div>'}
+        ${floatingBackHtml}
       `;
     }
 

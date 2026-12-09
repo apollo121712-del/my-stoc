@@ -39,6 +39,7 @@ NAVER_HEADERS = {
 }
 
 BATCH_SIZE = 5
+SECTOR_MAX_STOCKS = 3
 
 MODE_LABELS = {
     "pre_market": "장전 브리핑",
@@ -1079,7 +1080,7 @@ def build_batch_stock_prompt(mode, macro, batch_compact):
 def build_summary_prompt(mode, macro, selected_sectors, stock_summaries):
     return f"""
 당신은 한국 주식 포트폴리오 수석 애널리스트입니다.
-1단계 분석 결과({len(stock_summaries)}개)를 종합하여 거시 브리핑, 선택 섹터별 분석·추천, 전체 통합 TOP 4 종목을 선정하세요.
+1단계 분석 결과({len(stock_summaries)}개)를 종합하여 거시 브리핑, 선택 섹터별 분석·추천(섹터별 최대 3종목), 전체 통합 TOP 4 종목을 선정하세요.
 단, cycle_stage가 '⑥ 사양·구조적 쇠퇴기'이거나 is_structural_decline이 true인 종목은 추천 종목(recommended_stocks, top_picks)에서 절대 제외하세요.
 문자열 안에 쌍따옴표(") 금지, 작은따옴표(')만 사용하세요.
 
@@ -1313,7 +1314,8 @@ def main():
         target_map[ticker] = {"name": s["name"], "ticker": ticker, "sector": s.get("sector", "기타"), "is_my_stock": True}
 
     for sec in selected_sectors:
-        for s in sector_catalog.get(sec, []):
+        sec_stocks = (sector_catalog.get(sec, []) or [])[:SECTOR_MAX_STOCKS]
+        for s in sec_stocks:
             tk = s["ticker"].strip().upper()
             if tk in target_map:
                 if not target_map[tk].get("sector") or target_map[tk]["sector"] == "기타":
@@ -1487,7 +1489,7 @@ def main():
             "sector_analyses": [
                 {
                     **sec,
-                    "recommended_stocks": [r for r in (sec.get("recommended_stocks") or []) if r.get("ticker") not in declining_tickers]
+                    "recommended_stocks": [r for r in (sec.get("recommended_stocks") or []) if r.get("ticker") not in declining_tickers][:SECTOR_MAX_STOCKS]
                 }
                 for sec in (summary_res.get("sector_analyses") or [])
             ],
