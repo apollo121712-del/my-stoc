@@ -234,8 +234,35 @@ def _extract_zone_bounds(zone_str):
         return nums[0], nums[0]
     return None, None
 
+def determine_target_mode(sa, rm=None):
+    """종목의 투자 의견/점수에 따라 가격 가이드 모드('buy' | 'hold' | 'caution') 결정"""
+    if not isinstance(sa, dict):
+        return "hold"
+    cons = str(sa.get("consensus") or "")
+    stage = str(sa.get("cycle_stage") or "")
+    if sa.get("is_structural_decline") or ("⑥" in stage) or ("사양" in stage) or ("쇠퇴" in stage) or ("함정" in cons) or ("주의" in cons):
+        return "caution"
+
+    ta = sa.get("track_a_masters") or {}
+    tb = sa.get("track_b_pure_ai") or {}
+    sc_a = parse_num(ta.get("score"))
+    sc_b = parse_num(tb.get("score"))
+    v_a = str(ta.get("verdict") or "")
+    v_b = str(tb.get("verdict") or "")
+
+    is_buy_cons = ("강력" in cons) or ("선제" in cons) or ("추천" in cons) or ("관심" in cons)
+    has_caution = (v_a == "주의") or (v_b == "주의") or (sc_a is not None and sc_a < 55) or (sc_b is not None and sc_b < 55)
+    if has_caution and not is_buy_cons:
+        return "caution"
+
+    scores = [x for x in (sc_a, sc_b) if x is not None]
+    avg_sc = (sum(scores) / len(scores)) if scores else 60.0
+    if is_buy_cons or avg_sc >= 70.0:
+        return "buy"
+    return "hold"
+
 def sanitize_stock_targets(sa, rm):
-    """목표가/손절가 오류(현재가보다 낮은 1차 목표가, 현재가보다 높은 손절가, 자릿수 오류 등) 자동 교정"""
+    """투자의견('buy'|'hold'|'caution')에 맞춰 목표가/반등매도가/하방지지선을 일관되게 산출·교정"""
     if not isinstance(sa, dict) or not isinstance(rm, dict):
         return
     curr = parse_num(rm.get("price"))
@@ -247,6 +274,7 @@ def sanitize_stock_targets(sa, rm):
         tg = {}
         sa["targets"] = tg
 
+    tmode = determine_target_mode(sa, rm)
     t1 = parse_num(tg.get("target_1_conservative"))
     t2 = parse_num(tg.get("target_2_optimistic"))
     sl = parse_num(tg.get("stop_loss_review"))
@@ -266,39 +294,94 @@ def sanitize_stock_targets(sa, rm):
 
     vp = rm.get("volume_profile") or {}
     _, res_hi = _extract_zone_bounds(vp.get("resistance_zone"))
-    sup_lo, _ = _extract_zone_bounds(vp.get("support_zone"))
+    sup_lo, sup_hi = _extract_zone_bounds(vp.get("support_zone"))
     high_10y = parse_num(rm.get("high_10y"))
 
-    # 1차 목표(보수): 반드시 현재가 대비 +5% ~ +38% 구간
-    if t1 is None or t1 < curr * 1.05 or t1 > curr * 1.38:
-        if res_hi and curr * 1.06 <= res_hi <= curr * 1.30:
-            t1 = res_hi
-        elif high_10y and curr * 1.08 <= high_10y <= curr * 1.35:
-            t1 = high_10y
-        else:
-            t1 = curr * 1.14
-    t1 = round_krx_tick(t1)
-    if t1 <= curr:
-        t1 = round_krx_tick(curr * 1.08)
+    if tmode == "caution":
+        # 주의·경계 종목: 상승 목표가 대신 [반등 매도가(비중축소) / 1차 하방 지지선 / 2차 하방 위험선] 산출
+        if t1 is None or t1 < curr * 1.015 or t1 > curr * 1.08:
+            t1 = curr * 1.04
+        t1 = round_krx_tick(t1)
+        if t1 <= curr:
+            t1 = round_krx_tick(curr * 1.03)
 
-    # 2차 목표(낙관): 반드시 1차 목표보다 최소 +6% 이상 높고 현재가 대비 +14% ~ +75% 구간
-    min_t2 = max(t1 * 1.06, curr * 1.14)
-    if t2 is None or t2 < min_t2 or t2 > curr * 1.75:
-        t2 = max(t1 * 1.12, curr * 1.26)
-    t2 = round_krx_tick(t2)
-    if t2 <= t1:
-        t2 = round_krx_tick(t1 * 1.10)
+        if t2 is None or t2 >= curr * 0.96 or t2 < curr * 0.84:
+            if sup_hi and curr * 0.87 <= sup_hi <= curr * 0.95:
+                t2 = sup_hi
+            else:
+                t2 = curr * 0.91
+        t2 = round_krx_tick(t2)
+        if t2 >= curr:
+            t2 = round_krx_tick(curr * 0.91)
 
-    # 손절 기준: 반드시 현재가 대비 -4% ~ -18% 구간 (현재가보다 낮아야 함)
-    if sl is None or sl >= curr * 0.965 or sl < curr * 0.80:
-        if sup_lo and curr * 0.84 <= sup_lo <= curr * 0.95:
-            sl = sup_lo
-        else:
-            sl = curr * 0.91
-    sl = round_krx_tick(sl)
-    if sl >= curr:
-        sl = round_krx_tick(curr * 0.92)
+        if sl is None or sl >= t2 * 0.96 or sl < curr * 0.72:
+            if sup_lo and curr * 0.76 <= sup_lo < t2 * 0.95:
+                sl = sup_lo
+            else:
+                sl = min(t2 * 0.91, curr * 0.83)
+        sl = round_krx_tick(sl)
+        if sl >= t2:
+            sl = round_krx_tick(t2 * 0.92)
 
+    elif tmode == "hold":
+        # 관망 종목: [단기 반등 상단 / 눌림목 재진입가 / 이탈 주의(손절)] 산출
+        if t1 is None or t1 < curr * 1.03 or t1 > curr * 1.15:
+            if res_hi and curr * 1.04 <= res_hi <= curr * 1.14:
+                t1 = res_hi
+            else:
+                t1 = curr * 1.08
+        t1 = round_krx_tick(t1)
+        if t1 <= curr:
+            t1 = round_krx_tick(curr * 1.05)
+
+        if t2 is None or t2 >= curr * 0.985 or t2 < curr * 0.88:
+            if sup_hi and curr * 0.90 <= sup_hi <= curr * 0.97:
+                t2 = sup_hi
+            else:
+                t2 = curr * 0.94
+        t2 = round_krx_tick(t2)
+        if t2 >= curr:
+            t2 = round_krx_tick(curr * 0.94)
+
+        if sl is None or sl >= t2 * 0.97 or sl < curr * 0.80:
+            if sup_lo and curr * 0.82 <= sup_lo < t2 * 0.96:
+                sl = sup_lo
+            else:
+                sl = min(t2 * 0.94, curr * 0.88)
+        sl = round_krx_tick(sl)
+        if sl >= t2:
+            sl = round_krx_tick(t2 * 0.94)
+
+    else:
+        # 매수 우위 종목: [1차 목표(보수) / 2차 목표(낙관) / 재검토(손절)]
+        if t1 is None or t1 < curr * 1.05 or t1 > curr * 1.38:
+            if res_hi and curr * 1.06 <= res_hi <= curr * 1.30:
+                t1 = res_hi
+            elif high_10y and curr * 1.08 <= high_10y <= curr * 1.35:
+                t1 = high_10y
+            else:
+                t1 = curr * 1.14
+        t1 = round_krx_tick(t1)
+        if t1 <= curr:
+            t1 = round_krx_tick(curr * 1.08)
+
+        min_t2 = max(t1 * 1.06, curr * 1.14)
+        if t2 is None or t2 < min_t2 or t2 > curr * 1.75:
+            t2 = max(t1 * 1.12, curr * 1.26)
+        t2 = round_krx_tick(t2)
+        if t2 <= t1:
+            t2 = round_krx_tick(t1 * 1.10)
+
+        if sl is None or sl >= curr * 0.965 or sl < curr * 0.80:
+            if sup_lo and curr * 0.84 <= sup_lo <= curr * 0.95:
+                sl = sup_lo
+            else:
+                sl = curr * 0.91
+        sl = round_krx_tick(sl)
+        if sl >= curr:
+            sl = round_krx_tick(curr * 0.92)
+
+    tg["target_mode"] = tmode
     tg["target_1_conservative"] = t1
     tg["target_2_optimistic"] = t2
     tg["stop_loss_review"] = sl
@@ -1355,17 +1438,20 @@ def build_batch_stock_prompt(mode, macro, batch_compact):
    - 70~79점: '매수'
    - 55~69점: '관망'
    - 0~54점: '주의'
-7. [⑤단계 이후 분기 심사: ① 침체·바닥기 vs ⑥ 사양·구조적 쇠퇴기]
-   - 주가가 장기 하락(⑤단계) 후 10년 하단에 도달했더라도 무조건 ①단계로 분류하지 마세요.
-   - 철강·석유화학·건설·해운 등 경기민감(시클리컬) 업종처럼 업황 사이클상 일시적으로 실적이 악화된 경우는 '① 침체·바닥기'로 분류합니다.
-   - 반면 기술 대체·시장 소멸·수요의 비되돌림 축소와 다년간 매출·수익성 역성장(decline_risk_score 참고)이 겹친 산업/기업은 반드시 '⑥ 사양·구조적 쇠퇴기' 및 is_structural_decline: true로 판정하고, Track A/B 점수를 모두 54점 이하('주의'), consensus를 '가치 함정 경계'로 제한하세요.
+7. [⑤단계 이후 분기 심사: ① 침체·바닥기 vs ⑥ 사양·구조적 쇠퇴기 (오판 엄금)]
+   - 주가가 고점 대비 크게 하락(MDD -50% 이상)했더라도, 아래 경우엔 절대 '⑥ 사양·구조적 쇠퇴기'로 분류하지 마세요:
+     (a) 우주항공·위성통신·방산·반도체·로봇·바이오·원전·AI 등 구조적 성장 산업에 속한 기업
+     (b) decline_risk_score가 55점 미만이거나, 최근·예상 매출(rev_yoy_pct > 0) 또는 영업이익(op_yoy_pct > 0)이 흑자 전환·턴어라운드 중인 기업 -> 이 경우 반드시 '① 침체·바닥기' 또는 '② 회복·초기 상승기'로 분류하고 cycle_comment·track_a_masters 의견과 모순되지 않게 작성하세요.
+   - '⑥ 사양·구조적 쇠퇴기'(is_structural_decline: true)는 기술 대체·시장 소멸로 인한 비되돌림 축소와 decline_risk_score 55점 이상의 다년간 매출·이익 역성장이 동시에 확인될 때만 제한적으로 적용하세요.
 8. [업종별 적정 PER & PEG 기준 평가 (Track A 필수)]
    - 절대 PER 숫자 하나만으로 고평가·저평가를 단정하지 말고, 각 종목 데이터에 제공된 업종 적정 밴드(sector_per_band), 판정(per_status), 이익성장률 대비 PER(peg)을 기준으로 평가하세요.
    - 바이오·로봇·AI 등 고성장·고해자 업종은 PER 30~55배가 정상 범위이며, PER이 40배대라도 매출·영업이익 YoY가 15~20% 이상 성장 중이면 '업종 적정' 또는 '성장 정당화'로 긍정 반영하세요.
    - 반대로 철강·석유화학·건설·자동차 등 경기민감 업종은 PER 6~12배가 적정 기준이며, 실적 역성장 중 PER만 낮아 보이는 경우(피크아웃 경계)는 보수적으로 평가하세요.
-9. [목표가·손절가 산출 필수 검증 규칙]
-   - 반드시 각 종목 데이터에 전달된 현재가(price)와 저항 매물대(resistance_zone), 지지 매물대(support_zone)를 기준으로 계산하세요. 과거 기억 속 옛날 주가를 절대 사용하지 마세요.
-   - 반드시 stop_loss_review < price < target_1_conservative < target_2_optimistic 부등호를 지키고, target_1_conservative는 현재가 대비 +8%~+25%, target_2_optimistic는 +18%~+45%, stop_loss_review는 -5%~-14% 범위의 한국거래소 호가 단위로 제시하세요.
+9. [투자의견별 목표가·리스크 기준선 산출 규칙 (모순 금지)]
+   - 반드시 각 종목 데이터에 전달된 현재가(price)와 저항·지지 매물대를 기준으로 계산하세요.
+   - (a) 매수 우위('강력 추천'/'선제적 관심'): stop_loss_review(-5%~-14%) < price < target_1_conservative(+8%~+25%) < target_2_optimistic(+18%~+45%)
+   - (b) 관망('관망'): stop_loss_review(-8%~-14%, 이탈손절) < target_2_optimistic(-3%~-9%, 눌림목 재진입가) < price < target_1_conservative(+4%~+12%, 단기 반등상단)
+   - (c) 주의·경계('가치 함정 경계' 또는 Track A/B '주의'): 상승 목표가를 제시하지 말고, stop_loss_review(-14%~-24%, 2차 하방위험선) < target_2_optimistic(-6%~-13%, 1차 하방지지선) < price < target_1_conservative(+2%~+7%, 기술적 반등 비중축소가) 순서로 제시하세요.
 
 [실행 시점]: {NOW_KST.strftime('%Y-%m-%d %H:%M KST')} / 모드: {mode}
 [거시 참고]: {json.dumps(macro, ensure_ascii=False)}
@@ -1815,6 +1901,7 @@ def main():
     dedup_analyses.sort(key=lambda x: order_map.get(x.get("ticker", ""), 9999))
     all_stock_analyses = dedup_analyses
 
+    STRUCTURAL_GROWTH_SECTORS = {"항공우주", "방산", "반도체", "로봇", "바이오", "원전·에너지", "인터넷·AI", "2차전지"}
     raw_by_tk = {m["ticker"]: m for m in all_metrics}
     declining_tickers = set()
     for sa in all_stock_analyses:
@@ -1823,9 +1910,30 @@ def main():
         if tk in raw_by_tk:
             sa["is_my_stock"] = bool(rm.get("is_my_stock", False))
         stage_txt = str(sa.get("cycle_stage", ""))
-        is_decl = bool(sa.get("is_structural_decline")) or ("⑥" in stage_txt) or ("사양" in stage_txt) or ("쇠퇴" in stage_txt)
-        if (rm.get("decline_risk_score") or 0) >= 75 and (rm.get("pos_10y_pct") or 50) <= 35:
+        llm_claimed_decl = bool(sa.get("is_structural_decline")) or ("⑥" in stage_txt) or ("사양" in stage_txt) or ("쇠퇴" in stage_txt)
+
+        decl_score = rm.get("decline_risk_score") or 0
+        rev_yoy = rm.get("rev_yoy_pct")
+        op_yoy = rm.get("op_yoy_pct")
+        sec_name = str(sa.get("sector") or rm.get("sector") or "")
+        is_turnaround = (rev_yoy is not None and rev_yoy >= 8.0) or (op_yoy is not None and op_yoy >= 15.0)
+        min_req_score = 75 if sec_name in STRUCTURAL_GROWTH_SECTORS else 55
+
+        # 정량 근거(decline_risk_score)가 뒷받침되고 실적 턴어라운드가 아닐 때만 ⑥ 사양·쇠퇴 확정
+        is_decl = False
+        if decl_score >= 75 and (rm.get("pos_10y_pct") or 50) <= 35 and not is_turnaround:
             is_decl = True
+        elif llm_claimed_decl and decl_score >= min_req_score and not is_turnaround:
+            is_decl = True
+
+        # AI가 성장/턴어라운드 종목을 잘못 ⑥단계로 분류한 경우 자동 복원
+        if llm_claimed_decl and not is_decl:
+            fallback_stage = rm.get("cycle_stage_auto") or "② 회복·초기 상승기"
+            if "⑥" in fallback_stage:
+                fallback_stage = "② 회복·초기 상승기"
+            sa["cycle_stage"] = fallback_stage
+            if sa.get("consensus") == "가치 함정 경계":
+                sa["consensus"] = "선제적 관심"
         ta = sa.get("track_a_masters")
         tb = sa.get("track_b_pure_ai")
         if is_decl:
