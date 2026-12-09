@@ -49,35 +49,113 @@ MODE_LABELS = {
 }
 
 DEFAULT_NEW_SECTORS = {
+    "반도체": [
+        {"name": "삼성전자", "ticker": "005930.KS"},
+        {"name": "SK하이닉스", "ticker": "000660.KS"},
+        {"name": "한미반도체", "ticker": "042700.KS"},
+        {"name": "리노공업", "ticker": "058470.KQ"},
+        {"name": "HPSP", "ticker": "403870.KQ"},
+        {"name": "DB하이텍", "ticker": "000990.KS"}
+    ],
+    "조선": [
+        {"name": "HD현대중공업", "ticker": "329180.KS"},
+        {"name": "삼성중공업", "ticker": "010140.KS"},
+        {"name": "한화오션", "ticker": "042660.KS"},
+        {"name": "한화엔진", "ticker": "082740.KS"},
+        {"name": "HD한국조선해양", "ticker": "009540.KS"},
+        {"name": "HD현대미포", "ticker": "010620.KS"}
+    ],
+    "로봇": [
+        {"name": "레인보우로보틱스", "ticker": "277810.KQ"},
+        {"name": "두산로보틱스", "ticker": "454910.KS"},
+        {"name": "에스피지", "ticker": "058610.KQ"},
+        {"name": "로보티즈", "ticker": "108490.KQ"},
+        {"name": "뉴로메카", "ticker": "348340.KQ"},
+        {"name": "유일로보틱스", "ticker": "388720.KQ"}
+    ],
+    "2차전지": [
+        {"name": "LG에너지솔루션", "ticker": "373220.KS"},
+        {"name": "POSCO퓨처엠", "ticker": "003670.KS"},
+        {"name": "에코프로비엠", "ticker": "247540.KQ"},
+        {"name": "삼성SDI", "ticker": "006400.KS"},
+        {"name": "에코프로", "ticker": "086520.KQ"},
+        {"name": "엘앤에프", "ticker": "066970.KS"}
+    ],
+    "자동차": [
+        {"name": "현대차", "ticker": "005380.KS"},
+        {"name": "기아", "ticker": "000270.KS"},
+        {"name": "현대모비스", "ticker": "012330.KS"},
+        {"name": "현대위아", "ticker": "011210.KS"},
+        {"name": "한온시스템", "ticker": "018880.KS"}
+    ],
+    "방산": [
+        {"name": "한화에어로스페이스", "ticker": "012450.KS"},
+        {"name": "LIG넥스원", "ticker": "079550.KS"},
+        {"name": "현대로템", "ticker": "064350.KS"},
+        {"name": "한국항공우주", "ticker": "047810.KS"},
+        {"name": "한화시스템", "ticker": "272210.KS"}
+    ],
+    "원전·에너지": [
+        {"name": "두산에너빌리티", "ticker": "034020.KS"},
+        {"name": "HD현대일렉트릭", "ticker": "267260.KS"},
+        {"name": "효성중공업", "ticker": "298040.KS"},
+        {"name": "LS ELECTRIC", "ticker": "010120.KS"},
+        {"name": "한전기술", "ticker": "052690.KS"}
+    ],
+    "바이오": [
+        {"name": "삼성바이오로직스", "ticker": "207940.KS"},
+        {"name": "셀트리온", "ticker": "068270.KS"},
+        {"name": "알테오젠", "ticker": "196170.KQ"},
+        {"name": "유한양행", "ticker": "000100.KS"},
+        {"name": "리가켐바이오", "ticker": "141080.KQ"}
+    ],
+    "인터넷·AI": [
+        {"name": "NAVER", "ticker": "035420.KS"},
+        {"name": "카카오", "ticker": "035720.KS"},
+        {"name": "삼성SDS", "ticker": "018260.KS"},
+        {"name": "더존비즈온", "ticker": "012510.KS"},
+        {"name": "크래프톤", "ticker": "259960.KS"}
+    ],
     "항공우주": [
         {"name": "한국항공우주", "ticker": "047810.KS"},
         {"name": "한화에어로스페이스", "ticker": "012450.KS"},
-        {"name": "인텔리안테크", "ticker": "189300.KQ"}
+        {"name": "인텔리안테크", "ticker": "189300.KQ"},
+        {"name": "쎄트렉아이", "ticker": "099320.KQ"},
+        {"name": "AP위성", "ticker": "211270.KQ"}
     ],
     "건설": [
         {"name": "현대건설", "ticker": "000720.KS"},
         {"name": "GS건설", "ticker": "006360.KS"},
-        {"name": "아이에스동서", "ticker": "010780.KS"}
+        {"name": "아이에스동서", "ticker": "010780.KS"},
+        {"name": "DL이앤씨", "ticker": "375500.KS"},
+        {"name": "대우건설", "ticker": "047040.KS"}
     ],
     "철강": [
         {"name": "POSCO홀딩스", "ticker": "005490.KS"},
         {"name": "현대제철", "ticker": "004020.KS"},
-        {"name": "세아베스틸지주", "ticker": "001430.KS"}
+        {"name": "세아베스틸지주", "ticker": "001430.KS"},
+        {"name": "동국제강", "ticker": "460860.KS"},
+        {"name": "고려아연", "ticker": "010130.KS"}
     ],
     "석유화학": [
         {"name": "LG화학", "ticker": "051910.KS"},
         {"name": "롯데케미칼", "ticker": "011170.KS"},
-        {"name": "금호석유", "ticker": "011780.KS"}
+        {"name": "금호석유", "ticker": "011780.KS"},
+        {"name": "한화솔루션", "ticker": "009830.KS"},
+        {"name": "대한유화", "ticker": "006650.KS"}
     ],
     "통신": [
         {"name": "SK텔레콤", "ticker": "017670.KS"},
         {"name": "KT", "ticker": "030200.KS"},
-        {"name": "LG유플러스", "ticker": "032640.KS"}
+        {"name": "LG유플러스", "ticker": "032640.KS"},
+        {"name": "KTcs", "ticker": "058850.KS"}
     ],
     "금융": [
         {"name": "KB금융", "ticker": "105560.KS"},
         {"name": "신한지주", "ticker": "055550.KS"},
-        {"name": "메리츠금융지주", "ticker": "138040.KS"}
+        {"name": "메리츠금융지주", "ticker": "138040.KS"},
+        {"name": "하나금융지주", "ticker": "086790.KS"},
+        {"name": "우리금융지주", "ticker": "316140.KS"}
     ]
 }
 
@@ -123,6 +201,242 @@ def normalize_verdict(score):
     if sc >= 55:
         return "관망"
     return "주의"
+
+def round_krx_tick(price):
+    """한국거래소(KRX) 호가 단위에 맞춰 목표가/손절가 반올림"""
+    if price is None or price <= 0:
+        return 0
+    p = float(price)
+    if p < 2000:
+        tick = 1
+    elif p < 5000:
+        tick = 5
+    elif p < 20000:
+        tick = 10
+    elif p < 50000:
+        tick = 50
+    elif p < 200000:
+        tick = 100
+    elif p < 500000:
+        tick = 500
+    else:
+        tick = 1000
+    return int(round(p / tick) * tick)
+
+def _extract_zone_bounds(zone_str):
+    if not zone_str or not isinstance(zone_str, str):
+        return None, None
+    nums = [parse_num(x) for x in re.findall(r"[\d,]+", zone_str)]
+    nums = [n for n in nums if n and n >= 100]
+    if len(nums) >= 2:
+        return min(nums[0], nums[1]), max(nums[0], nums[1])
+    if len(nums) == 1:
+        return nums[0], nums[0]
+    return None, None
+
+def sanitize_stock_targets(sa, rm):
+    """목표가/손절가 오류(현재가보다 낮은 1차 목표가, 현재가보다 높은 손절가, 자릿수 오류 등) 자동 교정"""
+    if not isinstance(sa, dict) or not isinstance(rm, dict):
+        return
+    curr = parse_num(rm.get("price"))
+    if not curr or curr <= 0:
+        return
+
+    tg = sa.get("targets")
+    if not isinstance(tg, dict):
+        tg = {}
+        sa["targets"] = tg
+
+    t1 = parse_num(tg.get("target_1_conservative"))
+    t2 = parse_num(tg.get("target_2_optimistic"))
+    sl = parse_num(tg.get("stop_loss_review"))
+
+    def _fix_scale(val):
+        if val is None or val <= 0:
+            return None
+        if val > curr * 5.0 and curr * 0.75 <= (val / 10.0) <= curr * 2.0:
+            return val / 10.0
+        if val < curr * 0.25 and curr * 0.75 <= (val * 10.0) <= curr * 2.0:
+            return val * 10.0
+        return val
+
+    t1 = _fix_scale(t1)
+    t2 = _fix_scale(t2)
+    sl = _fix_scale(sl)
+
+    vp = rm.get("volume_profile") or {}
+    _, res_hi = _extract_zone_bounds(vp.get("resistance_zone"))
+    sup_lo, _ = _extract_zone_bounds(vp.get("support_zone"))
+    high_10y = parse_num(rm.get("high_10y"))
+
+    # 1차 목표(보수): 반드시 현재가 대비 +5% ~ +38% 구간
+    if t1 is None or t1 < curr * 1.05 or t1 > curr * 1.38:
+        if res_hi and curr * 1.06 <= res_hi <= curr * 1.30:
+            t1 = res_hi
+        elif high_10y and curr * 1.08 <= high_10y <= curr * 1.35:
+            t1 = high_10y
+        else:
+            t1 = curr * 1.14
+    t1 = round_krx_tick(t1)
+    if t1 <= curr:
+        t1 = round_krx_tick(curr * 1.08)
+
+    # 2차 목표(낙관): 반드시 1차 목표보다 최소 +6% 이상 높고 현재가 대비 +14% ~ +75% 구간
+    min_t2 = max(t1 * 1.06, curr * 1.14)
+    if t2 is None or t2 < min_t2 or t2 > curr * 1.75:
+        t2 = max(t1 * 1.12, curr * 1.26)
+    t2 = round_krx_tick(t2)
+    if t2 <= t1:
+        t2 = round_krx_tick(t1 * 1.10)
+
+    # 손절 기준: 반드시 현재가 대비 -4% ~ -18% 구간 (현재가보다 낮아야 함)
+    if sl is None or sl >= curr * 0.965 or sl < curr * 0.80:
+        if sup_lo and curr * 0.84 <= sup_lo <= curr * 0.95:
+            sl = sup_lo
+        else:
+            sl = curr * 0.91
+    sl = round_krx_tick(sl)
+    if sl >= curr:
+        sl = round_krx_tick(curr * 0.92)
+
+    tg["target_1_conservative"] = t1
+    tg["target_2_optimistic"] = t2
+    tg["stop_loss_review"] = sl
+
+def calc_earnings_supply_score(m):
+    """데이터 새로고침 시 모든 섹터 상위 3개 자동 선정을 위한 정량 실적 점수 + 수급 점수 계산"""
+    # 1. 실적 점수 (0~100, 기본 50)
+    e_pts = 50.0
+    op_yoy = m.get("op_yoy_pct")
+    rev_yoy = m.get("rev_yoy_pct")
+    roe = m.get("roe_pct")
+    opm = m.get("op_margin_pct")
+    per_st = str(m.get("per_status") or "")
+    decl_sc = m.get("decline_risk_score") or 0
+
+    if op_yoy is not None:
+        if op_yoy >= 50:
+            e_pts += 22
+        elif op_yoy >= 25:
+            e_pts += 16
+        elif op_yoy >= 10:
+            e_pts += 11
+        elif op_yoy >= 0:
+            e_pts += 5
+        elif op_yoy <= -30:
+            e_pts -= 18
+        else:
+            e_pts -= 8
+    elif rev_yoy is not None:
+        if rev_yoy >= 20:
+            e_pts += 14
+        elif rev_yoy >= 5:
+            e_pts += 7
+        elif rev_yoy < -10:
+            e_pts -= 10
+
+    if rev_yoy is not None:
+        if rev_yoy >= 25:
+            e_pts += 12
+        elif rev_yoy >= 10:
+            e_pts += 8
+        elif rev_yoy >= 3:
+            e_pts += 4
+        elif rev_yoy <= -15:
+            e_pts -= 10
+        elif rev_yoy < 0:
+            e_pts -= 4
+
+    if roe is not None:
+        if roe >= 18:
+            e_pts += 10
+        elif roe >= 12:
+            e_pts += 7
+        elif roe >= 7:
+            e_pts += 4
+        elif roe < 0:
+            e_pts -= 10
+
+    if opm is not None:
+        if opm >= 20:
+            e_pts += 6
+        elif opm >= 10:
+            e_pts += 4
+        elif opm >= 5:
+            e_pts += 2
+        elif opm < 0:
+            e_pts -= 6
+
+    if "저평가" in per_st or "정당화" in per_st:
+        e_pts += 6
+    elif "적정" in per_st:
+        e_pts += 3
+    elif "피크아웃" in per_st:
+        e_pts -= 8
+
+    if decl_sc >= 65:
+        e_pts -= 30
+    elif decl_sc >= 45:
+        e_pts -= 12
+
+    earnings_score = int(round(max(0, min(100, e_pts))))
+
+    # 2. 수급 점수 (0~100, 기본 50)
+    s_pts = 50.0
+    sup = m.get("supply") or {}
+    f20 = sup.get("foreign_20d_eok")
+    i20 = sup.get("inst_20d_eok")
+    f5 = sup.get("foreign_5d_eok")
+    i5 = sup.get("inst_5d_eok")
+    f_strk = sup.get("foreign_streak") or 0
+    i_strk = sup.get("inst_streak") or 0
+    trend = str(m.get("trend") or "")
+    vol_ratio = m.get("vol_ratio") or 1.0
+    chg_pct = m.get("change_pct") or 0.0
+
+    if f20 is not None and i20 is not None:
+        if f20 > 0 and i20 > 0:
+            s_pts += 20
+            if (f20 + i20) >= 500:
+                s_pts += 5
+        elif f20 < 0 and i20 < 0:
+            s_pts -= 16
+        elif (f20 + i20) > 0:
+            s_pts += 10
+        else:
+            s_pts += 2
+
+    if f5 is not None and i5 is not None:
+        if f5 > 0 and i5 > 0:
+            s_pts += 10
+        elif (f5 + i5) > 0:
+            s_pts += 5
+        elif f5 < 0 and i5 < 0:
+            s_pts -= 8
+
+    if f_strk >= 3:
+        s_pts += 6
+    elif f_strk <= -3:
+        s_pts -= 6
+
+    if i_strk >= 3:
+        s_pts += 6
+    elif i_strk <= -3:
+        s_pts -= 6
+
+    if "장기 정배열" in trend:
+        s_pts += 8
+    elif "바닥권 단기 반등" in trend or "장기 상승 중 단기 조정" in trend:
+        s_pts += 3
+    elif "장기 역배열" in trend:
+        s_pts -= 8
+
+    if vol_ratio >= 1.5 and chg_pct > 0:
+        s_pts += 4
+
+    supply_score = int(round(max(0, min(100, s_pts))))
+    es_total_score = round((earnings_score + supply_score) / 2.0, 1)
+    return earnings_score, supply_score, es_total_score
 
 SECTOR_PER_BANDS = {
     "바이오": (30.0, 55.0),
@@ -910,6 +1224,10 @@ def collect_stock_metrics(item):
             "news": get_news_with_links(item["name"], limit=3)
         }
         metrics["pre_signals"] = pre_detect_signals(metrics)
+        e_sc, s_sc, es_tot = calc_earnings_supply_score(metrics)
+        metrics["earnings_score"] = e_sc
+        metrics["supply_score"] = s_sc
+        metrics["es_total_score"] = es_tot
         return metrics
     except Exception:
         return None
@@ -1045,6 +1363,9 @@ def build_batch_stock_prompt(mode, macro, batch_compact):
    - 절대 PER 숫자 하나만으로 고평가·저평가를 단정하지 말고, 각 종목 데이터에 제공된 업종 적정 밴드(sector_per_band), 판정(per_status), 이익성장률 대비 PER(peg)을 기준으로 평가하세요.
    - 바이오·로봇·AI 등 고성장·고해자 업종은 PER 30~55배가 정상 범위이며, PER이 40배대라도 매출·영업이익 YoY가 15~20% 이상 성장 중이면 '업종 적정' 또는 '성장 정당화'로 긍정 반영하세요.
    - 반대로 철강·석유화학·건설·자동차 등 경기민감 업종은 PER 6~12배가 적정 기준이며, 실적 역성장 중 PER만 낮아 보이는 경우(피크아웃 경계)는 보수적으로 평가하세요.
+9. [목표가·손절가 산출 필수 검증 규칙]
+   - 반드시 각 종목 데이터에 전달된 현재가(price)와 저항 매물대(resistance_zone), 지지 매물대(support_zone)를 기준으로 계산하세요. 과거 기억 속 옛날 주가를 절대 사용하지 마세요.
+   - 반드시 stop_loss_review < price < target_1_conservative < target_2_optimistic 부등호를 지키고, target_1_conservative는 현재가 대비 +8%~+25%, target_2_optimistic는 +18%~+45%, stop_loss_review는 -5%~-14% 범위의 한국거래소 호가 단위로 제시하세요.
 
 [실행 시점]: {NOW_KST.strftime('%Y-%m-%d %H:%M KST')} / 모드: {mode}
 [거시 참고]: {json.dumps(macro, ensure_ascii=False)}
@@ -1302,38 +1623,103 @@ def main():
         wl = json.load(f)
 
     selected_sectors = wl.get("selected_sectors", [])
-    sector_catalog = wl.get("sector_catalog", {})
-    for sec_name, default_list in DEFAULT_NEW_SECTORS.items():
-        if sec_name not in sector_catalog:
-            sector_catalog[sec_name] = default_list
+    raw_catalog = wl.get("sector_catalog", {})
+    sector_catalog = {}
+
+    # 기존 watchlist.json 섹터 + 기본 15개 섹터 후보군 통합
+    all_sector_names = list(dict.fromkeys(list(raw_catalog.keys()) + list(DEFAULT_NEW_SECTORS.keys())))
+    for sec_name in all_sector_names:
+        merged_list = []
+        seen_tks = set()
+        for item in (raw_catalog.get(sec_name, []) or []) + (DEFAULT_NEW_SECTORS.get(sec_name, []) or []):
+            tk = str(item.get("ticker", "")).strip().upper()
+            if tk and tk not in seen_tks:
+                seen_tks.add(tk)
+                merged_list.append({"name": item["name"], "ticker": tk})
+        sector_catalog[sec_name] = merged_list
 
     my_stocks_raw = [s for s in wl.get("my_stocks", []) if s.get("active", True)]
-    target_map = {}
+    my_stock_map = {}
     for s in my_stocks_raw:
         ticker = s["ticker"].strip().upper()
-        target_map[ticker] = {"name": s["name"], "ticker": ticker, "sector": s.get("sector", "기타"), "is_my_stock": True}
+        my_stock_map[ticker] = {"name": s["name"], "ticker": ticker, "sector": s.get("sector", "기타"), "is_my_stock": True}
 
-    for sec in selected_sectors:
-        sec_stocks = (sector_catalog.get(sec, []) or [])[:SECTOR_MAX_STOCKS]
-        for s in sec_stocks:
+    # 모든 섹터 후보군 + 내 관심종목 정량 수집 대상 구성
+    all_candidate_map = dict(my_stock_map)
+    for sec_name, cand_list in sector_catalog.items():
+        for s in cand_list:
             tk = s["ticker"].strip().upper()
-            if tk in target_map:
-                if not target_map[tk].get("sector") or target_map[tk]["sector"] == "기타":
-                    target_map[tk]["sector"] = sec
+            if tk in all_candidate_map:
+                if not all_candidate_map[tk].get("sector") or all_candidate_map[tk]["sector"] == "기타":
+                    all_candidate_map[tk]["sector"] = sec_name
             else:
-                target_map[tk] = {"name": s["name"], "ticker": tk, "sector": sec, "is_my_stock": False}
+                all_candidate_map[tk] = {"name": s["name"], "ticker": tk, "sector": sec_name, "is_my_stock": False}
 
-    target_list = list(target_map.values())
     macro = get_macro_data()
 
     metrics_by_tk = {}
-    with ThreadPoolExecutor(max_workers=5) as ex:
-        fut_map = {ex.submit(collect_stock_metrics, s): s["ticker"] for s in target_list}
+    with ThreadPoolExecutor(max_workers=8) as ex:
+        fut_map = {ex.submit(collect_stock_metrics, s): s["ticker"] for s in all_candidate_map.values()}
         for fut in as_completed(fut_map):
             res_m = fut.result()
             if res_m:
                 metrics_by_tk[res_m["ticker"]] = res_m
 
+    # 모든 섹터에 대해 실적·수급 점수로 상위 3개 자동 선정 및 교체
+    sector_top3_map = {}
+    updated_sector_catalog = {}
+    for sec_name, cand_list in sector_catalog.items():
+        scored_cands = []
+        unscored_cands = []
+        for s in cand_list:
+            tk = s["ticker"].strip().upper()
+            m = metrics_by_tk.get(tk)
+            if m:
+                is_decl = (m.get("decline_risk_score") or 0) >= 65 or ("⑥" in str(m.get("cycle_stage_auto", "")))
+                sort_key = (
+                    0 if is_decl else 1,
+                    m.get("es_total_score", 50.0),
+                    m.get("earnings_score", 50),
+                    m.get("supply_score", 50)
+                )
+                scored_cands.append((sort_key, {"name": m["name"], "ticker": tk}, m))
+            else:
+                unscored_cands.append(s)
+
+        scored_cands.sort(key=lambda x: x[0], reverse=True)
+        top3_items = []
+        for rank_idx, (_, item_obj, m) in enumerate(scored_cands[:SECTOR_MAX_STOCKS], 1):
+            top3_items.append({
+                "rank": rank_idx,
+                "name": item_obj["name"],
+                "ticker": item_obj["ticker"],
+                "earnings_score": m.get("earnings_score", 50),
+                "supply_score": m.get("supply_score", 50),
+                "es_total_score": m.get("es_total_score", 50.0)
+            })
+        sector_top3_map[sec_name] = top3_items
+        updated_sector_catalog[sec_name] = [x[1] for x in scored_cands] + unscored_cands
+
+    # watchlist.json의 sector_catalog도 최신 상위 3개 순으로 갱신 저장
+    try:
+        wl["sector_catalog"] = updated_sector_catalog
+        with open("watchlist.json", "w", encoding="utf-8") as f:
+            json.dump(wl, f, ensure_ascii=False, indent=2)
+    except Exception:
+        pass
+
+    # AI 심층 분석 대상 = 내 활성 관심종목 + 모든 섹터의 실적·수급 상위 3개
+    ai_target_map = dict(my_stock_map)
+    for sec_name, top3_list in sector_top3_map.items():
+        for item_obj in top3_list:
+            tk = item_obj["ticker"]
+            if tk in ai_target_map:
+                if not ai_target_map[tk].get("sector") or ai_target_map[tk]["sector"] == "기타":
+                    ai_target_map[tk]["sector"] = sec_name
+            else:
+                ai_target_map[tk] = {"name": item_obj["name"], "ticker": tk, "sector": sec_name, "is_my_stock": False}
+
+    target_list = list(ai_target_map.values())
     all_metrics = [metrics_by_tk[s["ticker"]] for s in target_list if s["ticker"] in metrics_by_tk]
 
     all_stock_analyses = []
@@ -1461,6 +1847,7 @@ def main():
                 ta["verdict"] = normalize_verdict(ta["score"])
             if isinstance(tb, dict) and tb.get("score") is not None:
                 tb["verdict"] = normalize_verdict(tb["score"])
+        sanitize_stock_targets(sa, rm)
 
     summaries_for_step2 = []
     for sa in all_stock_analyses:
@@ -1479,21 +1866,52 @@ def main():
     time.sleep(1.5)
     summary_res, used_model = call_gemini(build_summary_prompt(mode, macro, selected_sectors, summaries_for_step2), candidates)
 
+    sa_by_tk = {sa.get("ticker", ""): sa for sa in all_stock_analyses}
+
+    def _sync_pick_targets(item_obj):
+        tk = str(item_obj.get("ticker", "")).strip().upper()
+        item_obj["ticker"] = tk
+        rm = raw_by_tk.get(tk)
+        sa = sa_by_tk.get(tk)
+        if rm and rm.get("price"):
+            item_obj["current_price"] = rm["price"]
+        if sa and isinstance(sa.get("targets"), dict):
+            tg = sa["targets"]
+            if tg.get("target_1_conservative"):
+                item_obj["target_1"] = tg["target_1_conservative"]
+            if tg.get("target_2_optimistic"):
+                item_obj["target_2"] = tg["target_2_optimistic"]
+            if tg.get("stop_loss_review"):
+                item_obj["stop_loss"] = tg["stop_loss_review"]
+        return item_obj
+
+    clean_sector_analyses = []
+    for sec in (summary_res.get("sector_analyses") or []):
+        recs = [
+            _sync_pick_targets(dict(r))
+            for r in (sec.get("recommended_stocks") or [])
+            if str(r.get("ticker", "")).strip().upper() not in declining_tickers
+        ][:SECTOR_MAX_STOCKS]
+        clean_sector_analyses.append({**sec, "recommended_stocks": recs})
+
+    clean_top_picks = [
+        _sync_pick_targets(dict(p))
+        for p in (summary_res.get("top_picks") or [])
+        if str(p.get("ticker", "")).strip().upper() not in declining_tickers
+    ]
+
     output = {
         "updated_at": NOW_KST.strftime("%Y-%m-%d %H:%M KST"),
         "mode": mode, "mode_label": MODE_LABELS.get(mode, mode),
-        "model_used": used_model, "selected_sectors": selected_sectors,
+        "model_used": used_model,
+        "selected_sectors": selected_sectors,
+        "all_sectors": all_sector_names,
+        "sector_top3": sector_top3_map,
         "macro": macro, "raw_metrics": raw_by_tk,
         "analysis": {
             "market_summary": summary_res.get("market_summary", {}),
-            "sector_analyses": [
-                {
-                    **sec,
-                    "recommended_stocks": [r for r in (sec.get("recommended_stocks") or []) if r.get("ticker") not in declining_tickers][:SECTOR_MAX_STOCKS]
-                }
-                for sec in (summary_res.get("sector_analyses") or [])
-            ],
-            "top_picks": [p for p in (summary_res.get("top_picks") or []) if p.get("ticker") not in declining_tickers],
+            "sector_analyses": clean_sector_analyses,
+            "top_picks": clean_top_picks,
             "stock_analyses": all_stock_analyses
         }
     }

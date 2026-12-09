@@ -46,10 +46,10 @@
     .meta { font-size: 0.71rem; color: var(--muted); margin-top: 2px; }
     .header-btns { display: flex; gap: 5px; flex-wrap: wrap; }
 
-    /* ===== 메인 3시트 전환 바 (상단 고정) ===== */
+    /* ===== 메인 4시트 전환 바 (상단 고정) ===== */
     .sheet-nav {
       position: sticky; top: 0; z-index: 40;
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;
       background: rgba(13, 17, 23, 0.95);
       backdrop-filter: blur(8px);
       padding: 8px 0 9px;
@@ -57,9 +57,9 @@
       border-bottom: 1px solid var(--border);
     }
     .sheet-tab {
-      padding: 9px 4px; text-align: center; border-radius: 10px;
+      padding: 9px 2px; text-align: center; border-radius: 10px;
       background: var(--card); border: 1px solid var(--border);
-      color: var(--muted); font-size: 0.77rem; font-weight: 700; cursor: pointer;
+      color: var(--muted); font-size: 0.72rem; font-weight: 700; cursor: pointer;
       transition: all 0.15s; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
     .sheet-tab.active {
@@ -129,9 +129,21 @@
       display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
     }
     .sec-mini-row {
-      display: flex; justify-content: space-between; align-items: center; gap: 6px;
-      padding: 8px 9px; background: var(--card-sub); border: 1px solid var(--border);
-      border-radius: 8px; margin-top: 6px;
+      display: flex; flex-direction: column; gap: 6px;
+      padding: 9px 10px; background: var(--card-sub); border: 1px solid var(--border);
+      border-radius: 9px; margin-top: 7px;
+    }
+    .rank-badge {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 2px 7px; border-radius: 6px; font-size: 0.68rem; font-weight: 800;
+      background: rgba(210, 153, 34, 0.22); color: #f2cc60; border: 1px solid rgba(210,153,34,0.45);
+    }
+    .rank-badge.r2 { background: rgba(139, 148, 158, 0.22); color: #e6edf3; border-color: rgba(139,148,158,0.45); }
+    .rank-badge.r3 { background: rgba(210, 118, 60, 0.22); color: #ffa657; border-color: rgba(210,118,60,0.45); }
+    .es-pill {
+      display: inline-flex; align-items: center; gap: 3px;
+      padding: 2px 6px; border-radius: 5px; font-size: 0.68rem; font-weight: 600;
+      background: #141922; border: 1px solid #2b3340; color: #c9d1d9;
     }
     .floating-back-btn {
       position: fixed; right: 14px; bottom: 18px; z-index: 90;
@@ -501,11 +513,12 @@
       <button class="btn-icon" style="padding:4px 8px;font-size:0.72rem;" onclick="loadAll(true)">새로고침</button>
     </div>
 
-    <!-- 메인 3시트 전환 탭 -->
+    <!-- 메인 4시트 전환 탭 -->
     <div class="sheet-nav" id="sheetNav">
-      <div class="sheet-tab active" id="sheetTabOverview" onclick="setSheet('overview')">🌏 시황 · 추천</div>
-      <div class="sheet-tab" id="sheetTabWatchlist" onclick="setSheet('watchlist')">⭐ 관심종목 요약</div>
-      <div class="sheet-tab" id="sheetTabStocks" onclick="setSheet('stocks')">🔍 심층종목 분석</div>
+      <div class="sheet-tab active" id="sheetTabOverview" onclick="setSheet('overview')">🌏 시황·추천</div>
+      <div class="sheet-tab" id="sheetTabWatchlist" onclick="setSheet('watchlist')">⭐ 관심요약</div>
+      <div class="sheet-tab" id="sheetTabSectors" onclick="setSheet('sectors')">🏭 섹터요약</div>
+      <div class="sheet-tab" id="sheetTabStocks" onclick="setSheet('stocks')">🔍 심층분석</div>
     </div>
 
     <div id="app">
@@ -664,11 +677,12 @@
   <script>
     let globalData = null;
     let watchlistData = null;
-    let currentSheet = 'overview'; // 'overview' | 'watchlist' | 'stocks'
+    let currentSheet = 'overview'; // 'overview' | 'watchlist' | 'sectors' | 'stocks'
     let returnSheetAfterDetail = null;
     let currentTab = 'all';
     let wlFilter = 'all'; // 'all' | 'buy' | 'hold' | 'warn'
-    let wlSort = 'default'; // 'default' | 'chg' | 'score'
+    let wlSort = 'default'; // 'default' | 'chg' | 'score' | 'es'
+    let secFilter = 'all'; // 'all' | 'selected' | 'bull'
     let stockSearchQuery = '';
     let activeSectorView = null;
     let dataSourceLabel = '웹 캐시';
@@ -724,6 +738,48 @@
 
     function setWlFilter(f) { wlFilter = f; render(); }
     function setWlSort(s) { wlSort = s; render(); }
+    function setSecFilter(f) { secFilter = f; render(); }
+
+    function scrollToSectorCard(secName) {
+      const safeId = 'sec-card-' + String(secName || '').replace(/[^a-zA-Z0-9가-힣_-]/g, '_');
+      const el = document.getElementById(safeId);
+      if (!el) return;
+      const y = el.getBoundingClientRect().top + window.scrollY - 68;
+      window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+      el.classList.add('highlight-flash');
+      setTimeout(() => el.classList.remove('highlight-flash'), 1600);
+    }
+
+    function roundKrxTickJs(p) {
+      if (!p || p <= 0) return 0;
+      let tick = 1000;
+      if (p < 2000) tick = 1;
+      else if (p < 5000) tick = 5;
+      else if (p < 20000) tick = 10;
+      else if (p < 50000) tick = 50;
+      else if (p < 200000) tick = 100;
+      else if (p < 500000) tick = 500;
+      return Math.round(p / tick) * tick;
+    }
+
+    function getSafeTargets(s, m) {
+      const curr = (m && m.price) ? Number(m.price) : 0;
+      const tg = (s && s.targets) || {};
+      let t1 = Number(tg.target_1_conservative || 0);
+      let t2 = Number(tg.target_2_optimistic || 0);
+      let sl = Number(tg.stop_loss_review || 0);
+      if (!curr || curr <= 0) return { t1, t2, sl };
+      if (!t1 || t1 < curr * 1.04 || t1 > curr * 1.45) {
+        t1 = roundKrxTickJs(curr * 1.14);
+      }
+      if (!t2 || t2 <= t1 || t2 > curr * 1.85) {
+        t2 = roundKrxTickJs(Math.max(t1 * 1.12, curr * 1.26));
+      }
+      if (!sl || sl >= curr * 0.97 || sl < curr * 0.78) {
+        sl = roundKrxTickJs(curr * 0.91);
+      }
+      return { t1, t2, sl };
+    }
 
     async function copyWatchlistSummary() {
       if (!globalData) return;
@@ -994,7 +1050,7 @@ jobs:
         run: |
           git config --local user.email "bot@github.com"
           git config --local user.name "Stock AI Bot"
-          git add data.json reports/
+          git add data.json watchlist.json reports/
           git diff --quiet && git diff --staged --quiet || git commit -m "Update stock analysis & report"
           git push
 `;
@@ -1099,35 +1155,113 @@ jobs:
     }
 
     const DEFAULT_SECTORS_EXT = {
+      '반도체': [
+        { name: '삼성전자', ticker: '005930.KS' },
+        { name: 'SK하이닉스', ticker: '000660.KS' },
+        { name: '한미반도체', ticker: '042700.KS' },
+        { name: '리노공업', ticker: '058470.KQ' },
+        { name: 'HPSP', ticker: '403870.KQ' },
+        { name: 'DB하이텍', ticker: '000990.KS' }
+      ],
+      '조선': [
+        { name: 'HD현대중공업', ticker: '329180.KS' },
+        { name: '삼성중공업', ticker: '010140.KS' },
+        { name: '한화오션', ticker: '042660.KS' },
+        { name: '한화엔진', ticker: '082740.KS' },
+        { name: 'HD한국조선해양', ticker: '009540.KS' },
+        { name: 'HD현대미포', ticker: '010620.KS' }
+      ],
+      '로봇': [
+        { name: '레인보우로보틱스', ticker: '277810.KQ' },
+        { name: '두산로보틱스', ticker: '454910.KS' },
+        { name: '에스피지', ticker: '058610.KQ' },
+        { name: '로보티즈', ticker: '108490.KQ' },
+        { name: '뉴로메카', ticker: '348340.KQ' },
+        { name: '유일로보틱스', ticker: '388720.KQ' }
+      ],
+      '2차전지': [
+        { name: 'LG에너지솔루션', ticker: '373220.KS' },
+        { name: 'POSCO퓨처엠', ticker: '003670.KS' },
+        { name: '에코프로비엠', ticker: '247540.KQ' },
+        { name: '삼성SDI', ticker: '006400.KS' },
+        { name: '에코프로', ticker: '086520.KQ' },
+        { name: '엘앤에프', ticker: '066970.KS' }
+      ],
+      '자동차': [
+        { name: '현대차', ticker: '005380.KS' },
+        { name: '기아', ticker: '000270.KS' },
+        { name: '현대모비스', ticker: '012330.KS' },
+        { name: '현대위아', ticker: '011210.KS' },
+        { name: '한온시스템', ticker: '018880.KS' }
+      ],
+      '방산': [
+        { name: '한화에어로스페이스', ticker: '012450.KS' },
+        { name: 'LIG넥스원', ticker: '079550.KS' },
+        { name: '현대로템', ticker: '064350.KS' },
+        { name: '한국항공우주', ticker: '047810.KS' },
+        { name: '한화시스템', ticker: '272210.KS' }
+      ],
+      '원전·에너지': [
+        { name: '두산에너빌리티', ticker: '034020.KS' },
+        { name: 'HD현대일렉트릭', ticker: '267260.KS' },
+        { name: '효성중공업', ticker: '298040.KS' },
+        { name: 'LS ELECTRIC', ticker: '010120.KS' },
+        { name: '한전기술', ticker: '052690.KS' }
+      ],
+      '바이오': [
+        { name: '삼성바이오로직스', ticker: '207940.KS' },
+        { name: '셀트리온', ticker: '068270.KS' },
+        { name: '알테오젠', ticker: '196170.KQ' },
+        { name: '유한양행', ticker: '000100.KS' },
+        { name: '리가켐바이오', ticker: '141080.KQ' }
+      ],
+      '인터넷·AI': [
+        { name: 'NAVER', ticker: '035420.KS' },
+        { name: '카카오', ticker: '035720.KS' },
+        { name: '삼성SDS', ticker: '018260.KS' },
+        { name: '더존비즈온', ticker: '012510.KS' },
+        { name: '크래프톤', ticker: '259960.KS' }
+      ],
       '항공우주': [
         { name: '한국항공우주', ticker: '047810.KS' },
         { name: '한화에어로스페이스', ticker: '012450.KS' },
-        { name: '인텔리안테크', ticker: '189300.KQ' }
+        { name: '인텔리안테크', ticker: '189300.KQ' },
+        { name: '쎄트렉아이', ticker: '099320.KQ' },
+        { name: 'AP위성', ticker: '211270.KQ' }
       ],
       '건설': [
         { name: '현대건설', ticker: '000720.KS' },
         { name: 'GS건설', ticker: '006360.KS' },
-        { name: '아이에스동서', ticker: '010780.KS' }
+        { name: '아이에스동서', ticker: '010780.KS' },
+        { name: 'DL이앤씨', ticker: '375500.KS' },
+        { name: '대우건설', ticker: '047040.KS' }
       ],
       '철강': [
         { name: 'POSCO홀딩스', ticker: '005490.KS' },
         { name: '현대제철', ticker: '004020.KS' },
-        { name: '세아베스틸지주', ticker: '001430.KS' }
+        { name: '세아베스틸지주', ticker: '001430.KS' },
+        { name: '동국제강', ticker: '460860.KS' },
+        { name: '고려아연', ticker: '010130.KS' }
       ],
       '석유화학': [
         { name: 'LG화학', ticker: '051910.KS' },
         { name: '롯데케미칼', ticker: '011170.KS' },
-        { name: '금호석유', ticker: '011780.KS' }
+        { name: '금호석유', ticker: '011780.KS' },
+        { name: '한화솔루션', ticker: '009830.KS' },
+        { name: '대한유화', ticker: '006650.KS' }
       ],
       '통신': [
         { name: 'SK텔레콤', ticker: '017670.KS' },
         { name: 'KT', ticker: '030200.KS' },
-        { name: 'LG유플러스', ticker: '032640.KS' }
+        { name: 'LG유플러스', ticker: '032640.KS' },
+        { name: 'KTcs', ticker: '058850.KS' }
       ],
       '금융': [
         { name: 'KB금융', ticker: '105560.KS' },
         { name: '신한지주', ticker: '055550.KS' },
-        { name: '메리츠금융지주', ticker: '138040.KS' }
+        { name: '메리츠금융지주', ticker: '138040.KS' },
+        { name: '하나금융지주', ticker: '086790.KS' },
+        { name: '우리금융지주', ticker: '316140.KS' }
       ]
     };
 
@@ -1196,7 +1330,7 @@ jobs:
       PER: {
         title: 'PER (주가수익비율) & 업종별 적정 기준표',
         formula: 'PER(배) = 현재 주가 ÷ 주당순이익(EPS) | PEG = PER ÷ 연간 이익성장률(%)',
-        desc: 'PER은 산업 성장성과 진입장벽에 따라 적정 기준이 다릅니다.<br>• <strong>바이오·로봇·AI (30~55배)</strong>: 고마진·고성장 프리미엄 반영<br>• <strong>반도체·조선·항공우주·원전 (15~28배)</strong>: 수주·사이클 확장 반영<br>• <strong>철강·석유화학·건설·자동차 (6~12배)</strong>: 경기민감 장치산업<br>• <strong>금융·통신 (5~11배)</strong>: 저성장·고배당 규제산업',
+        desc: 'PER은 산업 성장성과 진입장벽에 따라 적정 기준이 다릅니다.<br>• <strong>바이오·로봇·AI (30~55배) / 2차전지 (25~45배)</strong>: 고마진·고성장 프리미엄 반영<br>• <strong>반도체·조선·항공우주·원전 (15~28배)</strong>: 수주·사이클 확장 반영<br>• <strong>철강·석유화학·건설·자동차 (6~12배)</strong>: 경기민감 장치산업<br>• <strong>금융·통신 (5~11배)</strong>: 저성장·고배당 규제산업',
         tip: 'PER이 높더라도 PEG(PER ÷ 이익성장률)가 1.25 이하이면 성장으로 정당화됩니다. 반대로 경기민감주는 실적 역성장 중 저PER(피크아웃)을 주의하세요.'
       },
       PBR: {
@@ -1716,11 +1850,19 @@ jobs:
       };
 
       const myCountTotal = allStocks.filter(isMyStockItem).length;
+      const allSecNames = Array.from(new Set([
+        ...((d.all_sectors || [])),
+        ...Object.keys((d.sector_top3 || {})),
+        ...Object.keys((watchlistData && watchlistData.sector_catalog) || {}),
+        ...Object.keys(DEFAULT_SECTORS_EXT)
+      ]));
       document.getElementById('sheetTabOverview').className = 'sheet-tab ' + (currentSheet === 'overview' ? 'active' : '');
       document.getElementById('sheetTabWatchlist').className = 'sheet-tab ' + (currentSheet === 'watchlist' ? 'active' : '');
-      document.getElementById('sheetTabWatchlist').textContent = `⭐ 관심요약 (${myCountTotal || activeMyArr.length})`;
+      document.getElementById('sheetTabWatchlist').textContent = `⭐ 관심 (${myCountTotal || activeMyArr.length})`;
+      document.getElementById('sheetTabSectors').className = 'sheet-tab ' + (currentSheet === 'sectors' ? 'active' : '');
+      document.getElementById('sheetTabSectors').textContent = `🏭 섹터 (${allSecNames.length})`;
       document.getElementById('sheetTabStocks').className = 'sheet-tab ' + (currentSheet === 'stocks' ? 'active' : '');
-      document.getElementById('sheetTabStocks').textContent = `🔍 심층분석 (${allStocks.length})`;
+      document.getElementById('sheetTabStocks').textContent = `🔍 심층 (${allStocks.length})`;
 
       const schedShort = schedSlots.map(slotKey).join('·');
       document.getElementById('metaInfo').textContent =
@@ -1760,11 +1902,14 @@ jobs:
                 </div>
                 ${r.pattern_tag ? `<div style="margin-top:5px;"><span class="badge b-blue">🎯 패턴: ${r.pattern_tag}</span></div>` : ''}
                 <div class="outlook-text" style="font-size:0.81rem; margin:6px 0;">${r.reason || ''}</div>
-                <div class="targets-grid" style="margin:6px 0 0;">
+                ${(() => {
+                  const stg = getSafeTargets({ targets: { target_1_conservative: r.target_1, target_2_optimistic: r.target_2, stop_loss_review: r.stop_loss } }, { price: curr });
+                  return `<div class="targets-grid" style="margin:6px 0 0;">
                   <div class="target-box" style="background:var(--card);"><div class="target-label">현재가</div><div class="target-price">${fmtNum(curr)}원</div></div>
-                  <div class="target-box" style="background:var(--card);"><div class="target-label">1차 목표가</div><div class="target-price">${fmtNum(r.target_1)}원</div>${pctDiff(r.target_1, curr)}</div>
-                  <div class="target-box" style="background:var(--card);"><div class="target-label">2차 / 손절</div><div class="target-price">${fmtNum(r.target_2)}</div><div class="target-pct down">손절 ${fmtNum(r.stop_loss)}</div></div>
-                </div>
+                  <div class="target-box" style="background:var(--card);"><div class="target-label">1차 목표가</div><div class="target-price">${fmtNum(stg.t1)}원</div>${pctDiff(stg.t1, curr)}</div>
+                  <div class="target-box" style="background:var(--card);"><div class="target-label">2차 / 손절</div><div class="target-price">${fmtNum(stg.t2)}</div><div class="target-pct down">손절 ${fmtNum(stg.sl)}</div></div>
+                </div>`;
+                })()}
                 <button class="btn-detail-jump" onclick="jumpToStockDetail('${r.ticker}', 'overview')">🔍 ${r.name} 심층분석 시트로 바로보기 →</button>
               </div>`;
           }).join('');
@@ -1797,11 +1942,14 @@ jobs:
               </div>
               ${p.pattern_tag ? `<div style="margin-top:5px;"><span class="badge b-blue">🎯 ${p.pattern_tag}</span></div>` : ''}
               <div class="outlook-text">${p.reason || ''}</div>
-              <div class="targets-grid">
+              ${(() => {
+                const stg = getSafeTargets({ targets: { target_1_conservative: p.target_1, target_2_optimistic: p.target_2, stop_loss_review: p.stop_loss } }, { price: curr });
+                return `<div class="targets-grid">
                 <div class="target-box"><div class="target-label">현재가</div><div class="target-price">${fmtNum(curr)}원</div></div>
-                <div class="target-box"><div class="target-label">1차 목표가</div><div class="target-price">${fmtNum(p.target_1)}원</div>${pctDiff(p.target_1, curr)}</div>
-                <div class="target-box"><div class="target-label">2차 / 손절</div><div class="target-price">${fmtNum(p.target_2)}</div><div class="target-pct down">손절 ${fmtNum(p.stop_loss)}</div></div>
-              </div>
+                <div class="target-box"><div class="target-label">1차 목표가</div><div class="target-price">${fmtNum(stg.t1)}원</div>${pctDiff(stg.t1, curr)}</div>
+                <div class="target-box"><div class="target-label">2차 / 손절</div><div class="target-price">${fmtNum(stg.t2)}</div><div class="target-pct down">손절 ${fmtNum(stg.sl)}</div></div>
+              </div>`;
+              })()}
               <button class="btn-detail-jump" onclick="jumpToStockDetail('${p.ticker}', 'overview')">🔍 ${p.name} 심층분석 시트로 바로보기 →</button>
             </div>`;
         }).join('');
@@ -1820,7 +1968,11 @@ jobs:
           ${sectorSectionHtml}
           <div class="section-title">🏆 전체 통합 추천 TOP</div>
           ${picksHtml || '<div class="card empty-state">추천 종목 없음</div>'}
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:6px;"><button class="btn-copy" style="margin-top:0;" onclick="setSheet('watchlist')">⭐ 관심종목 요약 (${myCountTotal}) →</button><button class="btn-copy" style="margin-top:0;" onclick="setSheet('stocks')">🔍 심층종목 분석 (${allStocks.length}) →</button></div>
+          <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:6px; margin-top:6px;">
+            <button class="btn-copy" style="margin-top:0; font-size:0.76rem; padding:9px 4px;" onclick="setSheet('watchlist')">⭐ 관심요약 (${myCountTotal})</button>
+            <button class="btn-copy" style="margin-top:0; font-size:0.76rem; padding:9px 4px;" onclick="setSheet('sectors')">🏭 섹터요약 (${allSecNames.length})</button>
+            <button class="btn-copy" style="margin-top:0; font-size:0.76rem; padding:9px 4px;" onclick="setSheet('stocks')">🔍 심층분석 (${allStocks.length})</button>
+          </div>
         `;
         return;
       }
@@ -1878,12 +2030,13 @@ jobs:
           const isLive = m.market_status === 'OPEN' || m.is_live_refreshed;
           const ta = s.track_a_masters || {};
           const tb = s.track_b_pure_ai || {};
-          const tg = s.targets || {};
+          const safeTg = getSafeTargets(s, m);
           const cycleStage = s.cycle_stage || m.cycle_stage_auto || '-';
-          const t1Diff = (tg.target_1_conservative && curr) ? (((tg.target_1_conservative - curr) / curr) * 100).toFixed(1) : null;
-          const t2Diff = (tg.target_2_optimistic && curr) ? (((tg.target_2_optimistic - curr) / curr) * 100).toFixed(1) : null;
-          const slDiff = (tg.stop_loss_review && curr) ? (((tg.stop_loss_review - curr) / curr) * 100).toFixed(1) : null;
+          const t1Diff = (safeTg.t1 && curr) ? (((safeTg.t1 - curr) / curr) * 100).toFixed(1) : null;
+          const t2Diff = (safeTg.t2 && curr) ? (((safeTg.t2 - curr) / curr) * 100).toFixed(1) : null;
+          const slDiff = (safeTg.sl && curr) ? (((safeTg.sl - curr) / curr) * 100).toFixed(1) : null;
           const oneLine = s.outlook || ta.comment || '-';
+          const esBadge = (m.es_total_score != null) ? `<span class="score-pill">⚡ 실적·수급 <strong>${m.es_total_score}점</strong></span>` : '';
 
           return `
             <div class="wl-sum-card">
@@ -1910,6 +2063,7 @@ jobs:
                 <div style="display:flex; gap:5px; flex-wrap:wrap;">
                   <span class="score-pill">🏛 거장(A) <strong>${ta.score ?? '-'}점</strong></span>
                   <span class="score-pill">🧠 AI(B) <strong>${tb.score ?? '-'}점</strong></span>
+                  ${esBadge}
                 </div>
                 <button class="detail-pill-btn" onclick="jumpToStockDetail('${s.ticker}', 'watchlist')">🔍 심층상세 →</button>
               </div>
@@ -1917,15 +2071,15 @@ jobs:
               <div class="wl-sum-targets">
                 <div>
                   <div style="color:var(--muted); font-size:0.65rem;">1차 목표</div>
-                  <div><strong>${fmtNum(tg.target_1_conservative)}</strong> ${t1Diff !== null ? `<span class="${Number(t1Diff)>=0?'up':'down'}">(${Number(t1Diff)>0?'+':''}${t1Diff}%)</span>` : ''}</div>
+                  <div><strong>${fmtNum(safeTg.t1)}</strong> ${t1Diff !== null ? `<span class="${Number(t1Diff)>=0?'up':'down'}">(${Number(t1Diff)>0?'+':''}${t1Diff}%)</span>` : ''}</div>
                 </div>
                 <div>
                   <div style="color:var(--muted); font-size:0.65rem;">2차 목표</div>
-                  <div><strong>${fmtNum(tg.target_2_optimistic)}</strong> ${t2Diff !== null ? `<span class="${Number(t2Diff)>=0?'up':'down'}">(${Number(t2Diff)>0?'+':''}${t2Diff}%)</span>` : ''}</div>
+                  <div><strong>${fmtNum(safeTg.t2)}</strong> ${t2Diff !== null ? `<span class="${Number(t2Diff)>=0?'up':'down'}">(${Number(t2Diff)>0?'+':''}${t2Diff}%)</span>` : ''}</div>
                 </div>
                 <div>
                   <div style="color:var(--muted); font-size:0.65rem;">손절 기준</div>
-                  <div class="down"><strong>${fmtNum(tg.stop_loss_review)}</strong> ${slDiff !== null ? `(${slDiff}%)` : ''}</div>
+                  <div class="down"><strong>${fmtNum(safeTg.sl)}</strong> ${slDiff !== null ? `(${slDiff}%)` : ''}</div>
                 </div>
               </div>
 
@@ -1944,53 +2098,6 @@ jobs:
             </div>
             <div style="font-size:0.74rem; color:var(--muted); margin-top:4px;">상단 <strong>⚡ 분석</strong> 버튼을 실행하면 심층 분석과 상세 링크가 생성됩니다.</div>
           </div>`).join('');
-
-        // 섹터별 대표 3종목 요약 (상세링크 포함)
-        const secCatalog = (watchlistData && watchlistData.sector_catalog) || {};
-        const selSecs = (d.selected_sectors && d.selected_sectors.length) ? d.selected_sectors : Object.keys(secCatalog);
-        const secSummaryCardsHtml = selSecs.map(secName => {
-          const catTickers = new Set(((secCatalog[secName] || []).slice(0, 3)).map(x => (x.ticker || '').trim().toUpperCase()));
-          let secItems = allStocks.filter(s => s.sector === secName);
-          if (catTickers.size > 0) {
-            const prioritized = secItems.filter(s => catTickers.has((s.ticker || '').trim().toUpperCase()));
-            const others = secItems.filter(s => !catTickers.has((s.ticker || '').trim().toUpperCase()));
-            secItems = [...prioritized, ...others].slice(0, 3);
-          } else {
-            secItems = secItems.slice(0, 3);
-          }
-          if (!secItems.length) return '';
-          const rows = secItems.map(s => {
-            const m = raw[s.ticker] || {};
-            const chg = m.change_pct;
-            const chgCls = (chg || 0) >= 0 ? 'up' : 'down';
-            const chgSign = (chg || 0) > 0 ? '+' : '';
-            const taSc = (s.track_a_masters || {}).score ?? '-';
-            const tbSc = (s.track_b_pure_ai || {}).score ?? '-';
-            return `
-              <div class="sec-mini-row">
-                <div style="min-width:0; flex:1;">
-                  <a href="javascript:void(0)" class="sum-stock-link" style="font-size:0.86rem;" onclick="jumpToStockDetail('${s.ticker}', 'watchlist')">
-                    ${s.name}
-                  </a>
-                  <div style="font-size:0.7rem; color:var(--muted); margin-top:2px;">
-                    ${fmtNum(m.price)}원 (<span class="${chgCls}">${chg != null ? `${chgSign}${chg}%` : '-'}</span>) · 거장 ${taSc} / AI ${tbSc}
-                  </div>
-                </div>
-                <div style="display:flex; align-items:center; gap:5px; flex-shrink:0;">
-                  <span class="badge ${badgeClass(s.consensus)}">${s.consensus || '-'}</span>
-                  <button class="detail-pill-btn" onclick="jumpToStockDetail('${s.ticker}', 'watchlist')">상세 →</button>
-                </div>
-              </div>`;
-          }).join('');
-          return `
-            <div class="card" style="padding:11px 12px; margin-bottom:9px;">
-              <div style="display:flex; justify-content:space-between; align-items:center;">
-                <strong style="font-size:0.88rem;">🏭 ${secName} <span style="color:var(--muted); font-weight:500; font-size:0.74rem;">(심층 대표 ${secItems.length}개)</span></strong>
-                <span style="font-size:0.72rem; color:var(--accent); cursor:pointer;" onclick="activeSectorView='${secName}'; currentTab='sector'; setSheet('stocks')">섹터 심층보기 ▸</span>
-              </div>
-              ${rows}
-            </div>`;
-        }).join('');
 
         document.getElementById('app').innerHTML = `
           <div class="card">
@@ -2036,12 +2143,185 @@ jobs:
 
           ${wlCardsHtml || '<div class="card empty-state">해당 조건의 관심종목이 없습니다.</div>'}
           ${pendingHtml}
+          <button class="btn-copy" style="margin-top:6px;" onclick="setSheet('sectors')">🏭 섹터별 실적·수급 상위 3개 요약 시트로 이동 (${allSecNames.length}개 섹터) →</button>
+        `;
+        return;
+      }
 
-          <div class="section-title" style="margin-top:18px;">
-            <span>🏭 섹터별 심층 대표 3종목 요약 (상세링크)</span>
-            <span style="font-size:0.73rem; color:var(--accent); cursor:pointer;" onclick="currentTab='sector'; setSheet('stocks')">전체 섹터 심층 ▸</span>
+      // ===== 시트 3: 🏭 섹터별 요약 시트 (모든 섹터 · 실적·수급 상위 3개 자동 선정 & 상세링크) =====
+      if (currentSheet === 'sectors') {
+        const selectedSecSet = new Set(d.selected_sectors || (watchlistData && watchlistData.selected_sectors) || []);
+        const secAnalysisMap = new Map(sectorList.map(x => [x.sector, x]));
+        const secTop3Data = d.sector_top3 || {};
+        const secCatalog = (watchlistData && watchlistData.sector_catalog) || {};
+        const saByTicker = new Map(allStocks.map(s => [(s.ticker || '').trim().toUpperCase(), s]));
+
+        // 섹터별 상위 3개 데이터 구성
+        const sectorCardsData = allSecNames.map(secName => {
+          const saSec = secAnalysisMap.get(secName) || {};
+          let top3 = [];
+          if (Array.isArray(secTop3Data[secName]) && secTop3Data[secName].length > 0) {
+            top3 = secTop3Data[secName].slice(0, 3);
+          } else {
+            const fallbackList = ((secCatalog[secName] || DEFAULT_SECTORS_EXT[secName] || [])).slice(0, 3);
+            top3 = fallbackList.map((item, idx) => {
+              const tk = (item.ticker || '').trim().toUpperCase();
+              const rm = raw[tk] || {};
+              return {
+                rank: idx + 1,
+                name: item.name,
+                ticker: tk,
+                earnings_score: rm.earnings_score ?? null,
+                supply_score: rm.supply_score ?? null,
+                es_total_score: rm.es_total_score ?? null
+              };
+            });
+          }
+          const validScores = top3.map(x => x.es_total_score).filter(v => v !== null && v !== undefined && !isNaN(v));
+          const avgEs = validScores.length ? (validScores.reduce((a, b) => a + Number(b), 0) / validScores.length).toFixed(1) : null;
+          const stageTxt = saSec.cycle_stage || '';
+          const isBull = stageTxt.includes('②') || stageTxt.includes('③') || stageTxt.includes('회복') || stageTxt.includes('확장');
+          return {
+            secName,
+            isSelected: selectedSecSet.has(secName),
+            cycleStage: stageTxt,
+            outlook: saSec.outlook || '',
+            catalyst: saSec.key_catalyst || '',
+            top3,
+            avgEs,
+            isBull
+          };
+        });
+
+        const bullCount = sectorCardsData.filter(x => x.isBull).length;
+        const totalTop3Count = sectorCardsData.reduce((acc, x) => acc + x.top3.length, 0);
+
+        const filteredSecCards = sectorCardsData.filter(sc => {
+          if (secFilter === 'selected') return sc.isSelected;
+          if (secFilter === 'bull') return sc.isBull;
+          return true;
+        });
+
+        const secJumpStripHtml = filteredSecCards.length ? `
+          <div class="quick-jump-strip">
+            ${filteredSecCards.map(sc => `<div class="jump-chip" onclick="scrollToSectorCard('${sc.secName}')">${sc.isSelected ? '⭐ ' : ''}${sc.secName}</div>`).join('')}
+          </div>` : '';
+
+        const secCardsHtml = filteredSecCards.map(sc => {
+          const safeSecId = 'sec-card-' + String(sc.secName || '').replace(/[^a-zA-Z0-9가-힣_-]/g, '_');
+          const rowsHtml = sc.top3.map((item, idx) => {
+            const tk = (item.ticker || '').trim().toUpperCase();
+            const m = raw[tk] || {};
+            const sa = saByTicker.get(tk);
+            const curr = m.price || 0;
+            const chg = m.change_pct;
+            const chgCls = (chg || 0) >= 0 ? 'up' : 'down';
+            const chgSign = (chg || 0) > 0 ? '+' : '';
+            const isLive = m.market_status === 'OPEN' || m.is_live_refreshed;
+            const eSc = item.earnings_score ?? m.earnings_score;
+            const sSc = item.supply_score ?? m.supply_score;
+            const totSc = item.es_total_score ?? m.es_total_score;
+            const rankNum = item.rank || (idx + 1);
+            const rankCls = rankNum === 2 ? 'r2' : (rankNum === 3 ? 'r3' : '');
+            const rankMedal = rankNum === 1 ? '🥇 1위' : (rankNum === 2 ? '🥈 2위' : '🥉 3위');
+
+            const hasDetail = Boolean(sa);
+            const safeTg = hasDetail ? getSafeTargets(sa, m) : { t1: 0, t2: 0, sl: 0 };
+            const t1Diff = (safeTg.t1 && curr) ? (((safeTg.t1 - curr) / curr) * 100).toFixed(1) : null;
+
+            return `
+              <div class="sec-mini-row">
+                <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:6px;">
+                  <div style="min-width:0;">
+                    <span class="rank-badge ${rankCls}" style="margin-right:4px;">${rankMedal}</span>
+                    ${hasDetail
+                      ? `<a href="javascript:void(0)" class="sum-stock-link" style="font-size:0.9rem;" onclick="jumpToStockDetail('${tk}', 'sectors')">${item.name} <span class="stock-ticker">${tk}</span></a>`
+                      : `<strong style="font-size:0.9rem;">${item.name}</strong> <span class="stock-ticker">${tk}</span>`}
+                  </div>
+                  <div style="text-align:right; flex-shrink:0;">
+                    <div style="font-size:0.88rem; font-weight:700;">
+                      ${isLive ? '<span class="badge b-live" style="margin-right:3px;vertical-align:middle;">실시간</span>' : ''}${curr ? fmtNum(curr) + '원' : '-'}
+                    </div>
+                    <div class="macro-chg ${chgCls}" style="font-size:0.71rem;">${chg != null ? `${chgSign}${chg}%` : ''}</div>
+                  </div>
+                </div>
+
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:5px; flex-wrap:wrap;">
+                  <div style="display:flex; flex-wrap:wrap; gap:4px; align-items:center;">
+                    ${eSc != null ? `<span class="es-pill">📊 실적 <strong>${eSc}</strong></span>` : ''}
+                    ${sSc != null ? `<span class="es-pill">💰 수급 <strong>${sSc}</strong></span>` : ''}
+                    ${totSc != null ? `<span class="es-pill" style="border-color:rgba(88,166,255,0.45);color:var(--accent);">⚡ 종합 <strong>${totSc}</strong></span>` : ''}
+                    ${hasDetail ? `<span class="badge ${badgeClass(sa.consensus)}">${sa.consensus}</span>` : ''}
+                  </div>
+                  ${hasDetail
+                    ? `<button class="detail-pill-btn" onclick="jumpToStockDetail('${tk}', 'sectors')">🔍 심층상세 →</button>`
+                    : `<span style="font-size:0.68rem; color:var(--muted);">⚡분석 실행 시 상세생성</span>`}
+                </div>
+
+                ${(hasDetail && safeTg.t1) ? `
+                  <div style="font-size:0.7rem; color:var(--muted); display:flex; justify-content:space-between; border-top:1px solid #28303d; padding-top:4px;">
+                    <span>국면: <strong style="color:#c9d1d9;">${sa.cycle_stage || '-'}</strong></span>
+                    <span>1차목표 <strong class="up">${fmtNum(safeTg.t1)}원</strong>${t1Diff !== null ? `(+${t1Diff}%)` : ''} · 손절 <strong class="down">${fmtNum(safeTg.sl)}원</strong></span>
+                  </div>` : ''}
+              </div>`;
+          }).join('');
+
+          return `
+            <div class="card" id="${safeSecId}" style="padding:12px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
+                <div>
+                  <strong style="font-size:0.95rem;">🏭 ${sc.secName}</strong>
+                  ${sc.isSelected ? '<span class="badge b-interest" style="margin-left:4px;">⭐ 관심섹터</span>' : ''}
+                  ${sc.avgEs ? `<span class="badge b-blue" style="margin-left:4px;">평균 ${sc.avgEs}점</span>` : ''}
+                </div>
+                <div style="display:flex; align-items:center; gap:6px;">
+                  ${sc.cycleStage ? `<span class="badge ${badgeClass(sc.cycleStage)}">${sc.cycleStage}</span>` : ''}
+                  <span style="font-size:0.72rem; color:var(--accent); cursor:pointer;" onclick="activeSectorView='${sc.secName}'; currentTab='sector'; setSheet('stocks')">심층 3개 ▸</span>
+                </div>
+              </div>
+              ${sc.outlook ? `<div class="outlook-text" style="font-size:0.79rem; margin:6px 0 4px;">${sc.outlook}</div>` : ''}
+              ${rowsHtml || '<div class="empty-state" style="padding:12px;">후보 종목 없음</div>'}
+            </div>`;
+        }).join('');
+
+        document.getElementById('app').innerHTML = `
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
+              <strong style="font-size:0.96rem;">🏭 전 섹터 실적·수급 상위 3종목 요약</strong>
+              <button class="btn-green" style="padding:4px 8px; font-size:0.71rem;" onclick="openWatchlistModal()">⭐ 관심섹터 설정</button>
+            </div>
+            <p style="font-size:0.73rem; color:var(--muted); margin-top:4px;">
+              데이터 새로고침(<strong>⚡ 분석</strong>) 시 모든 섹터 후보군의 <strong>영업이익·매출 성장(실적)</strong>과 <strong>외인·기관 순매수(수급)</strong>를 채점해 상위 3개를 자동 교체·선정합니다.
+            </p>
+            <div class="kpi-grid-4">
+              <div class="kpi-box">
+                <div class="kpi-label">전체 섹터</div>
+                <div class="kpi-val">${sectorCardsData.length}개</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-label">관심 섹터</div>
+                <div class="kpi-val" style="color:var(--green);">${selectedSecSet.size}개</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-label">확장·회복</div>
+                <div class="kpi-val up">${bullCount}개</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-label">선별 대표주</div>
+                <div class="kpi-val">${totalTop3Count}개</div>
+              </div>
+            </div>
+            <div class="sum-filter-bar" style="margin-bottom:0;">
+              <div class="sum-chip-group">
+                <span class="sum-chip ${secFilter==='all'?'active':''}" onclick="setSecFilter('all')">전체 섹터 (${sectorCardsData.length})</span>
+                <span class="sum-chip ${secFilter==='selected'?'active':''}" onclick="setSecFilter('selected')">⭐ 관심 섹터 (${selectedSecSet.size})</span>
+                <span class="sum-chip ${secFilter==='bull'?'active':''}" onclick="setSecFilter('bull')">🔥 확장·회복 (${bullCount})</span>
+              </div>
+            </div>
           </div>
-          ${secSummaryCardsHtml || '<div class="card empty-state">선택된 섹터 종목이 없습니다.</div>'}
+
+          ${secJumpStripHtml}
+          ${secCardsHtml || '<div class="card empty-state">표시할 섹터가 없습니다.</div>'}
         `;
         return;
       }
@@ -2057,7 +2337,14 @@ jobs:
         activeSectorView = availableSectors[0];
       }
 
+      const secTop3MapAll = d.sector_top3 || {};
       const getSectorTop3Stocks = (secName) => {
+        const top3List = secTop3MapAll[secName];
+        if (Array.isArray(top3List) && top3List.length > 0) {
+          const byTk = new Map(allStocks.map(s => [(s.ticker || '').trim().toUpperCase(), s]));
+          const ordered = top3List.map(x => byTk.get((x.ticker || '').trim().toUpperCase())).filter(Boolean);
+          if (ordered.length > 0) return ordered.slice(0, 3);
+        }
         const catTickers = new Set(((secCatalogAll[secName] || []).slice(0, 3)).map(x => (x.ticker || '').trim().toUpperCase()));
         const matched = allStocks.filter(x => x.sector === secName);
         if (catTickers.size > 0) {
@@ -2233,6 +2520,7 @@ jobs:
               <span class="metric-pill" onclick="openGlossary('FIN')">영익률 <strong>${m.op_margin_pct != null ? m.op_margin_pct + '%' : '-'}</strong> <span class="help-q">?</span></span>
               <span class="metric-pill" onclick="openGlossary('RSI')">RSI <strong>${m.rsi14 ?? '-'}</strong> <span class="help-q">?</span></span>
               <span class="metric-pill" onclick="openGlossary('MDD')">고점대비 <strong class="down">${m.mdd_10y_pct ?? '-'}%</strong> <span class="help-q">?</span></span>
+              ${m.es_total_score != null ? `<span class="metric-pill" style="border-color:rgba(88,166,255,0.45);">실적·수급 <strong style="color:var(--accent);">${m.es_total_score}점</strong> (${m.earnings_score}/${m.supply_score})</span>` : ''}
             </div>
 
             ${chartHtml}
@@ -2258,11 +2546,14 @@ jobs:
             ${supplyHtml}
             ${vpHtml}
 
-            <div class="targets-grid">
-              <div class="target-box"><div class="target-label">1차 목표(보수)</div><div class="target-price">${fmtNum(tg.target_1_conservative)}원</div>${pctDiff(tg.target_1_conservative, curr)}</div>
-              <div class="target-box"><div class="target-label">2차 목표(낙관)</div><div class="target-price">${fmtNum(tg.target_2_optimistic)}원</div>${pctDiff(tg.target_2_optimistic, curr)}</div>
-              <div class="target-box"><div class="target-label">재검토(손절)</div><div class="target-price down">${fmtNum(tg.stop_loss_review)}원</div>${pctDiff(tg.stop_loss_review, curr)}</div>
-            </div>
+            ${(() => {
+              const stg = getSafeTargets(s, m);
+              return `<div class="targets-grid">
+              <div class="target-box"><div class="target-label">1차 목표(보수)</div><div class="target-price">${fmtNum(stg.t1)}원</div>${pctDiff(stg.t1, curr)}</div>
+              <div class="target-box"><div class="target-label">2차 목표(낙관)</div><div class="target-price">${fmtNum(stg.t2)}원</div>${pctDiff(stg.t2, curr)}</div>
+              <div class="target-box"><div class="target-label">재검토(손절)</div><div class="target-price down">${fmtNum(stg.sl)}원</div>${pctDiff(stg.sl, curr)}</div>
+            </div>`;
+            })()}
 
             <div class="track-box">
               <div class="track-head">
@@ -2298,9 +2589,12 @@ jobs:
             </div>`).join('')}
         </div>` : '';
 
+      const floatingBackLabel = returnSheetAfterDetail === 'watchlist'
+        ? '관심종목 요약으로'
+        : (returnSheetAfterDetail === 'sectors' ? '섹터요약으로' : '시황·추천으로');
       const floatingBackHtml = returnSheetAfterDetail ? `
         <button class="floating-back-btn" onclick="setSheet('${returnSheetAfterDetail}')">
-          ← ${returnSheetAfterDetail === 'watchlist' ? '관심종목 요약으로' : '시황·추천으로'}
+          ← ${floatingBackLabel}
         </button>` : '';
 
       document.getElementById('app').innerHTML = `
