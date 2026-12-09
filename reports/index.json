@@ -1,5 +1,20 @@
 [
   {
+    "id": "2026-12-09_1116_intraday_am",
+    "filename": "2026-12-09_1116_intraday_am.md",
+    "created_at": "2026-12-09 11:16 KST",
+    "mode": "intraday_am",
+    "mode_label": "장중 오전 점검",
+    "title": "[12/09 11:16] 장중 오전 점검",
+    "market_mode": "중립",
+    "top_picks": [
+      "SK하이닉스",
+      "HD현대일렉트릭",
+      "셀트리온"
+    ],
+    "stock_count": 50
+  },
+  {
     "id": "2026-12-09_1000_intraday_am",
     "filename": "2026-12-09_1000_intraday_am.md",
     "created_at": "2026-12-09 10:00 KST",
