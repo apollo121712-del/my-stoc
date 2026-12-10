@@ -1489,6 +1489,9 @@ def build_summary_prompt(mode, macro, selected_sectors, stock_summaries):
 당신은 한국 주식 포트폴리오 수석 애널리스트입니다.
 1단계 분석 결과({len(stock_summaries)}개)를 종합하여 거시 브리핑, 선택 섹터별 분석·추천(섹터별 최대 3종목), 전체 통합 TOP 4 종목을 선정하세요.
 단, cycle_stage가 '⑥ 사양·구조적 쇠퇴기'이거나 is_structural_decline이 true인 종목은 추천 종목(recommended_stocks, top_picks)에서 절대 제외하세요.
+[필수 교차 일관성 규칙]
+- top_picks(전체 통합 추천 TOP)에 선정된 종목 중 특정 섹터(sector)에 속한 종목은 반드시 해당 섹터의 recommended_stocks(섹터별 AI 추천 종목)에도 누락 없이 포함시키세요.
+- 각 섹터의 recommended_stocks에는 해당 섹터 종목 중 점수(Track A/B)가 높고 사양·쇠퇴가 아닌 종목을 최대 3개까지 채워주세요.
 문자열 안에 쌍따옴표(") 금지, 작은따옴표(')만 사용하세요.
 
 [거시 데이터]: {json.dumps(macro, ensure_ascii=False)}
@@ -1993,20 +1996,74 @@ def main():
                 item_obj["stop_loss"] = tg["stop_loss_review"]
         return item_obj
 
-    clean_sector_analyses = []
-    for sec in (summary_res.get("sector_analyses") or []):
-        recs = [
-            _sync_pick_targets(dict(r))
-            for r in (sec.get("recommended_stocks") or [])
-            if str(r.get("ticker", "")).strip().upper() not in declining_tickers
-        ][:SECTOR_MAX_STOCKS]
-        clean_sector_analyses.append({**sec, "recommended_stocks": recs})
-
     clean_top_picks = [
         _sync_pick_targets(dict(p))
         for p in (summary_res.get("top_picks") or [])
         if str(p.get("ticker", "")).strip().upper() not in declining_tickers
     ]
+
+    # top_picks에 있는 종목이 해당 섹터 recommended_stocks에 빠졌을 경우 자동 보완
+    top_picks_by_sector = {}
+    for p in clean_top_picks:
+        p_tk = str(p.get("ticker", "")).strip().upper()
+        p_sec = str(p.get("sector") or (raw_by_tk.get(p_tk) or {}).get("sector") or "").strip()
+        if p_sec and p_tk:
+            top_picks_by_sector.setdefault(p_sec, []).append(p)
+
+    clean_sector_analyses = []
+    for sec in (summary_res.get("sector_analyses") or []):
+        sec_name = str(sec.get("sector") or "").strip()
+        recs = [
+            _sync_pick_targets(dict(r))
+            for r in (sec.get("recommended_stocks") or [])
+            if str(r.get("ticker", "")).strip().upper() not in declining_tickers
+        ]
+        existing_tks = {str(r.get("ticker", "")).strip().upper() for r in recs}
+
+        # 같은 섹터의 top_pick이 섹터 추천에서 누락된 경우 우선 편입
+        for tp in top_picks_by_sector.get(sec_name, []):
+            tp_tk = str(tp.get("ticker", "")).strip().upper()
+            if tp_tk and tp_tk not in existing_tks and tp_tk not in declining_tickers:
+                sa_item = sa_by_tk.get(tp_tk) or {}
+                recs.insert(0, _sync_pick_targets({
+                    "name": tp.get("name") or sa_item.get("name") or tp_tk,
+                    "ticker": tp_tk,
+                    "consensus": tp.get("consensus") or sa_item.get("consensus") or "선제적 관심",
+                    "pattern_tag": tp.get("pattern_tag") or "통합 추천 선정",
+                    "reason": tp.get("reason") or sa_item.get("outlook") or "전체 통합 추천 TOP에 선정된 핵심 종목입니다."
+                }))
+                existing_tks.add(tp_tk)
+
+        # 섹터 추천이 비어 있거나 3개 미만이면 해당 섹터 후보 중 사양·쇠퇴가 아닌 상위 종목으로 보충
+        if len(recs) < SECTOR_MAX_STOCKS:
+            sec_cands = []
+            for item_obj in (sector_top3_map.get(sec_name) or []):
+                c_tk = str(item_obj.get("ticker", "")).strip().upper()
+                if c_tk and c_tk not in declining_tickers:
+                    sec_cands.append(c_tk)
+            for s_item in all_stock_analyses:
+                c_tk = str(s_item.get("ticker", "")).strip().upper()
+                c_sec = str(s_item.get("sector") or (raw_by_tk.get(c_tk) or {}).get("sector") or "").strip()
+                if c_sec == sec_name and c_tk and c_tk not in declining_tickers and c_tk not in sec_cands:
+                    sec_cands.append(c_tk)
+            for c_tk in sec_cands:
+                if len(recs) >= SECTOR_MAX_STOCKS:
+                    break
+                if c_tk in existing_tks:
+                    continue
+                sa_item = sa_by_tk.get(c_tk)
+                if not sa_item:
+                    continue
+                recs.append(_sync_pick_targets({
+                    "name": sa_item.get("name") or c_tk,
+                    "ticker": c_tk,
+                    "consensus": sa_item.get("consensus") or "선제적 관심",
+                    "pattern_tag": ((sa_item.get("detected_patterns") or [{}])[0] or {}).get("name") or "실적·수급 상위",
+                    "reason": sa_item.get("outlook") or (sa_item.get("track_b_pure_ai") or {}).get("comment") or "섹터 내 실적·수급 지표가 양호한 종목입니다."
+                }))
+                existing_tks.add(c_tk)
+
+        clean_sector_analyses.append({**sec, "recommended_stocks": recs[:SECTOR_MAX_STOCKS]})
 
     output = {
         "updated_at": NOW_KST.strftime("%Y-%m-%d %H:%M KST"),
