@@ -1,5 +1,20 @@
 [
   {
+    "id": "2026-12-10_1429_intraday_pm",
+    "filename": "2026-12-10_1429_intraday_pm.md",
+    "created_at": "2026-12-10 14:29 KST",
+    "mode": "intraday_pm",
+    "mode_label": "장중 오후 점검",
+    "title": "[12/10 14:29] 장중 오후 점검",
+    "market_mode": "공격",
+    "top_picks": [
+      "SK하이닉스",
+      "HD한국조선해양",
+      "LS ELECTRIC"
+    ],
+    "stock_count": 58
+  },
+  {
     "id": "2026-12-10_1300_intraday_pm",
     "filename": "2026-12-10_1300_intraday_pm.md",
     "created_at": "2026-12-10 13:00 KST",
