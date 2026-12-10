@@ -1,5 +1,20 @@
 [
   {
+    "id": "2026-12-11_0800_pre_market",
+    "filename": "2026-12-11_0800_pre_market.md",
+    "created_at": "2026-12-11 08:00 KST",
+    "mode": "pre_market",
+    "mode_label": "장전 브리핑",
+    "title": "[12/11 08:00] 장전 브리핑",
+    "market_mode": "방어",
+    "top_picks": [
+      "효성중공업",
+      "한화에어로스페이스",
+      "셀트리온"
+    ],
+    "stock_count": 58
+  },
+  {
     "id": "2026-12-11_0701_pre_market",
     "filename": "2026-12-11_0701_pre_market.md",
     "created_at": "2026-12-11 07:01 KST",
@@ -433,20 +448,5 @@
       "LS ELECTRIC"
     ],
     "stock_count": 15
-  },
-  {
-    "id": "2026-12-08_1114_intraday_am",
-    "filename": "2026-12-08_1114_intraday_am.md",
-    "created_at": "2026-12-08 11:14 KST",
-    "mode": "intraday_am",
-    "mode_label": "장중 오전 점검",
-    "title": "[12/08 11:14] 장중 오전 점검",
-    "market_mode": "중립",
-    "top_picks": [
-      "HD현대일렉트릭",
-      "삼성전자",
-      "한화오션"
-    ],
-    "stock_count": 23
   }
 ]
