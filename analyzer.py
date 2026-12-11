@@ -14,6 +14,8 @@ KST = timezone(timedelta(hours=9))
 NOW_KST = datetime.now(KST)
 
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")
+DART_API_KEY = os.environ.get("DART_API_KEY", "").strip()
+CYCLE_STATE_FILE = "cycle_state.json"
 KAKAO_NOTIFY = os.environ.get("KAKAO_NOTIFY", "false").strip().lower() == "true"
 KAKAO_REST_API_KEY = os.environ.get("KAKAO_REST_API_KEY", "").strip()
 KAKAO_REFRESH_TOKEN = os.environ.get("KAKAO_REFRESH_TOKEN", "").strip()
@@ -1165,6 +1167,298 @@ def fetch_naver_daily_history(krx_code, count=2500):
     except Exception:
         return pd.DataFrame()
 
+DART_CORP_CACHE = {}
+
+def load_dart_corp_map():
+    """Open DART API 키가 설정된 경우 상장사 고유번호(corp_code) 매핑 로드"""
+    global DART_CORP_CACHE
+    if DART_CORP_CACHE or not DART_API_KEY:
+        return DART_CORP_CACHE
+    try:
+        import zipfile, io, xml.etree.ElementTree as ET
+        url = f"https://opendart.fss.or.kr/api/corpCode.xml?crtfc_key={DART_API_KEY}"
+        resp = requests.get(url, timeout=20)
+        if resp.status_code == 200 and resp.content[:2] == b"PK":
+            zf = zipfile.ZipFile(io.BytesIO(resp.content))
+            xml_bytes = zf.read(zf.namelist()[0])
+            root = ET.fromstring(xml_bytes)
+            for item in root.findall("list"):
+                sc = (item.findtext("stock_code") or "").strip()
+                cc = (item.findtext("corp_code") or "").strip()
+                if sc and cc and len(sc) == 6:
+                    DART_CORP_CACHE[sc] = cc
+    except Exception:
+        pass
+    return DART_CORP_CACHE
+
+def classify_disclosure_impact(title):
+    """공시 제목을 긍정/주의/일정·중립으로 분류"""
+    t = str(title or "")
+    pos_kw = ["단일판매", "공급계약", "수주", "잠정실적", "매출액또는손익구조", "자기주식취득", "소각", "현금ㆍ현물배당", "무상증자", "신규시설투자"]
+    neg_kw = ["유상증자", "전환사채", "신주인수권부사채", "감자", "횡령", "배임", "상장적격성", "불성실공시", "거래정지", "정정신고", "소송"]
+    sched_kw = ["주주총회", "기업설명회", "IR", "결산실적공시예고", "배당기준일"]
+    if any(k in t for k in neg_kw):
+        return "주의"
+    if any(k in t for k in pos_kw):
+        return "긍정"
+    if any(k in t for k in sched_kw):
+        return "일정"
+    return "일반"
+
+def fetch_dart_disclosures(krx_code, stock_name="", days=60, limit=5):
+    """최근 60일 DART/KIND 공식 공시 목록 조회 (Open DART API 우선 + KIND/네이버 공시 자동 폴백)"""
+    if not krx_code:
+        return []
+    disclosures = []
+    bgn_de = (NOW_KST - timedelta(days=days)).strftime("%Y%m%d")
+    end_de = NOW_KST.strftime("%Y%m%d")
+
+    # 1) Open DART 공식 API (DART_API_KEY가 있을 때)
+    if DART_API_KEY:
+        try:
+            corp_map = load_dart_corp_map()
+            corp_code = corp_map.get(krx_code)
+            if corp_code:
+                url = (
+                    f"https://opendart.fss.or.kr/api/list.json"
+                    f"?crtfc_key={DART_API_KEY}&corp_code={corp_code}&bgn_de={bgn_de}&end_de={end_de}&page_count=15"
+                )
+                resp = requests.get(url, timeout=10)
+                if resp.status_code == 200:
+                    j = resp.json()
+                    for row in (j.get("list") or [])[:limit]:
+                        r_nm = (row.get("report_nm") or "").strip()
+                        r_dt = (row.get("rcept_dt") or "").strip()
+                        r_no = (row.get("rcept_no") or "").strip()
+                        dt_fmt = f"{r_dt[:4]}-{r_dt[4:6]}-{r_dt[6:8]}" if len(r_dt) == 8 else r_dt
+                        if r_nm:
+                            disclosures.append({
+                                "date": dt_fmt,
+                                "title": r_nm,
+                                "impact": classify_disclosure_impact(r_nm),
+                                "link": f"https://dart.fss.or.kr/dsaf001/main.do?rcpNo={r_no}" if r_no else "",
+                                "source": "OpenDART"
+                            })
+                    if disclosures:
+                        return disclosures[:limit]
+        except Exception:
+            pass
+
+    # 2) API 키 미설정 시 KIND / 네이버 증권 모바일 공시 API 자동 폴백 (무료·키 불필요)
+    try:
+        url = f"https://m.stock.naver.com/api/stock/{krx_code}/disclosure?pageSize=12&page=1"
+        resp = requests.get(url, headers=NAVER_HEADERS, timeout=10)
+        if resp.status_code == 200:
+            rows = resp.json()
+            if isinstance(rows, dict):
+                rows = rows.get("result") or rows.get("list") or rows.get("disclosures") or []
+            if isinstance(rows, list):
+                for row in rows[:limit]:
+                    title = str(row.get("title") or row.get("reportName") or row.get("subj") or "").strip()
+                    raw_dt = str(row.get("date") or row.get("rceptDt") or row.get("dt") or "").strip()
+                    clean_dt = re.sub(r"[^0-9]", "", raw_dt)
+                    dt_fmt = f"{clean_dt[:4]}-{clean_dt[4:6]}-{clean_dt[6:8]}" if len(clean_dt) >= 8 else raw_dt
+                    link = str(row.get("url") or row.get("link") or "").strip()
+                    if not link and row.get("rceptNo"):
+                        link = f"https://dart.fss.or.kr/dsaf001/main.do?rcpNo={row['rceptNo']}"
+                    if not link:
+                        link = f"https://m.stock.naver.com/domestic/stock/{krx_code}/notice"
+                    if title:
+                        disclosures.append({
+                            "date": dt_fmt,
+                            "title": title,
+                            "impact": classify_disclosure_impact(title),
+                            "link": link,
+                            "source": "KIND/공시"
+                        })
+    except Exception:
+        pass
+
+    return disclosures[:limit]
+
+def fetch_earnings_schedule_and_consensus(krx_code, naver_fin, disclosures):
+    """분기/연간 컨센서스(E) 방향 및 다음 실적 발표 시즌·D-day 경계 정보 산출"""
+    info = {
+        "next_earnings_window": "",
+        "earnings_alert": "",
+        "consensus_trend": "추정치 미확인",
+        "forward_rev_yoy": None,
+        "forward_op_yoy": None
+    }
+    # 1) 한국 상장사 법정 결산·분기보고서 제출 마감일 기반 실적 발표 시즌 계산
+    y = NOW_KST.year
+    deadlines = [
+        (datetime(y, 3, 31, tzinfo=KST), f"{y-1}년 사업보고서·4Q 확정 시즌"),
+        (datetime(y, 5, 15, tzinfo=KST), f"{y}년 1Q 실적 발표 시즌"),
+        (datetime(y, 8, 14, tzinfo=KST), f"{y}년 2Q(반기) 실적 발표 시즌"),
+        (datetime(y, 11, 14, tzinfo=KST), f"{y}년 3Q 실적 발표 시즌"),
+        (datetime(y + 1, 3, 31, tzinfo=KST), f"{y}년 사업보고서·4Q 확정 시즌"),
+    ]
+    for dl_dt, label in deadlines:
+        diff_days = (dl_dt.date() - NOW_KST.date()).days
+        if diff_days >= -3:
+            if diff_days < 0:
+                info["next_earnings_window"] = f"{label} 마감 직후"
+            elif diff_days <= 14:
+                info["next_earnings_window"] = f"{label} (마감 D-{diff_days})"
+                info["earnings_alert"] = f"실적 발표 임박(D-{diff_days}) · 단기 변동성 경계"
+            else:
+                info["next_earnings_window"] = f"{label} (약 {diff_days}일 전)"
+            break
+
+    # 공시 목록에 '잠정실적' 또는 '결산실적공시예고'가 있으면 최우선 반영
+    for d in (disclosures or []):
+        dt_s = d.get("date", "")
+        tl = d.get("title", "")
+        if "잠정실적" in tl or "매출액또는손익구조" in tl:
+            info["earnings_alert"] = f"최근 실적 공시 반영({dt_s}: {tl[:24]})"
+            break
+        if "실적공시예고" in tl or "기업설명회" in tl:
+            info["next_earnings_window"] = f"IR/실적 예고 공시({dt_s})"
+
+    # 2) 네이버 연간 재무의 추정치(E) 기반 컨센서스 방향 산출
+    trend = (naver_fin or {}).get("financial_trend") or []
+    est_items = [x for x in trend if "(E)" in str(x.get("period", ""))]
+    act_items = [x for x in trend if "(E)" not in str(x.get("period", ""))]
+    if est_items and act_items:
+        latest_est = est_items[-1]
+        latest_act = act_items[-1]
+        e_rev, a_rev = latest_est.get("revenue"), latest_act.get("revenue")
+        e_op, a_op = latest_est.get("op_profit"), latest_act.get("op_profit")
+        if e_rev and a_rev and a_rev > 0:
+            info["forward_rev_yoy"] = round(((e_rev - a_rev) / abs(a_rev)) * 100, 1)
+        if e_op is not None and a_op is not None and a_op != 0:
+            info["forward_op_yoy"] = round(((e_op - a_op) / abs(a_op)) * 100, 1)
+
+        if a_op is not None and a_op < 0 and (e_op is not None and e_op > 0):
+            info["consensus_trend"] = f"{latest_est.get('period')} 흑자 전환 컨센서스"
+        elif info["forward_op_yoy"] is not None:
+            if info["forward_op_yoy"] >= 15:
+                info["consensus_trend"] = f"{latest_est.get('period')} 영업이익 +{info['forward_op_yoy']}% 성장 전망"
+            elif info["forward_op_yoy"] <= -15:
+                info["consensus_trend"] = f"{latest_est.get('period')} 영업이익 {info['forward_op_yoy']}% 역성장 우려"
+            else:
+                info["consensus_trend"] = f"{latest_est.get('period')} 실적 완만한 흐름 ({info['forward_op_yoy']:+}%)"
+
+    return info
+
+def deduplicate_and_tag_news(news_items):
+    """유사 중복 뉴스 제거 및 [실적/수주/정책/일반] 맥락 태그 부여"""
+    if not news_items:
+        return []
+    seen_prefixes = set()
+    cleaned = []
+    for n in news_items:
+        if not isinstance(n, dict):
+            continue
+        title = str(n.get("title") or "").strip()
+        link = str(n.get("link") or "").strip()
+        if not title or not link:
+            continue
+        # 언론사 꼬리표 제거 후 앞 14글자로 중복 기사 필터링
+        core = re.sub(r"\s*-\s*[^-]+$", "", title).strip()
+        norm_key = re.sub(r"[^가-힣a-zA-Z0-9]", "", core)[:14]
+        if norm_key and norm_key in seen_prefixes:
+            continue
+        if norm_key:
+            seen_prefixes.add(norm_key)
+
+        tag = "동향"
+        if any(k in core for k in ["실적", "영업이익", "흑자", "적자", "컨센서스", "어닝", "매출"]):
+            tag = "실적"
+        elif any(k in core for k in ["수주", "계약", "공급", "납품", "양산", "출시", "특허"]):
+            tag = "수주·사업"
+        elif any(k in core for k in ["유상증자", "CB", "공매도", "하락", "급락", "우려", "소송", "리콜"]):
+            tag = "리스크"
+        cleaned.append({"title": title, "link": link, "tag": tag})
+    return cleaned
+
+def load_cycle_state():
+    """직전 실행에서 확정된 종목별 6단계 국면 상태(히스테리시스용) 로드"""
+    if not os.path.exists(CYCLE_STATE_FILE):
+        return {}
+    try:
+        with open(CYCLE_STATE_FILE, "r", encoding="utf-8") as f:
+            data = json.load(f)
+            return data if isinstance(data, dict) else {}
+    except Exception:
+        return {}
+
+def save_cycle_state(state_dict):
+    try:
+        with open(CYCLE_STATE_FILE, "w", encoding="utf-8") as f:
+            json.dump(state_dict, f, ensure_ascii=False, indent=2)
+    except Exception:
+        pass
+
+def apply_cycle_hysteresis(all_stock_analyses, raw_by_tk, prev_state):
+    """
+    [국면 안정화 규칙 (Hysteresis)]
+    - 하루·1회성 데이터 노이즈로 인해 6단계 국면이 급변하는 것을 방지.
+    - 1) 직전 확정 국면과 다른 국면이 제시되면 '후보(pending_stage)'로 기록하고 1회 유예(기존 확정 국면 유지).
+    - 2) 연속 2회 이상 동일 신규 국면이 확인되거나, 펀더멘털/장기추세선(36개월선)이 15% 이상 급변한 중대 이벤트일 때만 즉시 국면 전환 확정.
+    """
+    next_state = dict(prev_state or {})
+    for sa in all_stock_analyses:
+        tk = str(sa.get("ticker") or "").strip().upper()
+        if not tk:
+            continue
+        rm = raw_by_tk.get(tk) or {}
+        proposed = str(sa.get("cycle_stage") or rm.get("cycle_stage_auto") or "② 회복·초기 상승기").strip()
+        rec = prev_state.get(tk)
+
+        if not rec or not rec.get("confirmed_stage"):
+            next_state[tk] = {
+                "confirmed_stage": proposed,
+                "pending_stage": "",
+                "pending_count": 0,
+                "updated_at": NOW_KST.strftime("%Y-%m-%d %H:%M KST")
+            }
+            sa["cycle_stability"] = "신규 확정"
+            continue
+
+        confirmed = rec["confirmed_stage"]
+        if proposed == confirmed:
+            next_state[tk] = {
+                "confirmed_stage": confirmed,
+                "pending_stage": "",
+                "pending_count": 0,
+                "updated_at": NOW_KST.strftime("%Y-%m-%d %H:%M KST")
+            }
+            sa["cycle_stage"] = confirmed
+            sa["cycle_stability"] = "국면 유지(안정)"
+            continue
+
+        # 중대 돌파/붕괴 예외(36개월 장기추세선 대비 ±18% 이상 괴리 급변) 시 즉시 전환 허용
+        ma36_diff = ((rm.get("chart_10y") or {}).get("ma36_diff_pct"))
+        major_break = (ma36_diff is not None and abs(float(ma36_diff)) >= 18.0)
+
+        prev_pending = rec.get("pending_stage", "")
+        prev_cnt = int(rec.get("pending_count") or 0)
+        new_cnt = (prev_cnt + 1) if prev_pending == proposed else 1
+
+        if major_break or new_cnt >= 2:
+            next_state[tk] = {
+                "confirmed_stage": proposed,
+                "pending_stage": "",
+                "pending_count": 0,
+                "updated_at": NOW_KST.strftime("%Y-%m-%d %H:%M KST")
+            }
+            sa["cycle_stage"] = proposed
+            sa["cycle_stability"] = f"국면 전환 확정({'장기선 돌파/이탈' if major_break else '2회 연속 확인'})"
+        else:
+            # 1회성 변동은 보류하고 직전 확정 국면 유지
+            next_state[tk] = {
+                "confirmed_stage": confirmed,
+                "pending_stage": proposed,
+                "pending_count": new_cnt,
+                "updated_at": NOW_KST.strftime("%Y-%m-%d %H:%M KST")
+            }
+            sa["cycle_stage"] = confirmed
+            sa["cycle_stability"] = f"국면 유지(전환 후보 1/2회 관찰: {proposed})"
+
+    return next_state
+
 def collect_stock_metrics(item):
     ticker = item["ticker"]
     krx_code = ticker.split(".")[0] if (".KS" in ticker or ".KQ" in ticker) and ticker.split(".")[0].isdigit() else None
@@ -1304,8 +1598,10 @@ def collect_stock_metrics(item):
             "financial_trend": naver_fin.get("financial_trend", []),
             "supply": supply_full, "volume_profile": volume_profile,
             "chart_60d": chart_60d, "chart_10y": chart_10y,
-            "news": get_news_with_links(item["name"], limit=3)
+            "disclosures": fetch_dart_disclosures(krx_code, item["name"], days=60, limit=5),
+            "news": deduplicate_and_tag_news(get_news_with_links(item["name"], limit=5))
         }
+        metrics["earnings_meta"] = fetch_earnings_schedule_and_consensus(krx_code, naver_fin, metrics["disclosures"])
         metrics["pre_signals"] = pre_detect_signals(metrics)
         e_sc, s_sc, es_tot = calc_earnings_supply_score(metrics)
         metrics["earnings_score"] = e_sc
@@ -1418,7 +1714,11 @@ def compact_metrics_for_prompt(metrics_list):
             "inst_20d_eok": sup.get("inst_20d_eok"), "indiv_20d_eok": sup.get("indiv_20d_eok"),
             "foreign_streak": sup.get("foreign_streak"), "inst_streak": sup.get("inst_streak"),
             "support_zone": vp.get("support_zone"), "resistance_zone": vp.get("resistance_zone"),
-            "poc_price": vp.get("poc_price"), "pre_signals": m.get("pre_signals", []), "news": m.get("news", [])
+            "poc_price": vp.get("poc_price"), "pre_signals": m.get("pre_signals", []),
+            "disclosures": m.get("disclosures", []),
+            "earnings_meta": m.get("earnings_meta", {}),
+            "prev_confirmed_stage": m.get("prev_confirmed_stage", ""),
+            "news": m.get("news", [])
         })
     return compact
 
@@ -1452,6 +1752,9 @@ def build_batch_stock_prompt(mode, macro, batch_compact):
    - (a) 매수 우위('강력 추천'/'선제적 관심'): stop_loss_review(-5%~-14%) < price < target_1_conservative(+8%~+25%) < target_2_optimistic(+18%~+45%)
    - (b) 관망('관망'): stop_loss_review(-8%~-14%, 이탈손절) < target_2_optimistic(-3%~-9%, 눌림목 재진입가) < price < target_1_conservative(+4%~+12%, 단기 반등상단)
    - (c) 주의·경계('가치 함정 경계' 또는 Track A/B '주의'): 상승 목표가를 제시하지 말고, stop_loss_review(-14%~-24%, 2차 하방위험선) < target_2_optimistic(-6%~-13%, 1차 하방지지선) < price < target_1_conservative(+2%~+7%, 기술적 반등 비중축소가) 순서로 제시하세요.
+10. [DART 공시·실적 발표 일정·국면 안정화 반영 규칙]
+   - 각 종목 데이터의 disclosures(최근 60일 공식 공시)와 earnings_meta(컨센서스 방향 및 다음 실적 발표 시즌)를 반드시 분석에 반영하세요. 수주·잠정실적 호조 공시는 긍정 요인으로, 유상증자·CB·정정·불성실 공시는 리스크로 명시하세요.
+   - prev_confirmed_stage(직전 확정 국면)가 있을 경우, 하루치 가격·수급 노이즈만으로 국면을 성급히 바꾸지 말고 다년간 실적·36개월 추세선·공시 팩트 변화가 분명할 때만 국면 전환을 제시하세요.
 
 [실행 시점]: {NOW_KST.strftime('%Y-%m-%d %H:%M KST')} / 모드: {mode}
 [거시 참고]: {json.dumps(macro, ensure_ascii=False)}
@@ -1489,9 +1792,6 @@ def build_summary_prompt(mode, macro, selected_sectors, stock_summaries):
 당신은 한국 주식 포트폴리오 수석 애널리스트입니다.
 1단계 분석 결과({len(stock_summaries)}개)를 종합하여 거시 브리핑, 선택 섹터별 분석·추천(섹터별 최대 3종목), 전체 통합 TOP 4 종목을 선정하세요.
 단, cycle_stage가 '⑥ 사양·구조적 쇠퇴기'이거나 is_structural_decline이 true인 종목은 추천 종목(recommended_stocks, top_picks)에서 절대 제외하세요.
-[필수 교차 일관성 규칙]
-- top_picks(전체 통합 추천 TOP)에 선정된 종목 중 특정 섹터(sector)에 속한 종목은 반드시 해당 섹터의 recommended_stocks(섹터별 AI 추천 종목)에도 누락 없이 포함시키세요.
-- 각 섹터의 recommended_stocks에는 해당 섹터 종목 중 점수(Track A/B)가 높고 사양·쇠퇴가 아닌 종목을 최대 3개까지 채워주세요.
 문자열 안에 쌍따옴표(") 금지, 작은따옴표(')만 사용하세요.
 
 [거시 데이터]: {json.dumps(macro, ensure_ascii=False)}
@@ -1833,6 +2133,11 @@ def main():
             return matched_tk
         return tk
 
+    prev_cycle_state = load_cycle_state()
+    for m in all_metrics:
+        st_rec = prev_cycle_state.get(m["ticker"]) or {}
+        m["prev_confirmed_stage"] = st_rec.get("confirmed_stage", "")
+
     total_batches = (len(all_metrics) + BATCH_SIZE - 1) // BATCH_SIZE
     for b_idx in range(total_batches):
         batch = all_metrics[b_idx * BATCH_SIZE : (b_idx + 1) * BATCH_SIZE]
@@ -1960,6 +2265,9 @@ def main():
                 tb["verdict"] = normalize_verdict(tb["score"])
         sanitize_stock_targets(sa, rm)
 
+    updated_cycle_state = apply_cycle_hysteresis(all_stock_analyses, raw_by_tk, prev_cycle_state)
+    save_cycle_state(updated_cycle_state)
+
     summaries_for_step2 = []
     for sa in all_stock_analyses:
         tk = sa.get("ticker", "")
@@ -1996,74 +2304,114 @@ def main():
                 item_obj["stop_loss"] = tg["stop_loss_review"]
         return item_obj
 
+    # 1. top_picks와 sector_analyses 간 일관성 보장:
+    #    - top_picks에 선정된 종목은 해당 섹터 recommended_stocks에도 포함되도록 보완
+    #    - 섹터 recommended_stocks가 비어있거나 부족하면 해당 섹터의 고점수 종목(실적·수급/거장·AI 점수 순)으로 자동 채움
+    sec_candidates_map = {}
+    for sa in all_stock_analyses:
+        tk = str(sa.get("ticker", "")).strip().upper()
+        if not tk or tk in declining_tickers:
+            continue
+        rm = raw_by_tk.get(tk) or {}
+        sec_nm = str(sa.get("sector") or rm.get("sector") or "").strip()
+        if not sec_nm:
+            continue
+        ta_sc = parse_num((sa.get("track_a_masters") or {}).get("score")) or 0
+        tb_sc = parse_num((sa.get("track_b_pure_ai") or {}).get("score")) or 0
+        es_sc = parse_num(rm.get("es_total_score")) or 0
+        rank_tuple = (es_sc, (ta_sc + tb_sc) / 2.0)
+        sec_candidates_map.setdefault(sec_nm, []).append((rank_tuple, sa, rm))
+
+    for sec_nm in sec_candidates_map:
+        sec_candidates_map[sec_nm].sort(key=lambda x: x[0], reverse=True)
+
+    def _build_rec_from_sa(sa, rm, sec_nm, reason_fallback=""):
+        tg = sa.get("targets") if isinstance(sa.get("targets"), dict) else {}
+        ta_c = (sa.get("track_a_masters") or {}).get("comment") or ""
+        tb_c = (sa.get("track_b_pure_ai") or {}).get("comment") or ""
+        auto_reason = sa.get("outlook") or reason_fallback or f"{tb_c} {ta_c}".strip() or "실적·수급 및 추세 지표 기준 유망 종목입니다."
+        top_pat = ""
+        pats = sa.get("detected_patterns") or []
+        if pats and isinstance(pats[0], dict):
+            top_pat = pats[0].get("name") or ""
+        return _sync_pick_targets({
+            "name": sa.get("name"),
+            "ticker": str(sa.get("ticker", "")).strip().upper(),
+            "sector": sec_nm,
+            "current_price": (rm or {}).get("price") or 0,
+            "target_1": tg.get("target_1_conservative") or 0,
+            "target_2": tg.get("target_2_optimistic") or 0,
+            "stop_loss": tg.get("stop_loss_review") or 0,
+            "consensus": sa.get("consensus") or "선제적 관심",
+            "pattern_tag": top_pat,
+            "reason": auto_reason[:160]
+        })
+
     clean_top_picks = [
         _sync_pick_targets(dict(p))
         for p in (summary_res.get("top_picks") or [])
         if str(p.get("ticker", "")).strip().upper() not in declining_tickers
     ]
 
-    # top_picks에 있는 종목이 해당 섹터 recommended_stocks에 빠졌을 경우 자동 보완
-    top_picks_by_sector = {}
+    top_picks_by_sec = {}
     for p in clean_top_picks:
         p_tk = str(p.get("ticker", "")).strip().upper()
         p_sec = str(p.get("sector") or (raw_by_tk.get(p_tk) or {}).get("sector") or "").strip()
-        if p_sec and p_tk:
-            top_picks_by_sector.setdefault(p_sec, []).append(p)
+        if not p_sec and p_tk in sa_by_tk:
+            p_sec = str(sa_by_tk[p_tk].get("sector") or "").strip()
+        if p_sec:
+            top_picks_by_sec.setdefault(p_sec, []).append(p)
 
     clean_sector_analyses = []
+    seen_sec_names = set()
     for sec in (summary_res.get("sector_analyses") or []):
-        sec_name = str(sec.get("sector") or "").strip()
+        sec_nm = str(sec.get("sector") or "").strip()
+        if sec_nm:
+            seen_sec_names.add(sec_nm)
         recs = [
             _sync_pick_targets(dict(r))
             for r in (sec.get("recommended_stocks") or [])
             if str(r.get("ticker", "")).strip().upper() not in declining_tickers
         ]
-        existing_tks = {str(r.get("ticker", "")).strip().upper() for r in recs}
-
-        # 같은 섹터의 top_pick이 섹터 추천에서 누락된 경우 우선 편입
-        for tp in top_picks_by_sector.get(sec_name, []):
+        # 해당 섹터의 top_picks 종목이 누락되었으면 앞에 우선 포함
+        existing_rec_tks = {str(r.get("ticker", "")).strip().upper() for r in recs}
+        for tp in reversed(top_picks_by_sec.get(sec_nm, [])):
             tp_tk = str(tp.get("ticker", "")).strip().upper()
-            if tp_tk and tp_tk not in existing_tks and tp_tk not in declining_tickers:
-                sa_item = sa_by_tk.get(tp_tk) or {}
-                recs.insert(0, _sync_pick_targets({
-                    "name": tp.get("name") or sa_item.get("name") or tp_tk,
-                    "ticker": tp_tk,
-                    "consensus": tp.get("consensus") or sa_item.get("consensus") or "선제적 관심",
-                    "pattern_tag": tp.get("pattern_tag") or "통합 추천 선정",
-                    "reason": tp.get("reason") or sa_item.get("outlook") or "전체 통합 추천 TOP에 선정된 핵심 종목입니다."
-                }))
-                existing_tks.add(tp_tk)
+            if tp_tk and tp_tk not in existing_rec_tks:
+                recs.insert(0, _sync_pick_targets(dict(tp)))
+                existing_rec_tks.add(tp_tk)
 
-        # 섹터 추천이 비어 있거나 3개 미만이면 해당 섹터 후보 중 사양·쇠퇴가 아닌 상위 종목으로 보충
-        if len(recs) < SECTOR_MAX_STOCKS:
-            sec_cands = []
-            for item_obj in (sector_top3_map.get(sec_name) or []):
-                c_tk = str(item_obj.get("ticker", "")).strip().upper()
-                if c_tk and c_tk not in declining_tickers:
-                    sec_cands.append(c_tk)
-            for s_item in all_stock_analyses:
-                c_tk = str(s_item.get("ticker", "")).strip().upper()
-                c_sec = str(s_item.get("sector") or (raw_by_tk.get(c_tk) or {}).get("sector") or "").strip()
-                if c_sec == sec_name and c_tk and c_tk not in declining_tickers and c_tk not in sec_cands:
-                    sec_cands.append(c_tk)
-            for c_tk in sec_cands:
-                if len(recs) >= SECTOR_MAX_STOCKS:
-                    break
-                if c_tk in existing_tks:
-                    continue
-                sa_item = sa_by_tk.get(c_tk)
-                if not sa_item:
-                    continue
-                recs.append(_sync_pick_targets({
-                    "name": sa_item.get("name") or c_tk,
-                    "ticker": c_tk,
-                    "consensus": sa_item.get("consensus") or "선제적 관심",
-                    "pattern_tag": ((sa_item.get("detected_patterns") or [{}])[0] or {}).get("name") or "실적·수급 상위",
-                    "reason": sa_item.get("outlook") or (sa_item.get("track_b_pure_ai") or {}).get("comment") or "섹터 내 실적·수급 지표가 양호한 종목입니다."
-                }))
-                existing_tks.add(c_tk)
+        # 추천 종목이 3개 미만이면 해당 섹터의 고점수 후보로 자동 보충
+        for _, cand_sa, cand_rm in sec_candidates_map.get(sec_nm, []):
+            if len(recs) >= SECTOR_MAX_STOCKS:
+                break
+            c_tk = str(cand_sa.get("ticker", "")).strip().upper()
+            if c_tk and c_tk not in existing_rec_tks:
+                recs.append(_build_rec_from_sa(cand_sa, cand_rm, sec_nm))
+                existing_rec_tks.add(c_tk)
 
         clean_sector_analyses.append({**sec, "recommended_stocks": recs[:SECTOR_MAX_STOCKS]})
+
+    # top_picks에 포함된 섹터가 sector_analyses에 누락된 경우 자동 생성
+    for p_sec, p_list in top_picks_by_sec.items():
+        if p_sec and p_sec not in seen_sec_names:
+            recs = [_sync_pick_targets(dict(x)) for x in p_list[:SECTOR_MAX_STOCKS]]
+            existing_rec_tks = {str(r.get("ticker", "")).strip().upper() for r in recs}
+            for _, cand_sa, cand_rm in sec_candidates_map.get(p_sec, []):
+                if len(recs) >= SECTOR_MAX_STOCKS:
+                    break
+                c_tk = str(cand_sa.get("ticker", "")).strip().upper()
+                if c_tk and c_tk not in existing_rec_tks:
+                    recs.append(_build_rec_from_sa(cand_sa, cand_rm, p_sec))
+                    existing_rec_tks.add(c_tk)
+            clean_sector_analyses.append({
+                "sector": p_sec,
+                "cycle_stage": (sa_by_tk.get(recs[0]["ticker"], {}) or {}).get("cycle_stage", "② 회복·초기 상승기"),
+                "outlook": f"{p_sec} 섹터 주요 선도주 중심의 추세 및 수급 점검이 진행 중입니다.",
+                "key_catalyst": "핵심 수주 및 실적 모멘텀 지속 여부",
+                "recommended_stocks": recs[:SECTOR_MAX_STOCKS]
+            })
+            seen_sec_names.add(p_sec)
 
     output = {
         "updated_at": NOW_KST.strftime("%Y-%m-%d %H:%M KST"),

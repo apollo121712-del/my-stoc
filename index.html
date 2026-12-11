@@ -1096,6 +1096,7 @@ jobs:
       - name: 주식 데이터 수집 및 투트랙 AI 분석 실행
         env:
           GEMINI_API_KEY: \${{ secrets.GEMINI_API_KEY }}
+          DART_API_KEY: \${{ secrets.DART_API_KEY }}
           RUN_MODE: \${{ github.event.inputs.run_mode || 'auto' }}
           KAKAO_NOTIFY: '${kakaoNotifyEnabled ? 'true' : 'false'}'
           KAKAO_REST_API_KEY: \${{ secrets.KAKAO_REST_API_KEY }}
@@ -1107,7 +1108,7 @@ jobs:
         run: |
           git config --local user.email "bot@github.com"
           git config --local user.name "Stock AI Bot"
-          git add data.json watchlist.json reports/
+          git add data.json watchlist.json cycle_state.json reports/
           git diff --quiet && git diff --staged --quiet || git commit -m "Update stock analysis & report"
           git push
 `;
@@ -2472,6 +2473,35 @@ jobs:
         const longChartHtml = renderLongCycleChart(m.chart_10y);
         const finHtml = renderFinancialPanel(m);
 
+        const em = m.earnings_meta || {};
+        const earnMetaHtml = (em.next_earnings_window || (em.consensus_trend && em.consensus_trend !== '추정치 미확인') || em.earnings_alert) ? `
+          <div class="fin-summary-row" style="margin-bottom:6px;">
+            ${em.next_earnings_window ? `<span class="fin-chip">📅 실적일정 <strong>${em.next_earnings_window}</strong></span>` : ''}
+            ${(em.consensus_trend && em.consensus_trend !== '추정치 미확인') ? `<span class="fin-chip" style="border-color:rgba(88,166,255,0.4);">📈 컨센서스 <strong style="color:var(--accent);">${em.consensus_trend}</strong></span>` : ''}
+            ${em.earnings_alert ? `<span class="fin-chip" style="border-color:rgba(210,153,34,0.5);color:#f2cc60;">⚡ ${em.earnings_alert}</span>` : ''}
+          </div>` : '';
+
+        const discArr = m.disclosures || [];
+        const discHtml = discArr.length ? `
+          <div class="panel-box">
+            <div class="panel-head">
+              <span>📑 최근 60일 DART · 기업 공식 공시</span>
+              <span style="font-size:0.68rem;color:var(--muted);">${discArr[0].source || 'DART'}</span>
+            </div>
+            ${discArr.map(dc => {
+              const impCls = dc.impact === '긍정' ? 'b-interest' : (dc.impact === '주의' ? 'b-warn' : (dc.impact === '일정' ? 'b-blue' : 'b-neutral'));
+              const titleEl = dc.link ? `<a href="${dc.link}" target="_blank" rel="noopener noreferrer">${dc.title} ↗</a>` : dc.title;
+              return `
+                <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:6px; font-size:0.76rem; padding:4px 0; border-bottom:1px solid #262d38;">
+                  <div style="min-width:0; flex:1;">
+                    <span class="badge ${impCls}" style="font-size:0.63rem; padding:1px 6px; margin-right:4px;">${dc.impact || '일반'}</span>
+                    ${titleEl}
+                  </div>
+                  <span style="font-size:0.68rem; color:var(--muted); white-space:nowrap;">${dc.date || ''}</span>
+                </div>`;
+            }).join('')}
+          </div>` : '';
+
         const yrEntries = Object.entries(m.yearly_returns || {});
         const yearHtml = yrEntries.length ? `
           <div class="year-strip">
@@ -2536,7 +2566,13 @@ jobs:
         const newsArr = m.news || [];
         const newsHtml = newsArr.length ? `
           <ul class="news-list">
-            ${newsArr.map(n => typeof n === 'object' && n.link ? `<li><a href="${n.link}" target="_blank" rel="noopener noreferrer">${n.title} ↗</a></li>` : `<li>${n}</li>`).join('')}
+            ${newsArr.map(n => {
+              if (typeof n === 'object' && n.link) {
+                const tagBadge = n.tag ? `<span class="badge b-neutral" style="font-size:0.62rem;padding:1px 5px;margin-right:4px;">${n.tag}</span>` : '';
+                return `<li>${tagBadge}<a href="${n.link}" target="_blank" rel="noopener noreferrer">${n.title} ↗</a></li>`;
+              }
+              return `<li>${n}</li>`;
+            }).join('')}
           </ul>` : '';
 
         const riskLinkHtml = (s.risk_article_url && s.risk_article_url.startsWith('http'))
@@ -2585,7 +2621,7 @@ jobs:
             <div class="panel-box">
               <div class="panel-head">
                 <span>🔄 ${periodLabel} 장기 사이클 파동 & 6단계 국면 <span class="help-q" onclick="openGlossary('CYCLE')">?</span></span>
-                <span style="font-size:0.71rem;color:var(--muted);">파동 위치 ${posLong}% · ${m.trend || '-'}</span>
+                <span style="font-size:0.71rem;color:var(--muted);">파동 위치 ${posLong}%${s.cycle_stability ? ` · <strong style="color:var(--accent);">${s.cycle_stability}</strong>` : ''}</span>
               </div>
               ${stageStepsHtml}
               ${longChartHtml}
@@ -2598,7 +2634,9 @@ jobs:
               ${s.cycle_comment ? `<div style="font-size:0.78rem; color:#d0d7de; margin-top:6px;"><strong>🤖 AI 파동 해석:</strong> ${s.cycle_comment}</div>` : ''}
             </div>
 
+            ${earnMetaHtml}
             ${finHtml}
+            ${discHtml}
             ${patternHtml}
             ${supplyHtml}
             ${vpHtml}
