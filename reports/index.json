@@ -1,5 +1,20 @@
 [
   {
+    "id": "2026-12-11_1000_intraday_am",
+    "filename": "2026-12-11_1000_intraday_am.md",
+    "created_at": "2026-12-11 10:00 KST",
+    "mode": "intraday_am",
+    "mode_label": "장중 오전 점검",
+    "title": "[12/11 10:00] 장중 오전 점검",
+    "market_mode": "방어",
+    "top_picks": [
+      "삼성SDS",
+      "효성중공업",
+      "HD현대중공업"
+    ],
+    "stock_count": 58
+  },
+  {
     "id": "2026-12-11_0800_pre_market",
     "filename": "2026-12-11_0800_pre_market.md",
     "created_at": "2026-12-11 08:00 KST",
@@ -433,20 +448,5 @@
       "현대로템"
     ],
     "stock_count": 50
-  },
-  {
-    "id": "2026-12-08_1300_intraday_pm",
-    "filename": "2026-12-08_1300_intraday_pm.md",
-    "created_at": "2026-12-08 13:00 KST",
-    "mode": "intraday_pm",
-    "mode_label": "장중 오후 점검",
-    "title": "[12/08 13:00] 장중 오후 점검",
-    "market_mode": "중립",
-    "top_picks": [
-      "HD현대중공업",
-      "HD현대일렉트릭",
-      "LS ELECTRIC"
-    ],
-    "stock_count": 15
   }
 ]
