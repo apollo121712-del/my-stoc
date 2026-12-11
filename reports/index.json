@@ -1,5 +1,19 @@
 [
   {
+    "id": "2026-12-12_0037_pre_market",
+    "filename": "2026-12-12_0037_pre_market.md",
+    "created_at": "2026-12-12 00:37 KST",
+    "mode": "pre_market",
+    "mode_label": "장전 브리핑",
+    "title": "[12/12 00:37] 장전 브리핑",
+    "market_mode": "방어",
+    "top_picks": [
+      "HD현대미포",
+      "더존비즈온"
+    ],
+    "stock_count": 2
+  },
+  {
     "id": "2026-12-11_1747_post_market",
     "filename": "2026-12-11_1747_post_market.md",
     "created_at": "2026-12-11 17:47 KST",
@@ -433,20 +447,5 @@
       "삼성SDS"
     ],
     "stock_count": 50
-  },
-  {
-    "id": "2026-12-08_2058_post_market",
-    "filename": "2026-12-08_2058_post_market.md",
-    "created_at": "2026-12-08 20:58 KST",
-    "mode": "post_market",
-    "mode_label": "장마감 심층 리포트",
-    "title": "[12/08 20:58] 장마감 심층 리포트",
-    "market_mode": "중립",
-    "top_picks": [
-      "HD현대일렉트릭",
-      "셀트리온",
-      "KB금융"
-    ],
-    "stock_count": 42
   }
 ]
