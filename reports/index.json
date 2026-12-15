@@ -1,5 +1,20 @@
 [
   {
+    "id": "2026-12-15_1425_intraday_pm",
+    "filename": "2026-12-15_1425_intraday_pm.md",
+    "created_at": "2026-12-15 14:25 KST",
+    "mode": "intraday_pm",
+    "mode_label": "장중 오후 점검",
+    "title": "[12/15 14:25] 장중 오후 점검",
+    "market_mode": "중립",
+    "top_picks": [
+      "현대모비스",
+      "셀트리온",
+      "HD현대일렉트릭"
+    ],
+    "stock_count": 58
+  },
+  {
     "id": "2026-12-15_1301_intraday_pm",
     "filename": "2026-12-15_1301_intraday_pm.md",
     "created_at": "2026-12-15 13:01 KST",
@@ -425,21 +440,6 @@
     "mode": "intraday_am",
     "mode_label": "장중 오전 점검",
     "title": "[12/10 11:45] 장중 오전 점검",
-    "market_mode": "공격",
-    "top_picks": [
-      "SK하이닉스",
-      "효성중공업",
-      "HD현대중공업"
-    ],
-    "stock_count": 58
-  },
-  {
-    "id": "2026-12-10_1001_intraday_am",
-    "filename": "2026-12-10_1001_intraday_am.md",
-    "created_at": "2026-12-10 10:01 KST",
-    "mode": "intraday_am",
-    "mode_label": "장중 오전 점검",
-    "title": "[12/10 10:01] 장중 오전 점검",
     "market_mode": "공격",
     "top_picks": [
       "SK하이닉스",
