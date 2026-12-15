@@ -1,5 +1,20 @@
 [
   {
+    "id": "2026-12-16_0759_pre_market",
+    "filename": "2026-12-16_0759_pre_market.md",
+    "created_at": "2026-12-16 07:59 KST",
+    "mode": "pre_market",
+    "mode_label": "장전 브리핑",
+    "title": "[12/16 07:59] 장전 브리핑",
+    "market_mode": "방어",
+    "top_picks": [
+      "HPSP",
+      "하이록코리아",
+      "셀트리온"
+    ],
+    "stock_count": 58
+  },
+  {
     "id": "2026-12-16_0700_pre_market",
     "filename": "2026-12-16_0700_pre_market.md",
     "created_at": "2026-12-16 07:00 KST",
@@ -430,21 +445,6 @@
       "SK하이닉스",
       "효성중공업",
       "삼성중공업"
-    ],
-    "stock_count": 58
-  },
-  {
-    "id": "2026-12-10_1601_post_market",
-    "filename": "2026-12-10_1601_post_market.md",
-    "created_at": "2026-12-10 16:01 KST",
-    "mode": "post_market",
-    "mode_label": "장마감 심층 리포트",
-    "title": "[12/10 16:01] 장마감 심층 리포트",
-    "market_mode": "공격",
-    "top_picks": [
-      "SK하이닉스",
-      "HD현대중공업",
-      "LS ELECTRIC"
     ],
     "stock_count": 58
   }
