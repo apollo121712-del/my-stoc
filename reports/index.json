@@ -1,5 +1,20 @@
 [
   {
+    "id": "2026-12-16_1331_intraday_pm",
+    "filename": "2026-12-16_1331_intraday_pm.md",
+    "created_at": "2026-12-16 13:31 KST",
+    "mode": "intraday_pm",
+    "mode_label": "장중 오후 점검",
+    "title": "[12/16 13:31] 장중 오후 점검",
+    "market_mode": "중립",
+    "top_picks": [
+      "LS ELECTRIC",
+      "효성중공업",
+      "HD현대일렉트릭"
+    ],
+    "stock_count": 58
+  },
+  {
     "id": "2026-12-16_1301_intraday_pm",
     "filename": "2026-12-16_1301_intraday_pm.md",
     "created_at": "2026-12-16 13:01 KST",
@@ -430,21 +445,6 @@
       "삼성SDS",
       "효성중공업",
       "HD현대중공업"
-    ],
-    "stock_count": 58
-  },
-  {
-    "id": "2026-12-11_0800_pre_market",
-    "filename": "2026-12-11_0800_pre_market.md",
-    "created_at": "2026-12-11 08:00 KST",
-    "mode": "pre_market",
-    "mode_label": "장전 브리핑",
-    "title": "[12/11 08:00] 장전 브리핑",
-    "market_mode": "방어",
-    "top_picks": [
-      "효성중공업",
-      "한화에어로스페이스",
-      "셀트리온"
     ],
     "stock_count": 58
   }
