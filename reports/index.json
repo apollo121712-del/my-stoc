@@ -1,5 +1,20 @@
 [
   {
+    "id": "2026-12-17_1000_intraday_am",
+    "filename": "2026-12-17_1000_intraday_am.md",
+    "created_at": "2026-12-17 10:00 KST",
+    "mode": "intraday_am",
+    "mode_label": "장중 오전 점검",
+    "title": "[12/17 10:00] 장중 오전 점검",
+    "market_mode": "공격",
+    "top_picks": [
+      "삼성전자",
+      "SK하이닉스",
+      "효성중공업"
+    ],
+    "stock_count": 57
+  },
+  {
     "id": "2026-12-17_0724_pre_market",
     "filename": "2026-12-17_0724_pre_market.md",
     "created_at": "2026-12-17 07:24 KST",
@@ -425,21 +440,6 @@
     "mode": "post_market",
     "mode_label": "장마감 심층 리포트",
     "title": "[12/11 17:47] 장마감 심층 리포트",
-    "market_mode": "방어",
-    "top_picks": [
-      "효성중공업",
-      "셀트리온",
-      "삼성SDS"
-    ],
-    "stock_count": 58
-  },
-  {
-    "id": "2026-12-11_1613_pre_market",
-    "filename": "2026-12-11_1613_pre_market.md",
-    "created_at": "2026-12-11 16:13 KST",
-    "mode": "pre_market",
-    "mode_label": "장전 브리핑",
-    "title": "[12/11 16:13] 장전 브리핑",
     "market_mode": "방어",
     "top_picks": [
       "효성중공업",
