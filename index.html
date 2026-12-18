@@ -1961,11 +1961,15 @@ jobs:
                 ${r.pattern_tag ? `<div style="margin-top:5px;"><span class="badge b-blue">🎯 패턴: ${r.pattern_tag}</span></div>` : ''}
                 <div class="outlook-text" style="font-size:0.81rem; margin:6px 0;">${r.reason || ''}</div>
                 ${(() => {
-                  const stg = getSafeTargets({ targets: { target_1_conservative: r.target_1, target_2_optimistic: r.target_2, stop_loss_review: r.stop_loss } }, { price: curr });
+                  const fullSa = allStocks.find(x => (x.ticker || '').trim().toUpperCase() === (r.ticker || '').trim().toUpperCase()) || {
+                    consensus: r.consensus,
+                    targets: { target_1_conservative: r.target_1, target_2_optimistic: r.target_2, stop_loss_review: r.stop_loss }
+                  };
+                  const stg = getSafeTargets(fullSa, { price: curr });
                   return `<div class="targets-grid" style="margin:6px 0 0;">
                   <div class="target-box" style="background:var(--card);"><div class="target-label">현재가</div><div class="target-price">${fmtNum(curr)}원</div></div>
-                  <div class="target-box" style="background:var(--card);"><div class="target-label">1차 목표가</div><div class="target-price">${fmtNum(stg.t1)}원</div>${pctDiff(stg.t1, curr)}</div>
-                  <div class="target-box" style="background:var(--card);"><div class="target-label">2차 / 손절</div><div class="target-price">${fmtNum(stg.t2)}</div><div class="target-pct down">손절 ${fmtNum(stg.sl)}</div></div>
+                  <div class="target-box" style="background:var(--card);"><div class="target-label">${stg.short1}</div><div class="target-price">${fmtNum(stg.t1)}원</div>${pctDiff(stg.t1, curr)}</div>
+                  <div class="target-box" style="background:var(--card);"><div class="target-label">${stg.short2} / ${stg.short3}</div><div class="target-price ${stg.color2}">${fmtNum(stg.t2)}</div><div class="target-pct down">${stg.short3} ${fmtNum(stg.sl)}</div></div>
                 </div>`;
                 })()}
                 <button class="btn-detail-jump" onclick="jumpToStockDetail('${r.ticker}', 'overview')">🔍 ${r.name} 심층분석 시트로 바로보기 →</button>
@@ -2001,11 +2005,15 @@ jobs:
               ${p.pattern_tag ? `<div style="margin-top:5px;"><span class="badge b-blue">🎯 ${p.pattern_tag}</span></div>` : ''}
               <div class="outlook-text">${p.reason || ''}</div>
               ${(() => {
-                const stg = getSafeTargets({ targets: { target_1_conservative: p.target_1, target_2_optimistic: p.target_2, stop_loss_review: p.stop_loss } }, { price: curr });
+                const fullSa = allStocks.find(x => (x.ticker || '').trim().toUpperCase() === (p.ticker || '').trim().toUpperCase()) || {
+                  consensus: p.consensus,
+                  targets: { target_1_conservative: p.target_1, target_2_optimistic: p.target_2, stop_loss_review: p.stop_loss }
+                };
+                const stg = getSafeTargets(fullSa, { price: curr });
                 return `<div class="targets-grid">
                 <div class="target-box"><div class="target-label">현재가</div><div class="target-price">${fmtNum(curr)}원</div></div>
-                <div class="target-box"><div class="target-label">1차 목표가</div><div class="target-price">${fmtNum(stg.t1)}원</div>${pctDiff(stg.t1, curr)}</div>
-                <div class="target-box"><div class="target-label">2차 / 손절</div><div class="target-price">${fmtNum(stg.t2)}</div><div class="target-pct down">손절 ${fmtNum(stg.sl)}</div></div>
+                <div class="target-box"><div class="target-label">${stg.short1}</div><div class="target-price">${fmtNum(stg.t1)}원</div>${pctDiff(stg.t1, curr)}</div>
+                <div class="target-box"><div class="target-label">${stg.short2} / ${stg.short3}</div><div class="target-price ${stg.color2}">${fmtNum(stg.t2)}</div><div class="target-pct down">${stg.short3} ${fmtNum(stg.sl)}</div></div>
               </div>`;
               })()}
               <button class="btn-detail-jump" onclick="jumpToStockDetail('${p.ticker}', 'overview')">🔍 ${p.name} 심층분석 시트로 바로보기 →</button>
