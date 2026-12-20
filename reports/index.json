@@ -1,5 +1,20 @@
 [
   {
+    "id": "2026-12-21_0730_pre_market",
+    "filename": "2026-12-21_0730_pre_market.md",
+    "created_at": "2026-12-21 07:30 KST",
+    "mode": "pre_market",
+    "mode_label": "장전 브리핑",
+    "title": "[12/21 07:30] 장전 브리핑",
+    "market_mode": "중립",
+    "top_picks": [
+      "SK하이닉스",
+      "효성중공업",
+      "HD한국조선해양"
+    ],
+    "stock_count": 57
+  },
+  {
     "id": "2026-12-20_1541_pre_market",
     "filename": "2026-12-20_1541_pre_market.md",
     "created_at": "2026-12-20 15:41 KST",
@@ -431,21 +446,6 @@
       "효성중공업",
       "풍산",
       "셀트리온"
-    ],
-    "stock_count": 58
-  },
-  {
-    "id": "2026-12-15_1000_intraday_am",
-    "filename": "2026-12-15_1000_intraday_am.md",
-    "created_at": "2026-12-15 10:00 KST",
-    "mode": "intraday_am",
-    "mode_label": "장중 오전 점검",
-    "title": "[12/15 10:00] 장중 오전 점검",
-    "market_mode": "중립",
-    "top_picks": [
-      "효성중공업",
-      "셀트리온",
-      "SK하이닉스"
     ],
     "stock_count": 58
   }
