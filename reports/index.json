@@ -1,5 +1,20 @@
 [
   {
+    "id": "2026-12-22_1337_intraday_pm",
+    "filename": "2026-12-22_1337_intraday_pm.md",
+    "created_at": "2026-12-22 13:37 KST",
+    "mode": "intraday_pm",
+    "mode_label": "장중 오후 점검",
+    "title": "[12/22 13:37] 장중 오후 점검",
+    "market_mode": "중립",
+    "top_picks": [
+      "효성중공업",
+      "HD한국조선해양",
+      "삼성SDS"
+    ],
+    "stock_count": 57
+  },
+  {
     "id": "2026-12-22_1052_intraday_am",
     "filename": "2026-12-22_1052_intraday_am.md",
     "created_at": "2026-12-22 10:52 KST",
@@ -433,20 +448,5 @@
       "셀트리온"
     ],
     "stock_count": 58
-  },
-  {
-    "id": "2026-12-16_0700_pre_market",
-    "filename": "2026-12-16_0700_pre_market.md",
-    "created_at": "2026-12-16 07:00 KST",
-    "mode": "pre_market",
-    "mode_label": "장전 브리핑",
-    "title": "[12/16 07:00] 장전 브리핑",
-    "market_mode": "중립",
-    "top_picks": [
-      "하이록코리아",
-      "레인보우로보틱스",
-      "현대모비스"
-    ],
-    "stock_count": 59
   }
 ]
