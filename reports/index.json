@@ -1,5 +1,20 @@
 [
   {
+    "id": "2026-12-22_1052_intraday_am",
+    "filename": "2026-12-22_1052_intraday_am.md",
+    "created_at": "2026-12-22 10:52 KST",
+    "mode": "intraday_am",
+    "mode_label": "장중 오전 점검",
+    "title": "[12/22 10:52] 장중 오전 점검",
+    "market_mode": "중립",
+    "top_picks": [
+      "효성중공업",
+      "HD한국조선해양",
+      "삼성SDS"
+    ],
+    "stock_count": 57
+  },
+  {
     "id": "2026-12-22_0728_pre_market",
     "filename": "2026-12-22_0728_pre_market.md",
     "created_at": "2026-12-22 07:28 KST",
@@ -433,20 +448,5 @@
       "현대모비스"
     ],
     "stock_count": 59
-  },
-  {
-    "id": "2026-12-15_1753_post_market",
-    "filename": "2026-12-15_1753_post_market.md",
-    "created_at": "2026-12-15 17:53 KST",
-    "mode": "post_market",
-    "mode_label": "장마감 심층 리포트",
-    "title": "[12/15 17:53] 장마감 심층 리포트",
-    "market_mode": "중립",
-    "top_picks": [
-      "HD현대일렉트릭",
-      "셀트리온",
-      "삼성SDS"
-    ],
-    "stock_count": 57
   }
 ]
