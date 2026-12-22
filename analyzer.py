@@ -1658,14 +1658,17 @@ def call_gemini(prompt, candidate_models):
             continue
         tried.append(model_name)
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={GEMINI_API_KEY}"
-        for attempt in range(1, 3):
+        for attempt in range(1, 5):
             try:
-                resp = requests.post(url, json=payload, timeout=120)
+                resp = requests.post(url, json=payload, timeout=90)
             except Exception as e:
                 last_error = str(e)
-                break
-            if resp.status_code == 429:
-                time.sleep(5)
+                time.sleep(min(2 * attempt, 8))
+                continue
+            if resp.status_code in (429, 500, 502, 503, 504):
+                last_error = f"HTTP {resp.status_code}: {resp.text[:300]}"
+                wait_sec = min(4 * (2 ** (attempt - 1)), 25)
+                time.sleep(wait_sec)
                 continue
             if resp.status_code != 200:
                 last_error = f"HTTP {resp.status_code}: {resp.text[:300]}"
@@ -1675,6 +1678,7 @@ def call_gemini(prompt, candidate_models):
                 return safe_parse_json(raw_text), model_name
             except Exception as e:
                 last_error = f"JSON 파싱 실패: {e}"
+                break
         if not queue and not discovered:
             discovered = True
             for am in discover_available_models():
