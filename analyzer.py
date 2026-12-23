@@ -2009,6 +2009,17 @@ def send_kakao_notification(output, report_entry):
     except Exception as e:
         print(f"[Kakao] 알림 발송 중 예외(무시하고 계속 진행): {e}")
 
+def _sanitize_json_value(obj):
+    if isinstance(obj, float):
+        if obj != obj or obj == float("inf") or obj == float("-inf"):
+            return None
+        return obj
+    if isinstance(obj, dict):
+        return {k: _sanitize_json_value(v) for k, v in obj.items()}
+    if isinstance(obj, list):
+        return [_sanitize_json_value(v) for v in obj]
+    return obj
+
 def main():
     mode = detect_mode()
     candidates = MODEL_CANDIDATES_MAIN if mode in ("pre_market", "post_market") else MODEL_CANDIDATES_LITE
@@ -2432,8 +2443,9 @@ def main():
             "stock_analyses": all_stock_analyses
         }
     }
+    clean_output = _sanitize_json_value(output)
     with open("data.json", "w", encoding="utf-8") as f:
-        json.dump(output, f, ensure_ascii=False, indent=2)
+        json.dump(clean_output, f, ensure_ascii=False, indent=2, allow_nan=False)
 
     report_entry = publish_report(output)
     send_kakao_notification(output, report_entry)
