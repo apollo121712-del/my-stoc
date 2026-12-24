@@ -1,5 +1,20 @@
 [
   {
+    "id": "2026-12-24_1339_intraday_pm",
+    "filename": "2026-12-24_1339_intraday_pm.md",
+    "created_at": "2026-12-24 13:39 KST",
+    "mode": "intraday_pm",
+    "mode_label": "장중 오후 점검",
+    "title": "[12/24 13:39] 장중 오후 점검",
+    "market_mode": "중립",
+    "top_picks": [
+      "LS ELECTRIC",
+      "알테오젠",
+      "한국항공우주"
+    ],
+    "stock_count": 56
+  },
+  {
     "id": "2026-12-24_1051_intraday_am",
     "filename": "2026-12-24_1051_intraday_am.md",
     "created_at": "2026-12-24 10:51 KST",
@@ -432,20 +447,5 @@
       "삼성전자"
     ],
     "stock_count": 56
-  },
-  {
-    "id": "2026-12-17_1300_intraday_pm",
-    "filename": "2026-12-17_1300_intraday_pm.md",
-    "created_at": "2026-12-17 13:00 KST",
-    "mode": "intraday_pm",
-    "mode_label": "장중 오후 점검",
-    "title": "[12/17 13:00] 장중 오후 점검",
-    "market_mode": "공격",
-    "top_picks": [
-      "SK하이닉스",
-      "LS ELECTRIC",
-      "삼성전자"
-    ],
-    "stock_count": 57
   }
 ]
