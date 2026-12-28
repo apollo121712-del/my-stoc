@@ -1,5 +1,20 @@
 [
   {
+    "id": "2026-12-28_1353_intraday_pm",
+    "filename": "2026-12-28_1353_intraday_pm.md",
+    "created_at": "2026-12-28 13:53 KST",
+    "mode": "intraday_pm",
+    "mode_label": "장중 오후 점검",
+    "title": "[12/28 13:53] 장중 오후 점검",
+    "market_mode": "중립",
+    "top_picks": [
+      "SK하이닉스",
+      "LS ELECTRIC",
+      "셀트리온"
+    ],
+    "stock_count": 57
+  },
+  {
     "id": "2026-12-28_1056_intraday_am",
     "filename": "2026-12-28_1056_intraday_am.md",
     "created_at": "2026-12-28 10:56 KST",
@@ -430,21 +445,6 @@
       "SK하이닉스",
       "HD한국조선해양",
       "효성중공업"
-    ],
-    "stock_count": 58
-  },
-  {
-    "id": "2026-12-18_1912_pre_market",
-    "filename": "2026-12-18_1912_pre_market.md",
-    "created_at": "2026-12-18 19:12 KST",
-    "mode": "pre_market",
-    "mode_label": "장전 브리핑",
-    "title": "[12/18 19:12] 장전 브리핑",
-    "market_mode": "중립",
-    "top_picks": [
-      "효성중공업",
-      "SK하이닉스",
-      "LS ELECTRIC"
     ],
     "stock_count": 58
   }
