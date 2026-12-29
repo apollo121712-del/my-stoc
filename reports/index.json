@@ -1,5 +1,20 @@
 [
   {
+    "id": "2026-12-29_1439_intraday_pm",
+    "filename": "2026-12-29_1439_intraday_pm.md",
+    "created_at": "2026-12-29 14:39 KST",
+    "mode": "intraday_pm",
+    "mode_label": "장중 오후 점검",
+    "title": "[12/29 14:39] 장중 오후 점검",
+    "market_mode": "공격",
+    "top_picks": [
+      "효성중공업",
+      "HD한국조선해양",
+      "삼성SDS"
+    ],
+    "stock_count": 57
+  },
+  {
     "id": "2026-12-29_1202_intraday_pm",
     "filename": "2026-12-29_1202_intraday_pm.md",
     "created_at": "2026-12-29 12:02 KST",
@@ -430,21 +445,6 @@
       "LS ELECTRIC",
       "효성중공업",
       "삼성SDS"
-    ],
-    "stock_count": 56
-  },
-  {
-    "id": "2026-12-21_1046_pre_market",
-    "filename": "2026-12-21_1046_pre_market.md",
-    "created_at": "2026-12-21 10:46 KST",
-    "mode": "pre_market",
-    "mode_label": "장전 브리핑",
-    "title": "[12/21 10:46] 장전 브리핑",
-    "market_mode": "공격",
-    "top_picks": [
-      "HD한국조선해양",
-      "LS ELECTRIC",
-      "DB하이텍"
     ],
     "stock_count": 56
   }
