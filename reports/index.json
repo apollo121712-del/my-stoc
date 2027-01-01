@@ -1,5 +1,20 @@
 [
   {
+    "id": "2027-01-01_1659_post_market",
+    "filename": "2027-01-01_1659_post_market.md",
+    "created_at": "2027-01-01 16:59 KST",
+    "mode": "post_market",
+    "mode_label": "장마감 심층 리포트",
+    "title": "[01/01 16:59] 장마감 심층 리포트",
+    "market_mode": "중립",
+    "top_picks": [
+      "HD한국조선해양",
+      "LS ELECTRIC",
+      "HD현대일렉트릭"
+    ],
+    "stock_count": 57
+  },
+  {
     "id": "2027-01-01_1345_intraday_pm",
     "filename": "2027-01-01_1345_intraday_pm.md",
     "created_at": "2027-01-01 13:45 KST",
@@ -432,20 +447,5 @@
       "더존비즈온"
     ],
     "stock_count": 2
-  },
-  {
-    "id": "2026-12-23_2256_pre_market",
-    "filename": "2026-12-23_2256_pre_market.md",
-    "created_at": "2026-12-23 22:56 KST",
-    "mode": "pre_market",
-    "mode_label": "장전 브리핑",
-    "title": "[12/23 22:56] 장전 브리핑",
-    "market_mode": "중립",
-    "top_picks": [
-      "LS ELECTRIC",
-      "셀트리온",
-      "효성중공업"
-    ],
-    "stock_count": 57
   }
 ]
